@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.GaloisObstruction.Challenge",
+  "challenge_module": "Palomar.GaloisObstruction.Challenge",
   "solution_module": "Palomar.GaloisObstruction.Solution",
   "theorem_names": [
     "Rhone.Palomar.GaloisObstruction.natDegree_E",

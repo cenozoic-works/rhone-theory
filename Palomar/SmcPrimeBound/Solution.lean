@@ -1,6 +1,6 @@
 module
 
-public import Rhone.Coalescent.SmcPrimeTVBound
+public import Rhone.Coalescent.SmcPrime.TVBound
 public import Rhone.Coalescent.FullARGTermination
 
 @[expose] public section

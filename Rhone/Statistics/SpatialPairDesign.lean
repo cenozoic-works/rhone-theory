@@ -8,5 +8,6 @@ module
 public import Rhone.Statistics.SpatialPairDesign.Laplace
 public import Rhone.Statistics.SpatialPairDesign.Observation
 public import Rhone.Statistics.SpatialPairDesign.Separation
+public import Rhone.Statistics.SpatialPairDesign.SecondMoments
 
 /-! # Spatial pair design: island pair-time Laplace bridge and known-stratum obstruction -/

@@ -4,8 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 public import Rhone.Computation.SmcPrimeTvProof
-public import Rhone.Computation.SmcPrimeTvCheck
-public import Rhone.Coalescent.SmcPrimeTVBound
+public import Rhone.Coalescent.SmcPrime.TVBound
 
 /-! # Exact rational bounds reach the full-ARG and SMC′ genealogy measure laws -/
 
@@ -29,16 +28,5 @@ theorem fullARG_smcPrime_tv_quadratic (N : Nat) (hN : 1 ≤ N)
   have h := Coalescent.SmcPrime.fullARG_smcPrime_tv_quadratic
     N hN (R : Real) (by exact_mod_cast hR)
   simpa only [clippedQuadraticBound_cast] using h
-
-theorem checkReport_sound (N : Nat) (R : Rat) (claim : Array Rat)
-    (accepted : checkReport N R claim = true) :
-    claim = reportValues N R ∧
-    eventTV (fullARGGenealogyLaw N (R : Real)) (smcPrimeGenealogyLaw N (R : Real)) ≤
-      ENNReal.ofReal (claim.getD 0 0 : Real) ∧
-    (claim.getD 0 0 : Real) ≤ (claim.getD 3 0 : Real) := by
-  obtain ⟨hN, hR, hclaim⟩ := (checkReport_iff N R claim).mp accepted
-  refine ⟨hclaim, ?_⟩
-  rw [hclaim]
-  simpa [reportValues] using fullARG_smcPrime_tv_bound N hN R hR
 
 end Rhone.Computation.SmcPrimeTv

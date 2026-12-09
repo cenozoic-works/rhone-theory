@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.MendelianPedigreeQuenchedLimit.Challenge",
+  "solution_module": "Palomar.MendelianPedigreeQuenchedLimit.Solution",
+  "theorem_names": [
+    "Rhone.Coalescent.PedigreeConditioning.mendelAnnealedSampleChain_lumps_wf",
+    "Rhone.Coalescent.PedigreeConditioning.tendsto_mendelQuenchedKingman_fdd_in_probability"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

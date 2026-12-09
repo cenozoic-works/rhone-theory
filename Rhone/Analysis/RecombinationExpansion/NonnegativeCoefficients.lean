@@ -156,9 +156,6 @@ section Ordered
 
 variable {R : Type*} [CommRing R] [PartialOrder R] [IsOrderedRing R] {θA θB ρ : R}
 
-theorem mem_nonneg_iff (x : R) : x ∈ Subsemiring.nonneg R ↔ 0 ≤ x :=
-  Subsemiring.mem_nonneg
-
 theorem cont_nonneg (hA : 0 ≤ θA) (hB : 0 ≤ θB) (hρ : 0 ≤ ρ) (i j : ℕ) {k : ℕ}
     (hk : k ≤ min i j + 1) :
     0 ≤ cont (dcoef R i j θA θB ρ) (bcoef R i j) (ccoef R ρ) k :=

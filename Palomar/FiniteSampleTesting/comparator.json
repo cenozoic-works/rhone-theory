@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.FiniteSampleTesting.Challenge",
+  "challenge_module": "Palomar.FiniteSampleTesting.Challenge",
   "solution_module": "Palomar.FiniteSampleTesting.Solution",
   "theorem_names": [
     "Rhone.Palomar.FiniteSampleTesting.size_transfer",

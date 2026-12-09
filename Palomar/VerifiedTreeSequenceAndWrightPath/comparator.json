@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Palomar.VerifiedTreeSequenceAndWrightPath.Challenge",
+  "solution_module": "Palomar.VerifiedTreeSequenceAndWrightPath.Solution",
+  "theorem_names": [
+    "Rhone.Computation.TreeSeq.check_sound",
+    "Rhone.Computation.TreeSeq.check_complete",
+    "Rhone.Computation.TreeSeq.check_iff",
+    "Rhone.Computation.TreeSeq.active_parent_indices_time",
+    "Rhone.Computation.TreeSeq.active_parent_unique",
+    "Rhone.Computation.TreeSeq.active_path_time",
+    "Rhone.Computation.TreeSeq.active_acyclic",
+    "Rhone.Combinatorics.Pedigree.parent_lt",
+    "Rhone.Combinatorics.Pedigree.follow_le",
+    "Rhone.Combinatorics.Pedigree.follow_eq_self_iff",
+    "Rhone.Combinatorics.Pedigree.visited_le",
+    "Rhone.Computation.WrightPath.parentAt_eq",
+    "Rhone.Computation.WrightPath.mem_branch",
+    "Rhone.Computation.WrightPath.chainsF_nodup",
+    "Rhone.Computation.WrightPath.mem_visited",
+    "Rhone.Computation.WrightPath.visited_test_iff",
+    "Rhone.Computation.WrightPath.pathSum_eq_kinship"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

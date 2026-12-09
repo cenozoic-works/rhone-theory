@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Palomar.GaussianBreederAndBulmerEffect.Challenge",
+  "solution_module": "Palomar.GaussianBreederAndBulmerEffect.Solution",
+  "theorem_names": [
+    "Rhone.Statistics.GaussianBreeder.multivariateGaussian_stein_direction",
+    "Rhone.Statistics.GaussianBreeder.phenotypeGaussian_stein_score",
+    "Rhone.Statistics.GaussianBreeder.gaussian_nonlinear_average_fitness_gradient",
+    "Rhone.Statistics.GaussianBreeder.gaussian_nonlinear_log_mean_fitness_derivative",
+    "Rhone.Statistics.GaussianBreeder.gaussian_conditional_breeding_mean",
+    "Rhone.Statistics.GaussianBreeder.selectedParent_linear_mean",
+    "Rhone.Statistics.GaussianBreeder.gaussian_mendelian_nonlinear_response",
+    "Rhone.Statistics.GaussianBreeder.gaussian_mendelian_scalar_response",
+    "Rhone.Statistics.GaussianBulmer.selected_difference_covariance",
+    "Rhone.Statistics.GaussianBulmer.selected_breeding_difference_covariance_zero",
+    "Rhone.Statistics.GaussianBulmer.gaussian_input_gamete_covariance",
+    "Rhone.Statistics.GaussianBulmer.gaussian_input_free_assortment_covariance",
+    "Rhone.Statistics.GaussianBulmer.gaussian_input_free_assortment_variance",
+    "Rhone.Statistics.GaussianBulmer.gaussian_stabilizing_free_assortment_variance",
+    "Rhone.Statistics.BulmerEffect.truncation_variance_reduction_factor_mem_Ioo",
+    "Rhone.Statistics.BulmerEffect.breeding_value_truncation_shift",
+    "Rhone.Statistics.BulmerEffect.breeding_value_stabilizing_shift",
+    "Rhone.Statistics.BulmerEffect.bulmer_equilibrium_strict_reduction",
+    "Rhone.Statistics.BulmerEffect.bulmer_equilibrium_unique"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.PoissonDirichletAndKAlleleEwens.Challenge",
+  "solution_module": "Palomar.PoissonDirichletAndKAlleleEwens.Solution",
+  "theorem_names": [
+    "Rhone.Probability.FlemingViotEwens.existsUnique_poissonDirichlet_ewens",
+    "Rhone.Diffusion.existsUnique_kAlleleStationaryLaw",
+    "Rhone.Diffusion.kAlleleStationary_sampleMoment",
+    "Rhone.Diffusion.kAlleleLabelledPartitionProb_eq",
+    "Rhone.Diffusion.tendsto_kAllelePartitionProb_esf",
+    "Rhone.Diffusion.wfDiffusion_kAllele_ewens_limit",
+    "Rhone.Palomar.PoissonDirichletAndKAlleleEwens.stationarySampleProfile_eq_esf"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

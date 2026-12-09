@@ -28,7 +28,7 @@ theorem wfResize_frequency_mean (M N : Nat) (hN : 0 < N) (i : Fin (M + 1)) :
       intro j _
       exact (mul_div_assoc _ _ _).symm
     _ = _ := by
-      rw [sum_fin_eq_range (fun j => binomRow N ((i : Real) / M) j * j),
+      rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i : Real) / M) j * j) _),
         sum_binomRow_mul]
       field_simp
 
@@ -37,8 +37,8 @@ theorem wfResize_frequency_variance (M N : Nat) (hN : 0 < N) (i : Fin (M + 1)) :
       ((i : Real) / M) * (1 - (i : Real) / M) / N := by
   have hn : (N : Real) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
   unfold wfResize
-  rw [sum_fin_eq_range (fun j =>
-    binomRow N ((i : Real) / M) j * ((j : Real) / N - (i : Real) / M) ^ 2),
+  rw [(Fin.sum_univ_eq_sum_range (fun j =>
+    binomRow N ((i : Real) / M) j * ((j : Real) / N - (i : Real) / M) ^ 2) _),
     sum_binomRow_freq_sub_pow (by omega : 1 ≤ N), sum_binomRow_central_sq]
   field_simp
 

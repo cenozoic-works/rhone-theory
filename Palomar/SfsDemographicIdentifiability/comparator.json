@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.SfsDemographicIdentifiability.Challenge",
+  "solution_module": "Palomar.SfsDemographicIdentifiability.Solution",
+  "theorem_names": [
+    "Rhone.Analysis.continuous_laplaceNullFunction",
+    "Rhone.Analysis.bounded_laplaceNullFunction",
+    "Rhone.Analysis.laplaceNullFunction_two_ne_zero",
+    "Rhone.Analysis.integral_exp_mul_laplaceNullFunction",
+    "Rhone.Statistics.exists_size_ne_one_sfs_eq_constant_all_sizes",
+    "Rhone.Statistics.exists_piecewiseSize_ne_same_sfs",
+    "Rhone.Statistics.Identifiability.piecewiseSize_eq_of_epoch_clock_samples",
+    "Rhone.Statistics.Identifiability.piecewiseSize_eq_of_epoch_mean_sfs",
+    "Rhone.Statistics.Identifiability.exists_positive_epochs_kingman_moments_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

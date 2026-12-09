@@ -6,7 +6,7 @@ Authors: Cenozoic Works
 module
 public import Rhone.Coalescent.KingmanSamplePartitionStep
 public import Rhone.Coalescent.KingmanSamplePartitionPrefix
-public import Rhone.Coalescent.SmcPrimeKingmanOneStepMarkLaw
+public import Rhone.Coalescent.SmcPrime.KingmanOneStepMarkLaw
 /-! # The pair-event kernel and its sample-partition observation -/
 @[expose] public section
 namespace Rhone.Coalescent.SmcPrime

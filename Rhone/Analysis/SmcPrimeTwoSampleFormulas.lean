@@ -290,13 +290,11 @@ theorem argAgreementProb_antitoneOn : AntitoneOn argAgreementProb (Ici 0) := by
     mul_nonneg (by linarith) (by positivity)
   linarith
 
-theorem tendsto_two_div_two_add_atTop :
-    Tendsto (fun ρ : ℝ => 2 / (2 + ρ)) atTop (𝓝 0) :=
-  tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_left _ _ tendsto_id)
-
 theorem argAgreementProb_tendsto_atTop : Tendsto argAgreementProb atTop (𝓝 0) := by
+  have hMathlibLimit : Tendsto (fun ρ : ℝ => 2 / (2 + ρ)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_left _ _ tendsto_id)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
-    tendsto_two_div_two_add_atTop ?_ ?_
+    hMathlibLimit ?_ ?_
   · filter_upwards [eventually_ge_atTop (0 : ℝ)] with ρ hρ using (argAgreementProb_pos hρ).le
   · filter_upwards [eventually_ge_atTop (0 : ℝ)] with ρ hρ using argAgreementProb_le_two_div hρ
 
@@ -378,8 +376,10 @@ theorem smcPrimeAgreementProb_antitoneOn : AntitoneOn smcPrimeAgreementProb (Ici
   exact Real.exp_le_exp.2 (by linarith)
 
 theorem smcPrimeAgreementProb_tendsto_atTop : Tendsto smcPrimeAgreementProb atTop (𝓝 0) := by
+  have hMathlibLimit : Tendsto (fun ρ : ℝ => 2 / (2 + ρ)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_left _ _ tendsto_id)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
-    tendsto_two_div_two_add_atTop ?_ ?_
+    hMathlibLimit ?_ ?_
   · filter_upwards [eventually_ge_atTop (0 : ℝ)] with ρ hρ using
       (smcPrimeAgreementProb_pos hρ).le
   · filter_upwards [eventually_ge_atTop (0 : ℝ)] with ρ hρ using

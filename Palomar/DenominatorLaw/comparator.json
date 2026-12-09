@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.DenominatorLaw.Challenge",
+  "challenge_module": "Palomar.DenominatorLaw.Challenge",
   "solution_module": "Palomar.DenominatorLaw.Solution",
   "theorem_names": [
     "Rhone.Palomar.DenominatorLaw.T_mulVec_Phi_eq_phiRecursionSource",

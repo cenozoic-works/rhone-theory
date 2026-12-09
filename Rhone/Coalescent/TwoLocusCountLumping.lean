@@ -174,12 +174,10 @@ theorem sum_mul_stepU_indicator (θA θB ρ : ℝ) (h : Finset (Lin n) → ℝ) 
   rw [Finset.sum_ite_eq]
   simp
 
-theorem argRateChain_generator (ρ : ℝ) (hρ : 0 ≤ ρ) {L : Finset (Lin n)}
-    (hL : WF (L : Finset (Lin n))) (g : Counts → ℝ) :
-    ∑ M : ASt n, (argRateChain 0 0 ρ le_rfl le_rfl hρ).Q L M * g (astCounts M) =
-      countGen ρ g (astCounts L) := by
-  set k := astCounts (L : Finset (Lin n)) with hk
-  set h : Finset (Lin n) → ℝ := fun M => g (astCounts M) with hh
+theorem argRateChain_generator_stepU (ρ : ℝ) (hρ : 0 ≤ ρ) (L : Finset (Lin n))
+    (h : Finset (Lin n) → ℝ) :
+    ∑ M : ASt n, (argRateChain 0 0 ρ le_rfl le_rfl hρ).Q L M * h M =
+      stepU 0 0 ρ h L / 2 - dtot 0 0 ρ L / 2 * h L := by
   have hterm : ∀ M : Finset (Lin n), (argRateChain 0 0 ρ le_rfl le_rfl hρ).Q L M * h M =
       h M * stepU 0 0 ρ (fun M' => if M' = M then 1 else 0) L / 2 -
         (if (L : Finset (Lin n)) = M then dtot 0 0 ρ (L : Finset (Lin n)) / 2 * h M else 0) := by
@@ -196,20 +194,26 @@ theorem argRateChain_generator (ρ : ℝ) (hρ : 0 ≤ ρ) {L : Finset (Lin n)}
       ring
     · rw [argRateChain_Q_of_ne le_rfl le_rfl hρ hLM, ite_eq_right hLM]
       ring
-  have hsum : ∑ M : ASt n, (argRateChain 0 0 ρ le_rfl le_rfl hρ).Q L M * g (astCounts M) =
-      stepU 0 0 ρ h L / 2 - dtot 0 0 ρ (L : Finset (Lin n)) / 2 * h L := by
-    change ∑ M : Finset (Lin n), (argRateChain 0 0 ρ le_rfl le_rfl hρ).Q L M * h M = _
-    rw [Finset.sum_congr rfl (fun M _ => hterm M), Finset.sum_sub_distrib, ← Finset.sum_div]
-    have h1 : ∑ M : Finset (Lin n), h M * stepU 0 0 ρ
-        (fun M' => if M' = M then 1 else 0) L =
-        stepU 0 0 ρ h L := sum_mul_stepU_indicator 0 0 ρ h L
-    have h2 : ∑ M : Finset (Lin n),
-        (if (L : Finset (Lin n)) = M then dtot 0 0 ρ (L : Finset (Lin n)) / 2 * h M else 0) =
-        dtot 0 0 ρ (L : Finset (Lin n)) / 2 * h L := by
-      rw [Finset.sum_ite_eq]
-      simp
-    rw [h1, h2]
-  rw [hsum]
+  change ∑ M : Finset (Lin n), (argRateChain 0 0 ρ le_rfl le_rfl hρ).Q L M * h M = _
+  rw [Finset.sum_congr rfl (fun M _ => hterm M), Finset.sum_sub_distrib, ← Finset.sum_div]
+  have h1 : ∑ M : Finset (Lin n), h M * stepU 0 0 ρ
+      (fun M' => if M' = M then 1 else 0) L =
+      stepU 0 0 ρ h L := sum_mul_stepU_indicator 0 0 ρ h L
+  have h2 : ∑ M : Finset (Lin n),
+      (if (L : Finset (Lin n)) = M then dtot 0 0 ρ (L : Finset (Lin n)) / 2 * h M else 0) =
+      dtot 0 0 ρ (L : Finset (Lin n)) / 2 * h L := by
+    rw [Finset.sum_ite_eq]
+    simp
+  rw [h1, h2]
+
+theorem argRateChain_generator (ρ : ℝ) (hρ : 0 ≤ ρ) {L : Finset (Lin n)}
+    (hL : WF (L : Finset (Lin n))) (g : Counts → ℝ) :
+    ∑ M : ASt n, (argRateChain 0 0 ρ le_rfl le_rfl hρ).Q L M * g (astCounts M) =
+      countGen ρ g (astCounts L) := by
+  set k := astCounts (L : Finset (Lin n)) with hk
+  set h : Finset (Lin n) → ℝ := fun M => g (astCounts M) with hh
+  change (∑ M : ASt n, (argRateChain 0 0 ρ le_rfl le_rfl hρ).Q L M * h M) = countGen ρ g k
+  rw [argRateChain_generator_stepU ρ hρ L h]
   have hcoal : ∑ p ∈ (L : Finset (Lin n)), ∑ q ∈ (L : Finset (Lin n)).erase p,
       h (coalL L p q) =
       ∑ p ∈ (L : Finset (Lin n)), ∑ q ∈ (L : Finset (Lin n)).erase p,

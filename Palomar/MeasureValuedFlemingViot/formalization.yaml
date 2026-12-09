@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The measure-valued Fleming-Viot process with mutation and fertility selection: well-posedness and stationary laws"
+  description: "This entry formalizes the Fleming-Viot process on a compact metric type space E, with parent-independent mutation at rate θ/2 towards a probability measure ν₀ and diploid fertility selection given by a continuous function σ on E × E, as a martingale problem for continuous paths in the space of probability measures on E. The test functions are the moment functions μ ↦ ∫ φ dμ^m for continuous φ on E^m. For θ ≥ 0 and every σ, two solutions with the same initial law are equal. For θ ≥ 0 and σ ≥ 0, a solution exists from every deterministic initial state, and all these solutions lie in one compact set of path laws. For θ > 0, the Dirichlet process with parameter θν₀, constructed by stick-breaking, is the initial law of a stationary solution of the neutral martingale problem, and, for symmetric σ ≥ 0, the law with density proportional to exp(∫∫ σ dμ dμ) with respect to that Dirichlet process is the initial law of a stationary solution of the martingale problem with selection. By uniqueness, these stationary solutions are the solutions from these initial laws."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE"]
+  msc2020: ["60J68", "60G57", "60J25", "92D15"]
+
+sources:
+  - title: "Bayesian Nonparametric Construction of the Fleming-Viot Process with Fertility Selection"
+    authors: ["Matteo Ruggiero", "Stephen G. Walker"]
+    id: "https://www3.stat.sinica.edu.tw/statistica/oldpdf/A19n216.pdf"
+    location: "Statistica Sinica 19 (2009), Section 1, pp. 707-708: mutation operator (1.1), generator (1.2), and stationary law (1.3)"
+    relationship: formalizes
+    note: "Used as the statement source. fvGenerator is the generator (1.2) with the mutation operator (1.1) acting on moment functions: the resampling term (1/2) Σ_{i ≠ k} (Φ_{ki} f - f), the mutation term, and the selection term Σ_i (⟨σ(x_i, x_{m+1}) f, μ^{m+1}⟩ - ⟨σ, μ^2⟩⟨f, μ^m⟩). neutralFV_dirichletProcess_stationaryPathLaw and selectedFV_fertilityTilted_stationaryPathLaw are the stationarity of the Dirichlet process Π_{θ,ν₀} (stated after (1.1)) and of C exp(⟨σ, μ^2⟩) Π_{θ,ν₀}(dμ) (eq. (1.3)). The paper attributes these results to Ethier and Kurtz (1986, 1994), credited below; its own particle construction is not formalized."
+  - title: "Some measure-valued Markov processes in population genetics theory"
+    authors: ["Wendell H. Fleming", "Michel Viot"]
+    id: "doi:10.1512/iumj.1979.28.28058"
+    location: "Indiana University Mathematics Journal 28(5), 817-843 (1979)"
+    relationship: background
+    note: "Introduces the measure-valued diffusion formalized here. Cited for the origin of the process only."
+  - title: "Fleming-Viot Processes in Population Genetics"
+    authors: ["S. N. Ethier", "Thomas G. Kurtz"]
+    id: "doi:10.1137/0331019"
+    location: "SIAM Journal on Control and Optimization 31(2), 345-386 (1993); the general generator quoted by Ruggiero and Walker (2009), p. 707"
+    relationship: formalizes
+    note: "The standard account of the Fleming-Viot martingale problem, including its well-posedness for bounded selection, which IsFVPathLaw.unique and fvPathLaw_exists_uniform formalize for compact E, parent-independent mutation, and continuous σ. The Lean uniqueness proof uses a moment duality and the existence proof a Moran-type particle approximation; both were written in this project and are not transcriptions."
+  - title: "Markov Processes: Characterization and Convergence"
+    authors: ["Stewart N. Ethier", "Thomas G. Kurtz"]
+    id: "doi:10.1002/9780470316658"
+    location: "Cited without a locator by Ruggiero and Walker (2009, p. 708) for the stationarity of the Dirichlet process; the infinitely-many-alleles models are treated in Chapter 10"
+    relationship: formalizes
+    note: "Credited by Ruggiero and Walker for the result that, without selection and with mutation operator (1.1), the stationary distribution of the Fleming-Viot process is the Dirichlet process with parameter θν₀; neutralFV_dirichletProcess_stationaryPathLaw formalizes it."
+  - title: "Convergence to Fleming-Viot processes in the weak atomic topology"
+    authors: ["S. N. Ethier", "Thomas G. Kurtz"]
+    id: "doi:10.1016/0304-4149(94)00006-9"
+    location: "Stochastic Processes and their Applications 54, 1-27 (1994), cited by Ruggiero and Walker (2009, p. 708) for eq. (1.3)"
+    relationship: formalizes
+    note: "Credited by Ruggiero and Walker for the stationary distribution C exp(⟨σ, μ^2⟩) Π_{θ,ν₀} of the Fleming-Viot process with symmetric fertility selection; selectedFV_fertilityTilted_stationaryPathLaw formalizes it for continuous σ ≥ 0 on a compact type space."
+  - title: "A constructive definition of Dirichlet priors"
+    authors: ["Jayaram Sethuraman"]
+    id: "https://www3.stat.sinica.edu.tw/statistica/oldpdf/A4n216.pdf"
+    location: "Statistica Sinica 4 (1994), 639-650, Sections 2-4"
+    relationship: adapts
+    note: "dirichletProcessLaw is defined by Sethuraman's stick-breaking construction: independent Beta(1, θ) sticks and independent atoms with law ν₀. Sethuraman's theorem that this agrees with Ferguson's definition of the Dirichlet process by its finite-dimensional Dirichlet marginals is not formalized here."
+
+status:
+  scope: "Objects. E is a compact metric space with its Borel σ-algebra, θ is real, ν₀ is a probability measure on E, and σ is a continuous real function on E × E. For a continuous φ on E^m, the moment function is μ ↦ ∫ φ dμ^{⊗m}. The generator applied to φ at μ is the sum of (1/2) Σ_j Σ_{i ≠ j} (moment of φ with coordinate j replaced by coordinate i, minus moment of φ); (θ/2) Σ_j (moment of φ with coordinate j integrated against ν₀, minus moment of φ); and Σ_j (moment of φ(x_1, ..., x_m) σ(x_j, x_{m+1}) on E^{m+1}, minus moment of φ times ∫∫ σ dμ dμ). A measure P on continuous paths in the probability measures on E (weak topology) solves the martingale problem with initial law Λ₀ (IsFVPathLaw) when it is a probability measure, its time-0 marginal is Λ₀, and for every φ, all s ≤ t, and every continuous function H of the path at finitely many times u_j ≤ s, the expectation of H × (moment at t - moment at s - ∫_s^t generator du) is zero. dirichletProcessLaw θ ν₀ is the law of Σ_k w_k δ_{z_k} with stick-breaking weights w_k from independent Beta(1, θ) variables and independent atoms z_k with law ν₀. fertilityTiltedDirichletLaw is that law reweighted by exp(∫∫ σ dμ dμ) and normalized. Theorem IsFVPathLaw.unique: for θ ≥ 0, any ν₀, any continuous σ, and any initial law, two solutions are equal. Theorem fvPathLaw_exists_uniform: for θ ≥ 0 and σ ≥ 0 there is a compact set of probability measures on path space that contains, for every probability measure μ₀ on E, a solution with initial law the point mass at μ₀. Theorem neutralFV_dirichletProcess_stationaryPathLaw: for θ > 0 there is a solution with σ = 0 and initial law dirichletProcessLaw θ ν₀ whose law is invariant under every time shift. Theorem selectedFV_fertilityTilted_stationaryPathLaw: for θ > 0 and symmetric σ ≥ 0 there is a solution with initial law fertilityTiltedDirichletLaw θ ν₀ σ whose law is invariant under every time shift. Not covered: non-compact (locally compact or Polish) type spaces; mutation operators other than parent-independent mutation; recombination; unbounded or discontinuous selection; haploid selection as a separate case; existence from a non-degenerate initial law other than the two stationary ones (it follows from the deterministic case by mixing, which is not stated); uniqueness of the stationary distribution and convergence to it; reversibility; and the equivalence of the stick-breaking law with Ferguson's definition of the Dirichlet process."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "The type space is a compact metric space, whereas Ethier and Kurtz (1993) and Ruggiero and Walker (2009) allow a locally compact separable metric space; mutation is parent-independent; the selection intensity is a continuous function rather than a bounded Borel function, and existence and the stationary law with selection assume σ ≥ 0 (no loss of generality, since adding a constant to σ does not change the generator, but this reduction is not stated), while uniqueness holds for every continuous σ. Ruggiero and Walker assume ν₀ non-atomic; no such assumption is made. The domain of the martingale problem is the moment functions ∫ φ dμ^m with continuous φ, not functions F(⟨f_1, μ⟩, ..., ⟨f_m, μ⟩) with smooth F; these classes generate the same martingale problem but the equivalence is not formalized. Stationarity is stated as the existence of a solution with the given initial law whose path law is invariant under time shifts; with IsFVPathLaw.unique this is the stationarity of the unique solution, but invariance for the transition semigroup is not stated separately in the Challenge. The Dirichlet process is defined by stick-breaking. The time scale is the one of the generator above, with resampling rate 1/2 per ordered pair."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.MeasureValuedFlemingViot"
+  statements:
+    - source: "Ethier and Kurtz 1993 (uniqueness for the Fleming-Viot martingale problem); Ruggiero and Walker 2009, eq. (1.2)"
+      lean: "Rhone.Coalescent.IsFVPathLaw.unique"
+      module: "Rhone.Coalescent.FlemingViot.MeasureValuedFVStationary"
+      status: "adapted"
+    - source: "Ethier and Kurtz 1993 (existence for the Fleming-Viot martingale problem); Ruggiero and Walker 2009, eq. (1.2)"
+      lean: "Rhone.Coalescent.fvPathLaw_exists_uniform"
+      module: "Rhone.Coalescent.FlemingViot.MeasureValuedFVStationary"
+      status: "adapted"
+    - source: "Ruggiero and Walker 2009, p. 708 after eq. (1.1); Ethier and Kurtz 1986"
+      lean: "Rhone.Coalescent.neutralFV_dirichletProcess_stationaryPathLaw"
+      module: "Rhone.Coalescent.FlemingViot.MeasureValuedFVStationary"
+      status: "adapted"
+    - source: "Ruggiero and Walker 2009, eq. (1.3); Ethier and Kurtz 1994"
+      lean: "Rhone.Coalescent.selectedFV_fertilityTilted_stationaryPathLaw"
+      module: "Rhone.Coalescent.FlemingViot.MeasureValuedFVStationary"
+      status: "adapted"

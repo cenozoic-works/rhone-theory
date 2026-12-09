@@ -10,7 +10,7 @@ public import Rhone.Combinatorics.KingmanHistoryPayoff
 @[expose] public section
 namespace Rhone.Coalescent
 open Finset
-open External.ADR11 Combinatorics.External.ADR11
+open KingmanForest Combinatorics.External.ADR11
 variable {L : Type*} [Fintype L] [DecidableEq L]
 
 private theorem partition_jump_uniform {π : Finpartition (univ : Finset L)}

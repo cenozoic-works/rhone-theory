@@ -82,16 +82,13 @@ theorem law_probability {k : ℝ} {ν : Measure (ℝ × ℝ)}
   rw [← ENNReal.ofReal_sum_of_nonneg (fun a _ => mass_nonneg hk hν a),
     mass_sum hk hν, ENNReal.ofReal_one]
 
-lemma score_integrable (ν : Measure (Observation 3)) [IsFiniteMeasure ν]
-    (f : Observation 3 → ℝ) : Integrable f ν := Integrable.of_finite
-
 lemma integral_law_eq_integral_sum {k : ℝ} {ν : Measure (ℝ × ℝ)}
     [IsProbabilityMeasure ν] (hk : 0 ≤ k) (hν : NonnegativeTimes ν)
     (f : Observation 3 → ℝ) :
     (∫ a, f a ∂law k ν) =
       ∫ t, ∑ a : Observation 3, conditionalKernel k t a * f a ∂ν := by
   let := law_probability hk hν
-  rw [integral_fintype (score_integrable _ f)]
+  rw [integral_fintype (show Integrable f (law k ν) from Integrable.of_finite)]
   simp only [Measure.real, law_singleton, ENNReal.toReal_ofReal (mass_nonneg hk hν _),
     smul_eq_mul]
   rw [integral_finsetSum _ (fun a _ => (conditionalKernel_integrable hk hν a).mul_const (f a))]

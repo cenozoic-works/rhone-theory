@@ -64,7 +64,7 @@ section Chain2
 variable {K : Type*} [Field K] [CharZero K]
 
 theorem isUnit_C_thirtytwo : IsUnit (Polynomial.C (32 : K)) :=
-  isUnit_C_of_ne_zero (by norm_num)
+  Polynomial.isUnit_C.mpr ((show (32 : K) ≠ 0 by norm_num).isUnit)
 
 theorem chain_criterion_two (E : Polynomial K) : IsCoprime (Polynomial.C (32 : K)) E :=
   isCoprime_of_isUnit_left isUnit_C_thirtytwo

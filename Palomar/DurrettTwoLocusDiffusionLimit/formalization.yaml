@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The two-locus Wright–Fisher chain with recombination converges to Durrett's four-haplotype diffusion"
+  description: "This entry proves the diffusion limit of the neutral two-locus, two-allele Wright–Fisher model with recombination, as stated in Durrett's Theorem 8.6, as weak convergence of laws on path space. The four-haplotype diffusion on the simplex of haplotype frequencies (z_AB, z_Ab, z_aB, z_ab) has covariance z_i(δ_ij − z_j) and drift −η_i R D, with D = z_AB z_ab − z_Ab z_aB and signs η = (+1, −1, −1, +1); its law is defined by a martingale problem with polynomial test functions. For every R ≥ 0 and every starting point in the simplex, this martingale problem has exactly one solution. In each generation of the chain, the haplotype frequencies are recombined deterministically with probability r per gamete and M gametes are then drawn multinomially. If M → ∞, M r → R, and the initial frequencies converge to z₀, the laws of the linearly interpolated frequency paths, with time sped up by M, converge weakly to that solution. The diploid form with 2(N + 1) gene copies is stated separately."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE"]
+  msc2020: ["60J70", "60F17", "60J60", "92D10"]
+
+sources:
+  - title: "Probability Models for DNA Sequence Evolution"
+    authors: ["Richard Durrett"]
+    type: "book"
+    id: "doi:10.1007/978-0-387-78168-6"
+    location: "2nd edition, 2008: section 8.2, Lemma 8.1 and Theorem 8.6, pp. 322–323"
+    relationship: formalizes
+    note: "Theorem 8.6 states that for the Wright–Fisher model with 2N gene copies, time run at rate 2N, and 2N r → R, the haplotype frequencies converge to the diffusion with drift −η_i R D and covariance z_i(δ_ij − z_j); the book derives the drift from Lemma 8.1 and the covariance from the multinomial sampling, and does not prove path-space convergence. wf_diploid_recombination_durrett_path_limit formalizes the theorem as weak convergence of path laws to the unique solution of the martingale problem, and ldWFChain_durrett_pathLaw_converges is the same statement for any sequence M of gene-copy numbers tending to infinity. The Lean proofs (uniform generator convergence on polynomials, a fourth-moment bound for the multinomial increments, tightness on path space, and uniqueness by reduction, after doubling time, to the uniqueness of the polynomial martingale problem of the general two-locus generator) were written in this project."
+    author_endorsement: "not-contacted"
+  - title: "Linkage disequilibrium due to random genetic drift"
+    authors: ["Tomoko Ohta", "Motoo Kimura"]
+    type: "article"
+    id: "doi:10.1017/S001667230000272X"
+    location: "Genetical Research 13(1):47–55, 1969; publication-level locator"
+    relationship: background
+    note: "Introduced the diffusion treatment of linkage disequilibrium between two linked loci under random drift and recombination, the model whose four-haplotype form is Durrett's Theorem 8.6. Their moment equations are not formalized here."
+    author_endorsement: "not-contacted"
+  - title: "Markov Processes: Characterization and Convergence"
+    authors: ["Stewart N. Ethier", "Thomas G. Kurtz"]
+    type: "book"
+    id: "doi:10.1002/9780470316658"
+    location: "Wiley, 1986; chapter 4 (martingale problems, convergence of Markov chains to diffusions) and chapter 10 (genetic models); chapter-level locators, not checked against the page text"
+    relationship: background
+    note: "The martingale-problem method for diffusion limits of Markov chains (generator convergence plus relative compactness implies weak convergence on path space), and diffusion approximations of multi-type Wright–Fisher models. The Lean proof follows this method; no statement of the book is transcribed."
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: "Objects. G = {A, a} × {B, b}, indexed as Fin 2 × Fin 2, and the haplotype simplex is the set of z : G → ℝ with z ≥ 0 and Σ z = 1. The Durrett generator, for a real polynomial f, is A_R f(z) = Σ_g (−η_g R D(z)) ∂_g f(z) + (1/2) Σ_(g,h) z_g([g = h] − z_h) ∂_g ∂_h f(z), with D(z) = z_AB z_ab − z_Ab z_aB, η_g = +1 for AB and ab and −1 for Ab and aB. A Durrett four-haplotype law started at x (IsDurrettFourGameteProcessLaw R x Q) is a probability measure Q on continuous paths [0, ∞) → ℝ^G with initial law the point mass at x, almost every path in the simplex at all times, and, for every polynomial f, all s ≤ t, finitely many times r_j ≤ s, and every bounded continuous h, ∫ (f(w_t) − f(w_s) − ∫_s^t A_R f(w_u) du) h(w_(r_1), …, w_(r_k)) dQ = 0. The chain ldWFChain M r on haplotype counts (a_AB, a_Ab, a_aB, a_ab) with sum M recombines the current frequencies (D becomes (1 − r) D, allele frequencies unchanged) and then draws the next counts from the multinomial distribution with M trials; its mutation parameter is fixed at 0, and the two hypotheses hmu0 : 0 ≤ 0 and hmu1 : 0 ≤ 1/2 that appear in the statements are the trivially true side conditions for that value. Paths are the piecewise linear interpolation of the frequencies a/M with generation m placed at time m/M. Theorem existsUnique_isDurrettFourGameteProcessLaw: for every R ≥ 0 and every x in the simplex there is exactly one Durrett four-haplotype law started at x. Theorem ldWFChain_durrett_pathLaw_converges: if M_N → ∞, 0 ≤ r_N ≤ 1, M_N r_N → R ≥ 0, and the initial frequencies a_N/M_N converge to z₀ in the simplex, then there is exactly one Durrett law Q started at z₀ such that, for every bounded continuous F on path space, the expectation of F of the interpolated frequency path under the chain started at a_N converges to ∫ F dQ; that is, the path laws converge weakly to the Durrett law. Theorem wf_diploid_recombination_durrett_path_limit: the same with M_N = 2(N + 1) gene copies (N + 1 diploid individuals) and 2(N + 1) r_N → R. Not covered: mutation and selection in the chain or the diffusion; more than two alleles or two loci; the change of variables to (X, Y, D) and the moment equations of Ohta and Kimura; convergence of stationary distributions or of absorption times; rates of convergence."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Durrett states the limit informally (drift and covariance of the limiting diffusion) for diploid populations of N individuals with time run at rate 2N; the Lean statements give weak convergence of laws on the space of continuous paths [0, ∞) → ℝ^(Fin 2 × Fin 2), for gamete-pool sampling of M gene copies per generation with time run at rate M, which is the same model when M = 2N (random union of gametes). The diploid statement indexes the population as N + 1 individuals so that it is positive. The limiting process is the unique solution of a martingale problem with polynomial test functions, tested against bounded continuous functions of the path at finitely many earlier times, not the solution of a stochastic differential equation. Chain paths are linearly interpolated between generations. The mutation parameter of the chain is fixed at 0 through two trivially true hypotheses that remain in the statements. Weak convergence is stated as convergence of expectations of every bounded continuous function on path space."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.DurrettTwoLocusDiffusionLimit"
+  statements:
+    - source: "Durrett 2008, sec. 8.2, Theorem 8.6 (the limiting diffusion: well-posedness)"
+      lean: "Rhone.Diffusion.existsUnique_isDurrettFourGameteProcessLaw"
+      module: "Rhone.Coalescent.TwoLocus.WrightFisherDiploidTwoLocusLimit"
+      status: "proved"
+    - source: "Durrett 2008, sec. 8.2, Theorem 8.6 (M gene copies, time rate M)"
+      lean: "Rhone.Palomar.DurrettTwoLocusDiffusionLimit.ldWFChain_durrett_pathLaw_converges"
+      module: "Palomar.DurrettTwoLocusDiffusionLimit.Solution"
+      status: "proved"
+    - source: "Durrett 2008, sec. 8.2, Theorem 8.6 (2N gene copies, time rate 2N)"
+      lean: "Rhone.Palomar.DurrettTwoLocusDiffusionLimit.wf_diploid_recombination_durrett_path_limit"
+      module: "Palomar.DurrettTwoLocusDiffusionLimit.Solution"
+      status: "proved"

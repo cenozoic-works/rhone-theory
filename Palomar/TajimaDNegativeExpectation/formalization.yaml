@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The mean of Tajima's D under neutrality: strict negativity for four sequences, a Gamma-mixture representation, and exact formulas under variable population size"
+  description: "This entry studies the expectation of Tajima's D itself, with its random denominator, under Kingman's coalescent with infinitely many sites, where the numerator π − S/a₁ has mean exactly 0. For a sample of n = 4 sequences and every mutation parameter θ > 0, the mean of D is strictly negative. For every n ≥ 4 the reciprocal of the denominator √(e₁S + e₂S(S − 1)) is written as an integral over a product of two Gamma laws with shape 1/2, which gives an exact mixture formula for D sample by sample and for its mean, and a criterion: if the generating function z ↦ E[(π − S/a₁) z^S] has a constant strict sign on 0 < z < 1, then the mean of D has the same sign. For a coalescent time-changed by any admissible population-size history and every n ≥ 4, the mean of D equals the mean, over genealogies, of an explicit size-biased Poisson expression, and it is the sum of the series over s of E[(π − S/a₁); S = s] / √(e₁s + e₂s(s − 1))."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["q-bio.PE", "math.PR"]
+  msc2020: ["92D10", "60J90", "62F03", "62P10"]
+
+sources:
+  - title: "The mean of Tajima's D under Kingman's coalescent: strict negativity for four sequences, a Gamma-mixture representation with a sign criterion, and exact formulas under variable population size"
+    type: original-proof
+    relationship: other
+    note: "Novelty unknown; no claim of priority. None of the listed sources states the results of this entry. The established mathematics it builds on is Tajima's statistic D and its coefficients (Tajima 1989), with the zero mean of the numerator π − S/a₁ shown there; the coalescent with Poisson mutations as presented by Durrett (2008); and the time change of Kingman's coalescent by a population-size history (Griffiths and Tavaré 1994). These are recorded below with relationship background. What this formalization presents relative to the cited sources is the set of statements in status.scope: strict negativity of the mean of D for n = 4 and every θ > 0; the representation of D, and of its mean, as an integral over a product of two Gamma laws with shape 1/2 for every n ≥ 4; the criterion that a constant strict sign of z ↦ E[(π − S/a₁) z^S] on 0 < z < 1 gives the sign of the mean of D; and, under variable population size, the size-biased Poisson formula for the mean of D and its series over the number of segregating sites. The independent formalization listed below proves that the mean of D equals a covariance and can be nonzero for a law that is not the coalescent; it does not give the sign under the coalescent."
+  - title: "Statistical method for testing the neutral mutation hypothesis by DNA polymorphism"
+    authors: ["Fumio Tajima"]
+    id: "doi:10.1093/genetics/123.3.585"
+    location: "Genetics 123(3), 1989, pp. 585-595: definition of D and of the coefficients a₁, a₂, b₁, b₂, c₁, c₂, e₁, e₂"
+    relationship: background
+    note: "Source of the statistic D = (π − S/a₁) / √(e₁S + e₂S(S − 1)) and its coefficients, which the library defines as in the registered entry PALOMAR-2026-10-29-000030. Tajima shows that the numerator has mean 0 and uses a distribution with mean 0 and variance 1 to approximate the law of D; the exact mean of D, and its sign, are not derived in the paper. No theorem of the paper is formalized here."
+  - title: "Probability Models for DNA Sequence Evolution"
+    authors: ["Richard Durrett"]
+    id: "doi:10.1007/978-0-387-78168-6"
+    location: "2nd edition, 2008, sec. 2.4.1 and eq. (2.30)"
+    relationship: background
+    note: "Textbook presentation of Tajima's D under the coalescent with Poisson mutations, the setting used here. The statements of this entry are not in the book."
+  - title: "Sampling theory for neutral alleles in a varying environment"
+    authors: ["Robert C. Griffiths", "Simon Tavaré"]
+    id: "doi:10.1098/rstb.1994.0079"
+    location: "Phil. Trans. R. Soc. B 344(1310), 1994, pp. 403-410, sec. 2"
+    relationship: background
+    note: "The coalescent of a population of variable size as a time change of Kingman's coalescent, which is the model of variableSizeTajimaD_exact and variableSizeTajimaD_sector_series. No theorem of the paper is restated."
+  - title: "atlas-lean"
+    authors: ["facebookresearch"]
+    type: other
+    id: "https://github.com/facebookresearch/atlas-lean/tree/8fa1788d0d1a5673304e9b51348c29b91c2a435a"
+    location: "Domains/Biology/PopulationGenetics/Coalescent/TajimaDNormalized.lean: integral_tajimaD_eq_covariance, exists_integral_tajimaD_ne, inv_sqrt_tajimaVarEstimator_le (file first committed 2026-11-20)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "Under Kingman's coalescent the mean of D equals the covariance of the numerator with the reciprocal of the denominator, and, for a two-point law that is not the coalescent, a zero-mean numerator with a nonzero mean of D. This is related to the question studied here, but the sign of the mean of D under the coalescent, the Gamma mixture, and the variable-size formulas are not there. An independent formalization."
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+
+status:
+  scope: "Objects. markedKingmanLaw n θ is the joint law of Kingman's coalescent of n labelled samples (each pair of lineages coalesces at rate 1) and conditionally independent Poisson numbers of mutations of mean (θ/2) × length on its branch segments; variableSizeMarkedLaw n ν θ is the same with the genealogy time-changed by an admissible size history ν (positive, with 1/ν locally integrable and ∫₀^∞ 1/ν = ∞). S is the total number of mutations, π the sum over segments of 2b(n − b)/(n(n − 1)) times the segment's count, b being the number of samples below it, and D = (π − S/a₁) / √(e₁S + e₂S(S − 1)) with Tajima's rational coefficients, and D = 0 when e₁S + e₂S(S − 1) ≤ 0, in particular when S = 0. tajimaGammaMeasure e₁ e₂ is the product of the Gamma laws with shape 1/2 and rates 1 and e₁/e₂ on the positive half-line. Theorems. (1) markedKingman_four_tajimaD_integral_neg: for n = 4 and every θ > 0, E[D] < 0 under markedKingmanLaw 4 θ (a strict inequality, so D is integrable). (2) markedKingmanTajimaD_gamma_mixture: for n ≥ 4 and every sample point, D = e₁^(−1/2) ∫ (π − S/a₁) exp(−(u₁ + u₂))^(S − 1) d(tajimaGammaMeasure e₁ e₂)(u₁, u₂), with natural-number subtraction in the exponent, so that the S = 0 case gives 0 on both sides. (3) markedKingman_tajimaD_gamma_expectation: for n ≥ 4 and θ ≥ 0, E[D] equals e₁^(−1/2) times the Gamma-mixture integral of E[(π − S/a₁) exp(−(u₁ + u₂))^(S − 1)]. (4) markedKingman_tajimaD_integral_sign_of_centered_pgf: for n ≥ 4, θ ≥ 0, and a real number σ (σ = −1 or 1 in use), if σ E[(π − S/a₁) z^S] > 0 for every 0 < z < 1, then σ E[D] > 0. (5) variableSizeTajimaD_exact: for n ≥ 4, every admissible ν, and θ ≥ 0, E[D] under variableSizeMarkedLaw n ν θ equals the mean over genealogies q of (Σ_b (2b(n − b)/(n(n − 1)) − 1/a₁) λ_b(q)) × E[1/√(e₁(K + 1) + e₂(K + 1)K)], where λ_b(q) is the Poisson mean on segment b and K is Poisson with mean Σ_b λ_b(q). (6) variableSizeTajimaD_sector_series: under the same hypotheses, the series over s ≥ 0 of E[(π − S/a₁); S = s] / √(e₁s + e₂s(s − 1)) converges to E[D]. Not covered: the sign of E[D] for n ≥ 5 (only the criterion (4) is proved, and its hypothesis is not verified for any n ≥ 5); the sign of E[D] under variable population size; higher moments and the law of D; the moments of the numerator and the unbiased variance estimate, which are in the registered entry PALOMAR-2026-10-29-000030 and are not repeated here."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "D is totalized: it is 0 whenever the variance estimate is nonpositive, in particular when S = 0 (where Tajima's D is undefined), so E[D] is the unconditional mean of D with D = 0 on {S = 0}, not the mean conditional on S ≥ 1. Expectations are Bochner integrals; in (1) the strict inequality rules out the zero value of a non-integrable function. The model is the coalescent with Poisson mutations (infinitely many sites), with time scaled so that each pair coalesces at rate 1 and mutations fall at rate θ/2 per unit length; no finite-population model is used. The Gamma laws are measures on the subtype of positive reals with the Gamma density. Variable population size is a deterministic time change of the genealogy."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.TajimaDNegativeExpectation"
+  statements:
+    - source: "No published source found (sign of the mean of Tajima's D at n = 4); statistic of Tajima 1989"
+      lean: "Rhone.Statistics.markedKingman_four_tajimaD_integral_neg"
+      module: "Rhone.Statistics.TajimaD.FourSampleMean"
+      status: "proved"
+    - source: "No published source found (Gamma-mixture representation of D)"
+      lean: "Rhone.Statistics.markedKingmanTajimaD_gamma_mixture"
+      module: "Rhone.Statistics.TajimaD.GammaMixture"
+      status: "proved"
+    - source: "No published source found (Gamma-mixture formula for the mean of D)"
+      lean: "Rhone.Statistics.markedKingman_tajimaD_gamma_expectation"
+      module: "Rhone.Statistics.TajimaD.GammaMixture"
+      status: "proved"
+    - source: "No published source found (sign criterion for the mean of D)"
+      lean: "Rhone.Statistics.markedKingman_tajimaD_integral_sign_of_centered_pgf"
+      module: "Rhone.Statistics.TajimaD.GammaMixture"
+      status: "proved"
+    - source: "No published source found (mean of D under variable size); model of Griffiths and Tavaré 1994"
+      lean: "Rhone.Statistics.VariableSizeTajimaExpectation.variableSizeTajimaD_exact"
+      module: "Rhone.Statistics.TajimaD.VariableSizeTajimaExpectation"
+      status: "proved"
+    - source: "No published source found (series over the number of segregating sites)"
+      lean: "Rhone.Statistics.VariableSizeTajimaExpectation.variableSizeTajimaD_sector_series"
+      module: "Rhone.Statistics.TajimaD.VariableSizeTajimaExpectation"
+      status: "proved"

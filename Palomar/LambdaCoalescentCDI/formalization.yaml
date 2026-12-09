@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Schweinsberg's criterion for a Λ-coalescent to come down from infinity"
+  description: "This entry formalizes Schweinsberg's necessary and sufficient condition for a Λ-coalescent to come down from infinity, in its finite-sample form. For a finite measure Λ on [0, 1], let γ_b be the rate at which the number of blocks decreases when there are b blocks, and consider the block-counting chains of the finite-sample Λ-coalescents. The entry proves that if the sum over b ≥ 2 of 1/γ_b is finite (the sum being taken in [0, ∞] with 1/0 = ∞), then at every positive time the number of blocks is tight uniformly in the sample size and the initial block count, and conversely that uniform tightness at some fixed time implies that the sum is finite. It also proves that the series diverges for the Bolthausen–Sznitman coalescent, so that, by Schweinsberg's criterion, this coalescent does not come down from infinity."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE"]
+  msc2020: ["60J90", "60G09", "92D10"]
+
+sources:
+  - title: "A Necessary and Sufficient Condition for the Λ-Coalescent to Come Down from Infinity"
+    authors: ["Jason Schweinsberg"]
+    id: "doi:10.1214/ECP.v5-1013"
+    location: "Electronic Communications in Probability 5 (2000), 1-11: the main theorem (coming down from infinity if and only if the sum of 1/γ_b converges)"
+    relationship: formalizes
+    note: "The original source of the criterion. lambda_semigroup_kernel_uniform_tightness and lambda_reciprocalCriterion_of_tight_tails formalize its two directions at the level of the finite-sample block-counting chains; the equivalence for the infinite process is not part of this entry. The Lean proofs were written in this project; the sufficiency direction uses a mean-descent-time bound adapted from the Descent repository (see below)."
+  - title: "Recent progress in coalescent theory"
+    authors: ["Nathanaël Berestycki"]
+    id: "doi:10.21711/217504322009/em161"
+    location: "Ensaios Matemáticos 16 (2009); arXiv:0909.3985: Definition 3.1 (p. 65), Theorem 3.1 and eq. (53) (p. 66), Theorem 3.7 and eq. (71) (p. 77), Lemma 3.1 (p. 78), Corollary 3.2 (p. 79)"
+    relationship: formalizes
+    note: "Survey statement of the criterion for every finite measure Λ on [0, 1] (Theorem 3.7, with γ_b as in eq. (71)) and of its corollary that the Bolthausen–Sznitman coalescent does not come down from infinity (Corollary 3.2), whose divergence statement reciprocal_decreaseRate_lebesgue_tsum_eq_top formalizes. Definition 3.1 and Theorem 3.1 (Pitman's rates λ_{b,k}) are the definitions used for the finite-sample chains."
+  - title: "Coalescents with multiple collisions"
+    authors: ["Jim Pitman"]
+    id: "doi:10.1214/aop/1022874819"
+    location: "Annals of Probability 27 (1999), 1870-1902: the characterization of Λ-coalescent merger rates (restated as Theorem 3.1 of Berestycki 2009)"
+    relationship: background
+    note: "Source of the Λ-coalescent and its merger rates λ_{b,k} = ∫ x^(k-2) (1 - x)^(b-k) Λ(dx), which define the finite-sample chains here. The infinite process itself is not constructed in this entry."
+  - title: "On Ruelle's probability cascades and an abstract cavity method"
+    authors: ["Erwin Bolthausen", "Alain-Sol Sznitman"]
+    id: "doi:10.1007/s002200050450"
+    location: "Communications in Mathematical Physics 197 (1998), 247-276"
+    relationship: background
+    note: "Origin of the Bolthausen–Sznitman coalescent, the case Λ = Lebesgue measure on [0, 1] treated in reciprocal_decreaseRate_lebesgue_tsum_eq_top."
+  - title: "Descent"
+    authors: ["SauersML"]
+    type: other
+    id: "https://github.com/SauersML/Descent/tree/28bbf4915b40b80e84ec9354e0bf450b0e4c7120"
+    location: "Descent/Coalescent/DecreaseRate.lean: decreaseRate; Descent/Coalescent/ComingDownCriterion.lean: comesDownFromInfinity, kingman_comesDownFromInfinity, star_not_comesDownFromInfinity, sum_bolthausenSznitman_rate; Descent/Coalescent/SchweinsbergBound.lean: sum_inv_diff_ge, meanTime_le_sum, schweinsberg_comesDownFromInfinity (files first committed 2026-08-05)"
+    license: "Apache-2.0"
+    relationship: adapts
+    note: "The definition decreaseRate (γ_b) and the lemma sum_inv_diff_ge used in the sufficiency proof were ported, with attribution, from this repository into Rhone.Coalescent.Lambda.SchweinsbergBound. Descent states the criterion as a summability condition on the rates, proves it for Kingman's coalescent and its failure for the star coalescent, computes γ_b for the Bolthausen–Sznitman coalescent, and bounds the mean descent time from the criterion through the expected-time recursion; it does not construct the infinite process and does not prove the equivalence with coming down from infinity."
+  - title: "atlas-lean"
+    authors: ["facebookresearch"]
+    type: other
+    id: "https://github.com/facebookresearch/atlas-lean/tree/8fa1788d0d1a5673304e9b51348c29b91c2a435a"
+    location: "Domains/Biology/PopulationGenetics/Coalescent/LambdaComingDown.lean: blockDrift, blockDrift_eq, blockDrift_mono, blockDrift_volume; Domains/Biology/PopulationGenetics/Coalescent/LambdaCoalescent.lean: mergerRate, mergerRate_volume (files first committed 2026-11-20)"
+    license: "Apache-2.0 (with an added notice on machine-learning use)"
+    relationship: other
+    note: "Defines the same block-count drift γ_b, proves Schweinsberg's integral formula for it, its monotonicity, and its closed form for the Bolthausen–Sznitman coalescent (the quantity whose reciprocal series is shown to diverge in reciprocal_decreaseRate_lebesgue_tsum_eq_top). The criterion itself is not stated or proved there. Independent formalization."
+
+related_formalizations:
+  - id: "https://github.com/SauersML/Descent"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); two declarations were ported from it with attribution, as described under sources."
+  - id: "https://github.com/facebookresearch/atlas-lean"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0 with an added notice); the overlap is described under sources."
+
+status:
+  scope: "Objects. Λ is a measure on the real line whose mass on [0, 1] is finite; only its restriction to [0, 1] enters. Pitman's rate is λ_{b,k} = ∫_[0,1] x^(k-2) (1 - x)^(b-k) Λ(dx), with 0^0 = 1, and γ_b = Σ_{k=2..b} (k - 1) C(b, k) λ_{b,k}. The criterion is that Σ_{b≥2} 1/γ_b, computed in the extended nonnegative reals with 1/0 = ∞, is finite. For each n, the block-counting chain on {0, ..., n} jumps from b to b - k + 1 at rate C(b, k) λ_{b,k}, and the finite-sample Λ-coalescent is the continuous-time chain on partitions of {0, ..., n - 1} in which each set of k of the b blocks merges at rate λ_{b,k}. Theorem lambda_semigroup_kernel_uniform_tightness: if the criterion holds, then for every t > 0 and ε > 0 there is m ≥ 1 such that, for every n and every initial block count b ≤ n, the block-counting chain has more than 2m blocks at time t with probability at most ε. Theorem lambda_reciprocalCriterion_of_tight_tails: conversely, if for some t ≥ 0 the number of blocks at time t of the chain started from n blocks is tight uniformly in n (for every ε > 0 there is B with probability of more than B blocks at most ε for all n), then the criterion holds. Theorem reciprocal_decreaseRate_lebesgue_tsum_eq_top: for Λ equal to Lebesgue measure on [0, 1] (the Bolthausen–Sznitman coalescent) the series Σ 1/γ_b diverges, so by the previous theorem the block counts of its finite-sample chains are not tight uniformly in n at any fixed time. Not covered: the construction of the infinite Λ-coalescent and the almost-sure statement that it has finitely many blocks at every positive time, the speed of coming down from infinity, the equivalent criterion of Grey type on the Laplace exponent, the dust criterion, the Beta-coalescent family beyond the Bolthausen–Sznitman case, coming down from infinity for Ξ-coalescents, and Pitman's Poisson construction of the process."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Λ is a measure on the real line with finite mass on [0, 1], and only its restriction to [0, 1] is used; the statements cover every such Λ, including Λ = 0 and measures with an atom at 1. The criterion is stated in the extended nonnegative reals, where 1/0 = ∞, so that a vanishing γ_b (for example when Λ = 0) makes the series infinite; this is the convention of the sources, and it differs from a real-valued summability predicate in Lean, for which 1/0 = 0. The infinite Λ-coalescent is not constructed, and coming down from infinity is expressed through the finite-sample chains. The finite-sample statements are about the block-counting chains, whose laws are those of the number of blocks of the finite-sample coalescents; uniform tightness is stated for a fixed time rather than through the time to reach one block used in the published proofs."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.LambdaCoalescentCDI"
+  statements:
+    - source: "Schweinsberg 2000 (ECP), main theorem, sufficiency; Berestycki 2009, Theorem 3.7"
+      lean: "Rhone.Coalescent.lambda_semigroup_kernel_uniform_tightness"
+      module: "Rhone.Coalescent.Lambda.CDILambdaSufficiency"
+      status: "adapted"
+    - source: "Schweinsberg 2000 (ECP), main theorem, necessity; Berestycki 2009, Theorem 3.7 and Lemma 3.1"
+      lean: "Rhone.Coalescent.lambda_reciprocalCriterion_of_tight_tails"
+      module: "Rhone.Coalescent.Lambda.CDILambdaNecessity"
+      status: "adapted"
+    - source: "Berestycki 2009, Corollary 3.2 (Bolthausen–Sznitman case)"
+      lean: "Rhone.Coalescent.reciprocal_decreaseRate_lebesgue_tsum_eq_top"
+      module: "Rhone.Coalescent.Lambda.BolthausenSznitmanCDI"
+      status: "proved"

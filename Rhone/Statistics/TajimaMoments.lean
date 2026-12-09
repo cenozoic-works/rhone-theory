@@ -43,12 +43,12 @@ theorem tajimaB2_mul {n : ℕ} (hn : 2 ≤ n) :
 
 theorem tajimaE1_mul {n : ℕ} (hn : 2 ≤ n) :
     tajimaE1 n * tajimaA1 n = tajimaC1 n := by
-  have hpos : 0 < tajimaA1 n := zero_lt_harmonic (by omega)
+  have hpos : 0 < tajimaA1 n := harmonic_pos (by omega)
   exact div_mul_cancel₀ _ hpos.ne'
 
 theorem tajimaE2_mul {n : ℕ} (hn : 2 ≤ n) :
     tajimaE2 n * (tajimaA1 n ^ 2 + tajimaA2 n) = tajimaC2 n := by
-  have ha1 : 0 < tajimaA1 n := zero_lt_harmonic (by omega)
+  have ha1 : 0 < tajimaA1 n := harmonic_pos (by omega)
   have ha2 : 0 ≤ tajimaA2 n := by
     unfold tajimaA2
     exact Finset.sum_nonneg fun _ _ => div_nonneg (by norm_num) (sq_nonneg _)

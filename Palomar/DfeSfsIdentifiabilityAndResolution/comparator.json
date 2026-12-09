@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.DfeSfsIdentifiabilityAndResolution.Challenge",
+  "solution_module": "Palomar.DfeSfsIdentifiabilityAndResolution.Solution",
+  "theorem_names": [
+    "Rhone.Statistics.EValues.dfe_moment_match_chisq_le",
+    "Rhone.Statistics.EValues.unconditional_dfe_resolution_floor",
+    "Rhone.Statistics.DistributionOfFitnessEffects.dfe_nonidentifiable_known_theta",
+    "Rhone.Statistics.DistributionOfFitnessEffects.dfe_nonidentifiable_unknown_theta",
+    "Rhone.Statistics.DistributionOfFitnessEffects.truncExp_moments_unique_of_atoms",
+    "Rhone.Statistics.DistributionOfFitnessEffects.atomic_dfe_sfs_identified_at_2k",
+    "Rhone.Statistics.DistributionOfFitnessEffects.constant_size_four_sample_dfe_separator",
+    "Rhone.Statistics.Identifiability.genicPrf_four_epoch_threshold",
+    "Rhone.Statistics.Identifiability.positive_five_genic_epoch_overlap_sup_sharp_bracket"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

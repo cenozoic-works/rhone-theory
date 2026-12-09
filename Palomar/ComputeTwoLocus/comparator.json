@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.ComputeTwoLocus.Challenge",
+  "challenge_module": "Palomar.ComputeTwoLocus.Challenge",
   "solution_module": "Palomar.ComputeTwoLocus.Solution",
   "theorem_names": [
     "Rhone.Palomar.ComputeTwoLocus.q_correct",

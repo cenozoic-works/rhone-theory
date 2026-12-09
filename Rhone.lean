@@ -5,6 +5,7 @@ Authors: Cenozoic Works
 -/
 module
 
+public import Rhone.External
 public import Rhone.Combinatorics
 public import Rhone.LinearAlgebra
 public import Rhone.Algebra
@@ -17,4 +18,24 @@ public import Rhone.Coalescent
 public import Rhone.Statistics
 public import Rhone.Computation
 
-/-! # Population genetics in Lean 4 over Mathlib -/
+public import Rhone.External.ADR11
+
+public import Rhone.MarkovChain.WrightFisher.InhomogeneousPathFisher
+
+public import Rhone.Statistics.SelectionInference.DeadlineOptimalFisher
+
+public import Rhone.Probability.Fisher.DeterministicGap
+
+public import Rhone.Statistics.SelectionInference.VariableWrightFisherInformation
+
+public import Rhone.Statistics.SelectionInference.VariableWrightFisherEndpointInformation
+
+public import Rhone.Statistics.SelectionInference.WrightFisherBayesBound
+
+public import Rhone.Statistics.SelectionInference.WrightFisherGaussianPrior
+
+public import Rhone.Statistics.SelectionInference.VariableWrightFisherSelectedEndpointInformation
+
+public import Rhone.Statistics.SelectionInference.WrightFisherFixationInformation
+
+/-! # Population genetics in Lean 4 -/

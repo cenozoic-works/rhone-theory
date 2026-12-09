@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.HalfLineSkorokhodJ1.Challenge",
+  "solution_module": "Palomar.HalfLineSkorokhodJ1.Solution",
+  "theorem_names": [
+    "Rhone.MarkovChain.polishSpace_averagedHalfLineTopology",
+    "Rhone.MarkovChain.averagedHalfLine_tendsto_iff_globalClockAlignment",
+    "Rhone.Palomar.HalfLineSkorokhodJ1.isCompact_closure_averagedHalfLine_iff_compactContainment_flexibleMeshOscillation",
+    "Rhone.Palomar.HalfLineSkorokhodJ1.isTight_averagedHalfLine_iff_compactContainment_flexibleMeshOscillation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -110,4 +110,41 @@ theorem coupling_transfer [DecidableEq X] {P Q : Law X}
     |rejection P φ - rejection Q φ| ≤ ε :=
   (coupling_difference_le R φ hφ).trans hbudget
 
+section Readout
+
+variable {Y : Type*} [Fintype Y]
+
+noncomputable def readoutRejection (P : Law X) (K : X → Law Y) (φ : Y → ℝ) : ℝ :=
+  ∑ y, (∑ x, P.mass x * (K x).mass y) * φ y
+
+theorem readoutRejection_eq (P : Law X) (K : X → Law Y) (φ : Y → ℝ) :
+    readoutRejection P K φ = rejection P (fun x => rejection (K x) φ) := by
+  unfold readoutRejection rejection
+  simp only [Finset.sum_mul, mul_assoc]
+  rw [Finset.sum_comm]
+  simp only [Finset.mul_sum]
+
+private theorem rejection_unit (P : Law Y) (φ : Y → ℝ)
+    (hφ : ∀ y, 0 ≤ φ y ∧ φ y ≤ 1) : 0 ≤ rejection P φ ∧ rejection P φ ≤ 1 := by
+  constructor
+  · exact Finset.sum_nonneg fun y _ => mul_nonneg (P.nonneg y) (hφ y).1
+  · rw [← P.total]
+    exact Finset.sum_le_sum fun y _ => by
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left (hφ y).2 (P.nonneg y)
+
+theorem readout_rejection_difference_le (P Q : Law X) (K : X → Law Y) (φ : Y → ℝ)
+    (hφ : ∀ y, 0 ≤ φ y ∧ φ y ≤ 1) :
+    |readoutRejection P K φ - readoutRejection Q K φ| ≤ totalVariation P Q := by
+  simp only [readoutRejection_eq]
+  exact rejection_difference_le P Q _ fun x => rejection_unit (K x) φ hφ
+
+theorem readout_coupling_difference_le [DecidableEq X] {P Q : Law X}
+    (R : Coupling P Q) (K : X → Law Y) (φ : Y → ℝ)
+    (hφ : ∀ y, 0 ≤ φ y ∧ φ y ≤ 1) :
+    |readoutRejection P K φ - readoutRejection Q K φ| ≤ mismatch R := by
+  simp only [readoutRejection_eq]
+  exact coupling_difference_le R _ fun x => rejection_unit (K x) φ hφ
+
+end Readout
+
 end Rhone.Statistics.DependenceBudget

@@ -29,7 +29,7 @@ theorem ac_sqrt_of_pos {f : ℝ → ℝ} {a b : ℝ}
   have hdiff : ContDiffOn ℝ 1 Real.sqrt (Icc (f m) C) :=
     contDiffOn_id.sqrt (fun x hx => ne_of_gt ((hpos m hm).trans_le hx.1))
   obtain ⟨K, hK⟩ := hdiff.exists_lipschitzOnWith (by decide) (convex_Icc _ _) isCompact_Icc
-  apply ac_comp_lipschitzOn f Real.sqrt (Icc (f m) C) hf hK
+  apply hK.comp_absolutelyContinuousOnInterval ?_ hf
   intro t ht
   exact ⟨hmin ht, (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hC t ht)⟩
 

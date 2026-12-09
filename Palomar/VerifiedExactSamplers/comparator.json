@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Palomar.VerifiedExactSamplers.Challenge",
+  "solution_module": "Palomar.VerifiedExactSamplers.Solution",
+  "theorem_names": [
+    "Rhone.Computation.FairPrefix.eventual_success_mass",
+    "Rhone.Computation.FairPrefix.never_decides_null",
+    "Rhone.Computation.FairPrefix.fair_bits_bernoulli",
+    "Rhone.Computation.FairPrefix.fair_bits_bernoulli_terminates",
+    "Rhone.Computation.FairPrefix.expected_bitCost_le_two",
+    "Rhone.Computation.FairPrefix.fair_bits_expected_cost",
+    "Rhone.Computation.FairPrefix.output_hasLaw",
+    "Rhone.Computation.AliasSampler.columnLaw_eq_mass",
+    "Rhone.Computation.AliasSampler.check_output_law",
+    "Rhone.Computation.AliasSampler.check_column_law"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

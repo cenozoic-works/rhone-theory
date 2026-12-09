@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The infinite exchangeable Ewens partition of the natural numbers: existence and uniqueness"
+  description: "For every real θ > 0 there is exactly one probability measure on the equivalence relations on the natural numbers whose restriction to {0, …, n − 1} has the labelled Ewens (Chinese restaurant) law with parameter θ for every n. This law is invariant under every permutation of the natural numbers, and its restriction along any injection of a finite label set into the natural numbers again has the Ewens law. A measure on these equivalence relations is determined by its restrictions to the initial segments, so any measure with the Ewens restrictions is this law; no separate normalization or exchangeability hypothesis is needed."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE"]
+  msc2020: ["60G09", "60C05", "92D10"]
+
+sources:
+  - title: "Random partitions in population genetics"
+    authors: ["J. F. C. Kingman"]
+    id: "doi:10.1098/rspa.1978.0089"
+    relationship: formalizes
+    note: "Introduces partition structures (families of laws on partitions of n, consistent under deletion of a uniformly chosen individual), with the Ewens laws as the leading example, as the sampling laws of an infinite population. infiniteEwensLaw_existsUnique formalizes, for the Ewens family, the passage from this consistent family of finite laws to a single exchangeable law on partitions of the natural numbers whose restrictions are the finite Ewens laws. The deletion consistency of the finite Ewens laws is registered as part of PALOMAR-2026-10-29-000012 (EwensUrn) and is not restated here. The article was not opened during this review, so no locator is given."
+  - title: "Recent progress in coalescent theory"
+    authors: ["Nathanaël Berestycki"]
+    id: "arXiv:0909.3985"
+    location: "Definition 1.1, p. 8; the Chinese restaurant process, eq. (8) and the paragraph after it, p. 17; Theorem 1.6, p. 19"
+    relationship: formalizes
+    note: "Definition 1.1 defines an exchangeable random partition by invariance under permutations of the natural numbers with finite support; infiniteEwensLaw_existsUnique proves invariance under every permutation. The paragraph after eq. (8) builds a random partition of the natural numbers from the consistent Chinese restaurant partitions of the initial segments, and Theorem 1.6 gives the probability of each partition of {1, …, n}; the Lean finite law crpPartition has exactly these probabilities. The identification with Poisson–Dirichlet(0, θ) in Theorem 1.5 is not part of this entry. Locators were checked in the arXiv v1 PDF."
+  - title: "Exchangeability and related topics"
+    authors: ["David J. Aldous"]
+    id: "doi:10.1007/BFb0099421"
+    relationship: background
+    note: "Standard account of exchangeable random partitions of the natural numbers and of the Chinese restaurant construction of the Ewens family; used as background for the infinite object. No statement is transcribed from it, and the notes were not opened during this review."
+  - title: "Combinatorial Stochastic Processes"
+    authors: ["Jim Pitman"]
+    id: "doi:10.1007/b11601500"
+    location: "Chapter 2 (exchangeable random partitions) and sec. 3.1 (the Chinese restaurant process)"
+    relationship: background
+    note: "Modern reference for exchangeable random partitions of the natural numbers and the Chinese restaurant process; background only."
+  - title: "Descent"
+    authors: ["SauersML"]
+    type: other
+    id: "https://github.com/SauersML/Descent/tree/28bbf4915b40b80e84ec9354e0bf450b0e4c7120"
+    location: "Descent/Coalescent/Infinite.lean: EInf, restrictInf, ofCompatible, eq_ofCompatible; Descent/Coalescent/Uniqueness.lean: eq_of_restrictInf_eq; Descent/Coalescent/Encoding.lean; Descent/Coalescent/Ewens.lean: sum_ewensWeight (files first committed 2026-08-05)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "The representation of partitions of the natural numbers as equivalence relations, their restrictions to initial segments, the binary-coordinate measurable structure, and the permutation action used in this entry's statements are ported from this repository, with provenance recorded in the library's source headers. eq_of_restrictInf_eq proves that measures on these equivalence relations agreeing on all restrictions are equal, which is the uniqueness mechanism behind ewensPartitionLaw_unique; sum_ewensWeight is the finite normalization. The existence of the infinite law (the projective-limit step) is listed as open in that repository and is proved here. An independent formalization."
+  - title: "formalpedia"
+    authors: ["prove2me"]
+    type: other
+    id: "https://github.com/prove2me/formalpedia/tree/082b32d5d4099d88e510efc822346b699a9584fa"
+    location: "KellyReversibility.Genetics.ewens_sum_eq_one and ewens_sampling_consistency (envs/0df444a/Solutions; solutions accepted 2026-10-06 and 2026-10-09)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "The Ewens sampling formula on integer partitions sums to one and is consistent under subsampling, which is the consistency of the finite laws that the infinite law here extends; no infinite partition is constructed there. An independent formalization."
+  - title: "linglib"
+    authors: ["linglib-community"]
+    type: other
+    id: "https://github.com/linglib-community/linglib/tree/74b843ed5afebca21d66bcaeed274d12bea687ce"
+    location: "Linglib/Core/Probability/Distributions/PitmanYor.lean: crpRule, pitmanYor_singleton, pitmanYorEPPF_zero_left (file first committed 2026-10-01)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "The two-parameter Chinese restaurant rule and partition law on finite sets, whose case alpha = 0 is the finite Ewens law; no law on partitions of the natural numbers is constructed there. An independent formalization."
+  - title: "atlas-lean"
+    authors: ["facebookresearch"]
+    type: other
+    id: "https://github.com/facebookresearch/atlas-lean/tree/8fa1788d0d1a5673304e9b51348c29b91c2a435a"
+    location: "Domains/Biology/PopulationGenetics/ChineseRestaurant.lean: crp_map_blockSizes_eq_hoppeLaw; Domains/Biology/PopulationGenetics/Ewens.lean: hoppeLaw_eq_ewensProb"
+    license: "Apache-2.0 text with an additional usage notice in the LICENSE file (GitHub reports NOASSERTION)"
+    relationship: other
+    note: "The Chinese restaurant process on a finite set and the Ewens law of its block sizes, overlapping only with the finite marginals used here; no infinite exchangeable partition is constructed there. An independent formalization."
+
+related_formalizations:
+  - id: "https://github.com/SauersML/Descent"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+  - id: "https://github.com/prove2me/formalpedia"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+  - id: "https://github.com/linglib-community/linglib"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+  - id: "https://github.com/facebookresearch/atlas-lean"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4); the overlap is described under sources."
+
+status:
+  scope: "Objects. The state space is the type of equivalence relations on the natural numbers, with the σ-algebra generated by the events {i ~ j}. A partition of {0, …, n − 1} is a Finpartition of Fin n, and finitePartitionRestriction n sends a relation to the partition of {0, …, n − 1} it induces. For real θ > 0, crpPartition θ n is the Chinese restaurant law on partitions of {0, …, n − 1}: a partition with k blocks of sizes n₁, …, n_k has probability θ^k (n₁ − 1)! ⋯ (n_k − 1)! / (θ(θ + 1)⋯(θ + n − 1)), with the empty partition having probability 1 when n = 0. Theorem infiniteEwensLaw_existsUnique: for every θ > 0 there is exactly one measure ν such that ν is a probability measure, its image under finitePartitionRestriction n is crpPartition θ n for every n, its image under the relabelling by any permutation of the natural numbers is ν itself, and for every n and every injection e of {0, …, n − 1} into the natural numbers the partition induced along e has law crpPartition θ n. Theorem ewensPartitionLaw_unique: for θ > 0, any two measures ν and κ on the equivalence relations whose images under finitePartitionRestriction n equal crpPartition θ n for every n are equal; neither is assumed finite or a probability measure (the case n = 0 forces total mass 1). Theorem ewensPartitionLaw_sampling: for θ > 0, any measure with those initial-segment restrictions also has the Ewens law crpPartition θ n along every injection of {0, …, n − 1} into the natural numbers. Not covered: the paintbox representation of this law and the identification of its directing measure with the Poisson–Dirichlet(θ) law (the representation theorem is a separate entry); asymptotic block frequencies; the two-parameter Pitman–Yor family; the derivation of the Ewens law from a population model; and any process in time."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Labels start at 0, so the initial segments are {0, …, n − 1}. A random partition is represented by its law, a measure on equivalence relations on the natural numbers, rather than by a random variable on an unspecified probability space. Probabilities of the finite laws are values of a probability mass function in the extended nonnegative reals. The finite Ewens law is stated on labelled set partitions (Finpartition) in the Chinese restaurant form θ^k ∏(n_i − 1)!/θ^(n) rather than on integer partitions. Invariance is proved for all permutations of the natural numbers, which is stronger than the finite-support invariance of the usual definition. Only θ > 0 is treated."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Coalescent"
+  statements:
+    - source: "Kingman 1978 (Proc. R. Soc. A); Berestycki 2009, Definition 1.1, eq. (8), Theorem 1.6"
+      lean: "Rhone.Coalescent.infiniteEwensLaw_existsUnique"
+      module: "Rhone.Coalescent.ExchangeablePartition.EwensPartitionLaw"
+      status: "proved"
+    - source: "Berestycki 2009, paragraph after eq. (8)"
+      lean: "Rhone.Coalescent.ewensPartitionLaw_unique"
+      module: "Rhone.Coalescent.ExchangeablePartition.EwensPartitionLaw"
+      status: "proved"
+    - source: "Berestycki 2009, Definition 1.1; Theorem 1.6"
+      lean: "Rhone.Coalescent.ewensPartitionLaw_sampling"
+      module: "Rhone.Coalescent.ExchangeablePartition.EwensPartitionLaw"
+      status: "proved"

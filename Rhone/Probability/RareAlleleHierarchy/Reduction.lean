@@ -55,9 +55,6 @@ theorem isCoprime_of_isUnit_left {a b : Polynomial K} (h : IsUnit a) : IsCoprime
   obtain ⟨u, rfl⟩ := h
   exact ⟨(↑u⁻¹ : Polynomial K), 0, by simp⟩
 
-theorem isUnit_C_of_ne_zero {c : K} (hc : c ≠ 0) : IsUnit (Polynomial.C c) :=
-  Polynomial.isUnit_C.mpr hc.isUnit
-
 end Criterion
 
 end Rhone.Probability.RareAlleleHierarchy

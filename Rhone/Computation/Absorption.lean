@@ -35,11 +35,4 @@ def wfKernel (n : Nat) : Array (Array Rat) :=
 def moranKernel (n : Nat) (r : Rat) : Array (Array Rat) :=
   ((List.range (n + 1)).map (Drift.moranTransition n r)).toArray
 
-def checkWfReport (n : Nat) (kernel : Array (Array Rat)) (table : Array Rat) : Bool :=
-  decide (kernel = wfKernel n) && checkWf n table
-
-def checkMoranReport (n : Nat) (r : Rat) (kernel : Array (Array Rat))
-    (table : Array Rat) : Bool :=
-  decide (kernel = moranKernel n r) && checkMoran n r table
-
 end Rhone.Computation.Absorption

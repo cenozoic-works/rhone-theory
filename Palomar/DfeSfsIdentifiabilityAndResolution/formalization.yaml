@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "What the expected site frequency spectrum reveals about selection: identifiability of atomic fitness-effect distributions, a two-point resolution floor, and exact selection–demography thresholds at sample sizes 4 and 5"
+  description: "This entry formalizes results on what the expected site frequency spectrum (SFS) of a sample of size n reveals about natural selection in the Poisson random field model of Sawyer and Hartl. A site with scaled genic selection coefficient a contributes to frequency class i (1 ≤ i ≤ n − 1) the amount p(a, n, i) = C(n, i) ∫₀¹ x^(i−1) (1 − x)^(n−i−1) (1 − e^(−a(1−x))) / (1 − e^(−a)) dx, which equals 1/i at a = 0; a distribution of fitness effects (DFE) mixes these spectra. Identifiability: for atoms at fixed distinct locations, the weights are not determined by the spectrum when there are at least n + 1 atoms and θ is known, or at least n atoms and θ is unknown; two DFEs with at most k atoms each, real weights, and equal total weight that give the same spectrum at a sample size n ≥ 2k are equal as measures; mixtures of distinct truncated exponential densities on [0, 1] are determined by their first m moments; and the contrast p(a, 4, 1) − 4 p(a, 4, 2) + 3 p(a, 4, 3) is strictly positive in total for every nonnegative mixture that puts positive weight on some a ≠ 0. Resolution floor: if two finitely supported DFEs on [−A, A] have equal moments of orders 2 to k + 1 of τ_m(a) = a^m / (m! (e^a − 1)), the χ² distance between their mean spectra is at most θ / (C(A) ((k + 1)! / A^(k+1))²) for every n ≥ 2, and when θ ≤ C(A) ((k + 1)! / A^(k+1))² the Kullback–Leibler divergence between the corresponding independent Poisson count laws is at most 1 and every test between them has summed error probabilities at least e^(−1)/2. Selection versus demography: there is a constant c with 7.43381 < c < 7.43382 such that the n = 4 genic spectrum with coefficient a is the expected spectrum of a neutral coalescent with some piecewise-constant population size exactly when a < c, and for n = 5 the supremum of the positive a whose spectrum is so matched lies in [3.9779, 3.97791]."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["q-bio.PE", "math.ST", "math.PR"]
+  msc2020: ["92D15", "62F10", "62B10", "60J90", "44A60"]
+
+sources:
+  - title: "Identifiability of atomic fitness-effect distributions, a two-point resolution floor, and exact selection–demography thresholds at sample sizes 4 and 5, from the expected site frequency spectrum of the Poisson random field model"
+    type: original-proof
+    relationship: other
+    note: "Novelty unknown; no claim of priority. None of the listed sources states the results of this entry. The established mathematics it builds on is the Poisson random field model of Sawyer and Hartl (1992), whose genic equilibrium density gives the spectrum p(a, n, i); the two-point lower-bound method with the Bretagnolle–Huber inequality and the comparison of Kullback–Leibler and χ² divergences (Tsybakov 2009, ch. 2); and the sign-change argument of Bhaskar and Song (2014) and the n = 4 geometry of neutral spectra of Rosen et al. (2018), which are used as methods or as context and are recorded below with relationship background. What this formalization presents relative to the cited sources is the set of statements in status.scope: the χ² bound under matched moments of τ_m and the resulting resolution floor for fitness-effect distributions; the two non-identifiability statements for atoms at fixed locations; uniqueness of truncated exponential mixtures from their first m moments and identifiability of atomic distributions at n ≥ 2k; the strictly positive n = 4 selection contrast; and the n = 4 threshold c in (7.43381, 7.43382) and the n = 5 bracket [3.9779, 3.97791] for matching genic spectra by piecewise-constant neutral histories."
+  - title: "Population genetics of polymorphism and divergence"
+    authors: ["Stanley A. Sawyer", "Daniel L. Hartl"]
+    id: "doi:10.1093/genetics/132.4.1161"
+    location: "the Poisson random field model and its equilibrium frequency density under genic selection (Genetics 132(4), 1992, pp. 1161-1176); no equation-level locator is claimed"
+    relationship: background
+    note: "Origin of the model: sites evolve independently, and a site under genic selection with scaled coefficient a has an equilibrium frequency density proportional to (1 − e^(−a(1−x))) / ((1 − e^(−a)) x (1 − x)). The Lean definition genicPrfBin is the sampling transform of that density, and the counts in the resolution-floor statements are independent Poisson variables with these means, as in the model. No theorem of the paper is restated; the identifiability, resolution, and threshold statements are not in it."
+  - title: "Introduction to Nonparametric Estimation"
+    authors: ["Alexandre B. Tsybakov"]
+    id: "doi:10.1007/b13794"
+    location: "Chapter 2, sec. 2.4, Lemma 2.6 (the Bretagnolle–Huber inequality) and Lemma 2.7 (Kullback–Leibler versus χ² divergence)"
+    relationship: background
+    note: "Standard tools of the two-point (Le Cam) lower-bound method. unconditional_dfe_resolution_floor combines the χ² bound of dfe_moment_match_chisq_le with the comparison of the two divergences and the Bretagnolle–Huber inequality, proved here for independent Poisson laws on the countable space of count vectors. The application to fitness-effect distributions is not in the book."
+  - title: "Fundamental limits on the accuracy of demographic inference based on the sample frequency spectrum"
+    authors: ["Jonathan Terhorst", "Yun S. Song"]
+    id: "doi:10.1073/pnas.1503717112"
+    location: "PNAS 112(25), 2015, pp. 7677-7682"
+    relationship: background
+    note: "Minimax lower bounds of the same two-point kind for inferring population-size histories from the SFS. The resolution floor here is the analogous statement for fitness-effect distributions in the Poisson random field model; it is not derived from this paper."
+  - title: "Descartes' rule of signs and the identifiability of population demographic models from genomic variation data"
+    authors: ["Anand Bhaskar", "Yun S. Song"]
+    id: "doi:10.1214/14-AOS1264"
+    location: "Theorem 4 (generalized Descartes' rule of signs) and Corollary 7 (Annals of Statistics 42(6), 2014, pp. 2469-2493; arXiv:1309.5056)"
+    relationship: background
+    note: "Identifiability of piecewise-defined population-size histories from the SFS by counting sign changes. truncExp_moments_unique_of_atoms and atomic_dfe_sfs_identified_at_2k use a sign-change argument of the same type for mixtures of selection coefficients; the DFE statements are not in the paper."
+  - title: "Can one learn history from the allelic spectrum?"
+    authors: ["Simon Myers", "Charles Fefferman", "Nick Patterson"]
+    id: "doi:10.1016/j.tpb.2008.01.001"
+    location: "Theoretical Population Biology 73(3), 2008, pp. 342-348"
+    relationship: background
+    note: "Shows that the expected SFS does not determine a general population-size history, which is the reason demography and selection can be confounded. The threshold statements make that confounding exact at n = 4 and n = 5; they are not in the paper."
+  - title: "Geometry of the sample frequency spectrum and the perils of demographic inference"
+    authors: ["Zvi Rosen", "Anand Bhaskar", "Sebastien Roch", "Yun S. Song"]
+    id: "doi:10.1534/genetics.118.300733"
+    location: "arXiv:1712.05035v1, Propositions 3.3 and 3.4 (the sets of expected and normalized spectra of piecewise-constant histories at n = 4); Genetics 210(2), 2018, pp. 665-682"
+    relationship: background
+    note: "Describes the set of expected spectra of piecewise-constant histories at n = 4 as the interior of a convex hull. genicPrf_four_epoch_threshold locates where the curve of genic spectra a ↦ (p(a, 4, i))ᵢ leaves that set; positive_five_genic_epoch_overlap_sup_sharp_bracket is the analogous bracket at n = 5. Neither statement appears in the paper."
+  - title: "atlas-lean"
+    authors: ["facebookresearch"]
+    type: other
+    id: "https://github.com/facebookresearch/atlas-lean/tree/8fa1788d0d1a5673304e9b51348c29b91c2a435a"
+    location: "Domains/Biology/PopulationGenetics/Coalescent/PiecewiseSpectra.lean: coalSet_three, normalize_coalSet, normalized_spectrum_four_one, boundary_endpoint_four (file first committed 2026-12-03)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "Formalizes parts of the n = 4 geometry of Rosen et al. (2018): first-coalescence vectors and normalized spectra of piecewise-constant histories. It contains no selection model and no threshold statement, so it overlaps only with the neutral side of genicPrf_four_epoch_threshold. An independent formalization."
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+
+status:
+  scope: "Objects. genicPrfBin a n i is p(a, n, i) above, with the integrand (1 − x) at a = 0. A DFE in the identifiability statements is a finite list of weights w_j and locations a_j; atomicDfeSfs w a n i = Σ_j w_j p(a_j, n, i), and atomicMass w a s is the total weight of the atoms located at s, so it does not depend on how atoms are listed or merged. In the resolution statements a DFE is a probability law ρ on a finite set S with selection coefficients γ : S → ℝ, the mean count in class i + 1 is θ Σ_s ρ(s) p(γ(s), n, i + 1), the counts are independent Poisson variables, poissonKL μ ν = Σ_i (μ_i log(μ_i/ν_i) − μ_i + ν_i) is the Kullback–Leibler divergence of the Poisson product laws, and C(A) = A / (2 (e^A − 1) (1 + A)² e^(2A)). In the threshold statements, a neutral history is a piecewise-constant population size with finitely many change points and positive sizes (IsEpochSchedule, piecewiseSize), and its expected spectrum is the mean of markedKingmanSfs under variableSizeMarkedLaw with mutation parameter 1: the Kingman coalescent time-changed by the size history, with Poisson mutations on its branches. Theorems. (1) dfe_moment_match_chisq_le: for A > 0, θ > 0, n ≥ 2, |γ(s)| ≤ A, and laws ρ₁, ρ₂ with equal moments Σ_s ρ(s) τ_m(γ(s)) for 2 ≤ m ≤ k + 1, the sum over i of (μ₁ᵢ − μ₂ᵢ)²/μ₂ᵢ is at most θ / (C(A) ((k + 1)! / A^(k+1))²); the bound does not depend on n. (2) unconditional_dfe_resolution_floor: under the same hypotheses and θ ≤ C(A) ((k + 1)! / A^(k+1))², poissonKL μ₁ μ₂ ≤ 1, and for every test φ with values in [0, 1] on count vectors, the error under ρ₂ plus the error under ρ₁ (sums over all count vectors) is at least e^(−1)/2. (3) dfe_nonidentifiable_known_theta: for n ≥ 1, k ≥ n + 1 distinct locations, and positive weights summing to 1, there are other positive weights summing to 1, with a different atomic mass function, giving the same p-mixture in every class 1 ≤ i < n. (4) dfe_nonidentifiable_unknown_theta: for n ≥ 1, k ≥ n distinct locations, θ₁ > 0, and positive weights summing to 1, there are θ₂ > 0 and positive weights w₂ summing to 1 with (θ₂, w₂) ≠ (θ₁, w₁), a different atomic mass function when n ≥ 2, and θ₂ × spectrum(w₂) = θ₁ × spectrum(w₁) in every class 1 ≤ i < n. (5) truncExp_moments_unique_of_atoms: for distinct a_1, …, a_m and real c_j, if Σ_j c_j ∫₀¹ y^r f_(a_j)(y) dy = 0 for every r < m, where f_a(y) = a e^(ay) / (e^a − 1) and f_0 = 1, then every c_j = 0. (6) atomic_dfe_sfs_identified_at_2k: two lists of at most k atoms with arbitrary real weights and locations, equal total weight, and equal spectra in every class 1 ≤ i < n with n ≥ 2k have equal atomic mass functions. (7) constant_size_four_sample_dfe_separator: for nonnegative weights with w_j > 0 and a_j ≠ 0 for some j, Σ_j w_j (p(a_j, 4, 1) − 4 p(a_j, 4, 2) + 3 p(a_j, 4, 3)) > 0; the contrast is 0 at a = 0. (8) genicPrf_four_epoch_threshold: there is c with 743381/100000 < c < 371691/50000 such that, for every real a, some piecewise-constant history has expected spectrum equal to p(a, 4, i) for i = 1, 2, 3 if and only if a < c. (9) positive_five_genic_epoch_overlap_sup_sharp_bracket: the supremum of the set of a > 0 for which some piecewise-constant history has expected spectrum p(a, 5, i) for i = 1, …, 4 lies in [3.9779, 3.97791]; since sSup is 0 in Lean for empty or unbounded sets, the statement also shows that this set is nonempty and bounded above. Not covered: continuous (non-atomic) DFEs; dominance other than genic selection; linked sites; the sharp number of atoms between the non-identifiability bounds (k ≥ n + 1 or k ≥ n) and the identifiability bound (n ≥ 2k); whether the n = 5 overlap set is an interval, and the exact n = 5 threshold; thresholds for n ≥ 6; and any statistical estimator."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Model: the Poisson random field is represented directly by its mean spectrum and by independent Poisson counts; no Wright–Fisher diffusion with selection is constructed, and genicPrfBin is taken as the definition of the genic spectrum. The scaled coefficient a corresponds to 2γ in the usual notation, and a > 0 favours the derived allele. DFEs are finitely supported throughout; the identifiability statements use arbitrary finite lists of atoms with real weights (positivity is assumed only where stated), and equality of DFEs means equality of the atomic mass function. In the threshold statements the mutation parameter is 1 and the genic spectrum is not multiplied by θ; since multiplying a size history by λ > 0 multiplies its expected spectrum by λ, matching the absolute spectrum is equivalent to matching up to a positive factor, but this equivalence is a remark and not a Lean statement. The neutral comparison class is piecewise-constant histories with any finite number of epochs, not all measurable size functions. The tests in the resolution floor are arbitrary functions with values in [0, 1] on count vectors, and the errors are infinite sums over that countable space; θ is the same for both hypotheses."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.DfeSfsIdentifiabilityAndResolution"
+  statements:
+    - source: "No published source found (χ² bound under moment matching); method of Tsybakov 2009, ch. 2"
+      lean: "Rhone.Statistics.EValues.dfe_moment_match_chisq_le"
+      module: "Rhone.Statistics.DistributionOfFitnessEffects.ResolutionFloor"
+      status: "proved"
+    - source: "No published source found (two-point resolution floor); Tsybakov 2009, Lemmas 2.6 and 2.7; cf. Terhorst and Song 2015"
+      lean: "Rhone.Statistics.EValues.unconditional_dfe_resolution_floor"
+      module: "Rhone.Statistics.DistributionOfFitnessEffects.ResolutionFloor"
+      status: "proved"
+    - source: "No published source found (non-identifiability, θ known)"
+      lean: "Rhone.Statistics.DistributionOfFitnessEffects.dfe_nonidentifiable_known_theta"
+      module: "Rhone.Statistics.DistributionOfFitnessEffects.SfsIdentifiability"
+      status: "proved"
+    - source: "No published source found (non-identifiability, θ unknown)"
+      lean: "Rhone.Statistics.DistributionOfFitnessEffects.dfe_nonidentifiable_unknown_theta"
+      module: "Rhone.Statistics.DistributionOfFitnessEffects.SfsIdentifiability"
+      status: "proved"
+    - source: "No published source found (moments of truncated exponential mixtures); sign-change method as in Bhaskar and Song 2014, Theorem 4"
+      lean: "Rhone.Statistics.DistributionOfFitnessEffects.truncExp_moments_unique_of_atoms"
+      module: "Rhone.Statistics.DistributionOfFitnessEffects.SfsIdentifiability"
+      status: "proved"
+    - source: "No published source found (identifiability of atomic DFEs at n ≥ 2k)"
+      lean: "Rhone.Statistics.DistributionOfFitnessEffects.atomic_dfe_sfs_identified_at_2k"
+      module: "Rhone.Statistics.DistributionOfFitnessEffects.SfsIdentifiability"
+      status: "proved"
+    - source: "No published source found (n = 4 selection contrast)"
+      lean: "Rhone.Statistics.DistributionOfFitnessEffects.constant_size_four_sample_dfe_separator"
+      module: "Rhone.Statistics.DistributionOfFitnessEffects.SfsIdentifiability"
+      status: "proved"
+    - source: "No published source found (n = 4 threshold); neutral geometry as in Rosen et al. 2018, Proposition 3.3"
+      lean: "Rhone.Statistics.Identifiability.genicPrf_four_epoch_threshold"
+      module: "Rhone.Statistics.Identifiability.GenicSfs.FourSfsThreshold"
+      status: "proved"
+    - source: "No published source found (n = 5 supremum bracket)"
+      lean: "Rhone.Statistics.Identifiability.positive_five_genic_epoch_overlap_sup_sharp_bracket"
+      module: "Rhone.Statistics.Identifiability.GenicSfs.FiveSfsNearEdgeWitness"
+      status: "proved"

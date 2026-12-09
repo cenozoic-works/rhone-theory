@@ -186,3 +186,22 @@ theorem IsStationary.eq_of_irreducible (hirr : R.IsIrreducible) {π ρ : S → �
 end Analysis
 
 end Rhone.MarkovChain.RateChain
+
+namespace Rhone.MarkovChain.FinChain
+
+open Finset Matrix
+
+theorem exists_stationary_probability {S : Type*} [Fintype S] [Nonempty S]
+    (C : FinChain S) : ∃ π : S → ℝ, (∀ x, 0 ≤ π x) ∧ (∑ x, π x = 1) ∧ π ᵥ* C.P = π := by
+  classical
+  let R : RateChain S :=
+    { Q := C.P - 1
+      off_diag_nonneg := fun x y hxy => by
+        simpa [Matrix.one_apply, hxy] using C.nonneg x y
+      row_sum := fun x => by
+        simp [Finset.sum_sub_distrib, C.row_sum, Matrix.one_apply] }
+  obtain ⟨π, hπ⟩ := R.exists_isStationary
+  exact ⟨π, hπ.nonneg, hπ.sum_eq_one, by
+    simpa only [R, Matrix.vecMul_sub, Matrix.vecMul_one, sub_eq_zero] using hπ.vecMul_Q⟩
+
+end Rhone.MarkovChain.FinChain

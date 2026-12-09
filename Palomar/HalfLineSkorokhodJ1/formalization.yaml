@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Skorokhod J1 space of càdlàg paths on the half-line: Polishness, convergence, compactness, and tightness"
+  description: "This entry formalizes core results on the Skorokhod space D([0, ∞), E) of càdlàg paths with the J1 topology, following Chapter 3 of Ethier and Kurtz. For a complete separable metric space E the space is Polish. A sequence of paths converges if and only if there are increasing bijections of [0, ∞) that converge to the identity uniformly on compact time intervals and along which the paths converge uniformly on compact time intervals. For complete E, a set of paths has compact closure, and a set of measures on the path space is tight, if and only if a compact-containment condition and an oscillation condition on partitions with gaps at least δ hold on every bounded horizon; the oscillation condition is stated on a path-dependent horizon in (R, R + 1)."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60B10", "60F17", "60G17", "60J10"]
+
+sources:
+  - title: "Markov Processes: Characterization and Convergence"
+    authors: ["Stewart N. Ethier", "Thomas G. Kurtz"]
+    id: "doi:10.1002/9780470316658"
+    location: "Chapter 3: Proposition 5.3, Theorem 5.6, Theorem 6.3, and Theorem 7.2"
+    relationship: formalizes
+    note: "Principal source. averagedHalfLine_tendsto_iff_globalClockAlignment corresponds to the equivalence of convergence with time-change convergence in Proposition 5.3; polishSpace_averagedHalfLineTopology to Theorem 5.6 (separability and completeness of the path space); isCompact_closure_averagedHalfLine_iff_compactContainment_flexibleMeshOscillation to Theorem 6.3; isTight_averagedHalfLine_iff_compactContainment_flexibleMeshOscillation and to the characterization in Theorem 7.2, stated for tightness rather than relative compactness. The Lean proofs were written in this project and do not follow the book's proofs line by line. Page numbers in the book were not rechecked and are omitted."
+  - title: "Weak convergence of probability measures and random functions in the function space D[0,∞)"
+    authors: ["Torgny Lindvall"]
+    id: "doi:10.2307/3212499"
+    relationship: background
+    note: "Introduces the J1 topology on D[0, ∞) by restriction to compact time intervals, the construction that the averaged stopped-window metric of this entry follows in spirit. No result of this paper is stated separately here."
+  - title: "Convergence of Probability Measures"
+    authors: ["Patrick Billingsley"]
+    id: "doi:10.1002/9780470316962"
+    location: "2nd edition, 1999: Section 16 (the space D[0, ∞))"
+    relationship: background
+    note: "Textbook treatment of D[0, ∞) with the Skorokhod topology and of compactness and tightness in it, used as a second reference for the statements above."
+  - title: "random-trees-lean"
+    authors: ["Igor Kortchemski"]
+    type: other
+    id: "https://github.com/igor-kortchemski/random-trees-lean/tree/1117de92488e1d0b90872400b766f8a941944559"
+    location: "BGW/Skorokhod/Basic.lean and BGW/Skorokhod/TimeChange.lean (ported); BGW/Skorokhod/PolishTightness.lean: polishSpace_D, isTightMeasureSet_iff_isCompact_closure_D, isCompact_closure_iff_bounded_and_modulus; BGW/Skorokhod/AldousCriterion.lean: isTightMeasureSet_of_aldous (files first committed 2026-11-09)"
+    license: "Apache-2.0"
+    relationship: adapts
+    note: "The compact-interval Skorokhod space D T E, its time changes, and its J1 metric are ported from Basic.lean and TimeChange.lean of this repository, with the original copyright notice of Igor Kortchemski, into the namespace Rhone.MarkovChain.External.RandomTrees.Skorokhod; the half-line space of this entry is built on top of them. No theorem of this entry is ported. The repository also proves, independently, the compact-interval analogues of the Polish, compactness, and tightness statements (for compactness with E proper) and an Aldous stopping-time criterion on D([0, T], E); these overlap with the half-line results here only in their compact-interval form."
+  - title: "formal-papers (PaperLib)"
+    authors: ["Google DeepMind"]
+    type: other
+    id: "https://github.com/google-deepmind/formal-papers/tree/e40841e338ca701766205118b02a9f4339ceef94"
+    location: "PaperLib/Probability/SkorokhodSpace/HalfLine.lean: SkorokhodSpace, instUniformSpace, tendsto_iff_forall_skorokhodCostAt; HalfLineCompactness.lean: isCompact_closure_iff_supNormAt_and_stepModulusAt; HalfLineTightness.lean: isTightMeasureSet_skorokhodSpace_of_supNormAt_and_stepModulusAt, isTightMeasureSet_skorokhodSpace_of_aldous, ae_continuous_of_tendsto_skorokhod_of_jump_vanishing (files first committed 2026-12-04)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "An independent formalization of D([0, ∞), E) with the J1 uniformity, a compactness characterization for real-valued paths (bounded values and the w' modulus on every horizon), sufficient conditions for tightness including Aldous's stopping-time criterion for real-valued processes, and almost sure continuity of weak limits under vanishing jumps for real-valued paths. It overlaps with the compactness, tightness, and continuity statements of this entry in the case E = ℝ; Polishness and the time-change characterization of convergence for general E are not stated there in this form."
+  - title: "lean-extremevaluetheory"
+    authors: ["lambdaclass"]
+    type: other
+    id: "https://github.com/lambdaclass/lean-extremevaluetheory/tree/97188239f14f8c367e4bb7b7af61d78b87c14825"
+    location: "ExtremeValueTheory/ForMathlib/Topology/Skorokhod/Complete.lean: instCompleteSpace, instPolishSpace; Separable.lean: instSeparableSpace; ModulusCompact.lean: exists_forall_cadlagModulus_lt_of_isCompact (files first committed 2026-10-17 and 2026-10-18)"
+    license: "MIT OR Apache-2.0"
+    relationship: other
+    note: "An independent formalization of the Skorokhod space on the unit interval with Billingsley's complete metric, including Polishness and the necessity half of the modulus criterion for compact sets. The overlap is with the compact-interval analogue of polishSpace_averagedHalfLineTopology and of one direction of the compactness characterization."
+  - title: "Mathlib"
+    authors: ["The Mathlib Community"]
+    type: other
+    id: "https://github.com/leanprover-community/mathlib4/tree/c55e6e786f49471c72fbddbec5415808896aec1e"
+    location: "Mathlib/Topology/Order/Cadlag.lean (IsCadlag); Mathlib/MeasureTheory/Measure/Tight.lean (IsTightMeasureSet); Mathlib/MeasureTheory/Measure/Prokhorov.lean; Mathlib/MeasureTheory/Measure/Portmanteau.lean"
+    license: "Apache-2.0"
+    relationship: background
+    note: "Supplies the càdlàg predicate, tight sets of measures, Prokhorov's theorem, and the portmanteau theorem used in the statements and proofs. Mathlib has no Skorokhod space at this commit."
+
+related_formalizations:
+  - id: "https://github.com/igor-kortchemski/random-trees-lean"
+    relationship: "independent"
+    note: "Lean 4, Apache-2.0; the compact-interval primitives used here are ported from it, and its compact-interval results are described under sources."
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+  - id: "https://github.com/lambdaclass/lean-extremevaluetheory"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, MIT or Apache-2.0); the overlap is described under sources."
+
+status:
+  scope: "Objects. For a topological space E, HalfLineCadlag E is the type of càdlàg maps from [0, ∞) to E (Mathlib's IsCadlag). For a metric space E it carries averagedHalfLineTopology E, the coarsest topology making each restriction to [0, n + 1] continuous for a pseudometric on the compact-interval Skorokhod space D(n + 1, E) that averages the J1 distance of the paths stopped at time s over s in [0, n + 1]. A time change is an order isomorphism of [0, ∞). For a path on [0, H], separatedMeshOscillationBound p δ ε says that there is a partition 0 = a_0 < a_1 < ... < a_{m+1} = H with all gaps at least δ such that the distance from p(t) to p(a_j) is at most ε whenever a_j ≤ t < a_{j+1}. Theorem polishSpace_averagedHalfLineTopology: for every complete separable metric space E, HalfLineCadlag E with this topology is a Polish space. Theorem averagedHalfLine_tendsto_iff_globalClockAlignment: for every metric space E, a sequence f_n converges to g if and only if there are time changes σ_n such that, for every H and every ε > 0, eventually |σ_n(t) − t| < ε and d(f_n(σ_n(t)), g(t)) < ε for all t ≤ H. Theorem isCompact_closure_averagedHalfLine_iff_compactContainment_flexibleMeshOscillation: for complete E, a set F of paths has compact closure if and only if (a) for every R ≥ 0 there is a compact set B in E containing p(t) for all p in F and t ≤ R, and (b) for every R ≥ 0 and ε > 0 there is δ > 0 such that every p in F has some horizon H in (R, R + 1) for which the restriction of p to [0, H] satisfies separatedMeshOscillationBound with δ and ε. Theorem isTight_averagedHalfLine_iff_compactContainment_flexibleMeshOscillation: for complete E, any σ-algebra on the path space, and any set M of measures, M is tight if and only if (a) for every R ≥ 0 and η > 0 there is a compact B in E such that every μ in M gives measure at most η to the paths leaving B before time R, and (b) for every R ≥ 0, ε > 0, and η > 0 there is δ > 0 such that every μ in M gives measure at most η to the set of paths p for which no H in (R, R + 1) makes the restriction of p to [0, H] satisfy separatedMeshOscillationBound with δ and ε; sets that are not measurable are measured by the outer measure. Not covered: the moment criterion for tightness of rescaled finite-state Markov chains and the almost sure continuity of weak limits with vanishing jumps (Ethier and Kurtz, Theorems 8.6 and 10.2), which the library proves but this entry does not state; Ethier and Kurtz's modulus w'(x, δ, T) on a fixed horizon, which is replaced by the equivalent path-dependent horizon above; the statement of Prokhorov's theorem on the path space (it follows from Polishness and Mathlib's Prokhorov theorem but is not part of this entry); Aldous's stopping-time criterion and the general conditional-moment criterion of Ethier and Kurtz; the M1, M2, and J2 topologies; and invariance principles."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "The J1 topology is defined as the coarsest topology making each restriction to [0, n + 1] continuous for an averaged stopped-window pseudometric, not through Ethier and Kurtz's metric d with Lipschitz time changes; averagedHalfLine_tendsto_iff_globalClockAlignment shows that the two have the same convergent sequences, and both are first countable, so the topologies agree. Time changes are order isomorphisms of [0, ∞) with no Lipschitz condition, as in Ethier and Kurtz's Proposition 5.3(c). The oscillation condition in the compactness and tightness characterizations asks for a partition of [0, H] for some path-dependent H in (R, R + 1) and bounds distances to the left end point of each block, instead of using w'(x, δ, T) on [0, T]; this avoids jumps at the fixed end point and differs from the book's modulus by at most a factor of 2. The tightness characterization concerns tightness, not relative compactness, holds for any σ-algebra and any set of measures, and needs only completeness of E; with E also separable, Prokhorov's theorem turns it into the book's Theorem 7.2. The compact-interval space D T E and its metric come from random-trees-lean, as stated under sources."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.HalfLineSkorokhodJ1"
+  statements:
+    - source: "Ethier and Kurtz 1986, Theorem 3.5.6"
+      lean: "Rhone.MarkovChain.polishSpace_averagedHalfLineTopology"
+      module: "Rhone.MarkovChain.PathConvergence.HalfLineJ1LogComplete"
+      status: "proved"
+    - source: "Ethier and Kurtz 1986, Proposition 3.5.3"
+      lean: "Rhone.MarkovChain.averagedHalfLine_tendsto_iff_globalClockAlignment"
+      module: "Rhone.MarkovChain.PathConvergence.HalfLineJ1GlobalClocks"
+      status: "proved"
+    - source: "Ethier and Kurtz 1986, Theorem 3.6.3"
+      lean: "Rhone.Palomar.HalfLineSkorokhodJ1.isCompact_closure_averagedHalfLine_iff_compactContainment_flexibleMeshOscillation"
+      module: "Palomar.HalfLineSkorokhodJ1.Solution"
+      status: "adapted"
+    - source: "Ethier and Kurtz 1986, Theorem 3.7.2"
+      lean: "Rhone.Palomar.HalfLineSkorokhodJ1.isTight_averagedHalfLine_iff_compactContainment_flexibleMeshOscillation"
+      module: "Palomar.HalfLineSkorokhodJ1.Solution"
+      status: "adapted"

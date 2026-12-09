@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Möhle–Sagitov criterion for the coalescent limits of exchangeable (Cannings) population models"
+  description: "This entry formalizes the criterion of Möhle and Sagitov for the limits of the genealogies of haploid exchangeable (Cannings) population models with constant size N. For each N the model is a finite exchangeable law of offspring numbers, and the time scale is a positive sequence c_N. The scaled one-generation ancestral transition matrices of samples of every size converge if and only if the ordered factorial moments of the offspring numbers, divided by c_N N^(k_1 + ... + k_r - r), converge. With c_N the pair coalescence probability, these factorial-moment conditions are shown to be equivalent to the convergence of the scaled offspring masses and tail probabilities to those of a family of finite measures on finite simplices."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE"]
+  msc2020: ["60J90", "60F17", "60G09", "92D15"]
+
+sources:
+  - title: "A Classification of Coalescent Processes for Haploid Exchangeable Population Models"
+    authors: ["Martin Möhle", "Serik Sagitov"]
+    id: "doi:10.1214/aop/1015345761"
+    location: "Annals of Probability 29 (2001), 1547-1562: Theorem 2.1 and the equivalent conditions on the offspring distribution in the same paper"
+    relationship: formalizes
+    note: "The original source of the classification. orderedCentralMoment_limits_iff_finSampleGeneratorLimits formalizes the equivalence between the convergence of the ordered factorial moments and the convergence of the scaled ancestral generators of all finite samples; offspringMassAndTailLimits_iff_orderedFactorialMomentLimits formalizes the equivalence of the moment conditions with the conditions on the offspring distribution. The identification of the limit as a Ξ-coalescent and the convergence of the whole ancestral process are not part of this entry. The Lean proofs were written in this project and are not transcriptions of the published proofs."
+  - title: "Coalescents with Simultaneous Multiple Collisions"
+    authors: ["Jason Schweinsberg"]
+    id: "doi:10.1214/EJP.v5-68"
+    location: "Electronic Journal of Probability 5 (2000), paper 12, 1-50: the characterization of Ξ-coalescents by a finite measure Ξ on the infinite simplex and their merger rates"
+    relationship: background
+    note: "Context only: the parametrization of coalescents with simultaneous multiple collisions by a finite measure Ξ on the infinite simplex, which describes the limits characterized by the Möhle–Sagitov criterion. No statement of this entry mentions Ξ."
+  - title: "The general coalescent with asynchronous mergers of ancestral lines"
+    authors: ["Serik Sagitov"]
+    id: "doi:10.1239/jap/1032374759"
+    location: "Journal of Applied Probability 36 (1999), 1116-1125"
+    relationship: background
+    note: "Convergence of the genealogy of Cannings models to Λ-coalescents (no simultaneous multiple mergers), the special case of the classification in which the limit has no simultaneous mergers."
+  - title: "Recent progress in coalescent theory"
+    authors: ["Nathanaël Berestycki"]
+    id: "doi:10.21711/217504322009/em161"
+    location: "Ensaios Matemáticos 16 (2009); arXiv:0909.3985: Theorem 2.5 and eq. (31) (p. 48)"
+    relationship: background
+    note: "Möhle's lemma, the Kingman case of the classification, used as a reference for the time scale c_N and the pair coalescence probability."
+  - title: "atlas-lean"
+    authors: ["facebookresearch"]
+    type: other
+    id: "https://github.com/facebookresearch/atlas-lean/tree/8fa1788d0d1a5673304e9b51348c29b91c2a435a"
+    location: "Domains/Biology/PopulationGenetics/Coalescent/CanningsLambda.lean: MohleSagitovLambda, tendsto_lineageMatrix_pow, eq_of_mohleSagitovLambda; Domains/Biology/PopulationGenetics/Coalescent/CanningsKingman.lean: MohleSagitov, MohleSagitov.tendsto_chainFDD (files first committed 2026-11-20)"
+    license: "Apache-2.0 (with an added notice on machine-learning use)"
+    relationship: other
+    note: "Two special cases of the classification for Cannings models: convergence of the ancestral lineage-count transition matrices to the block-counting semigroup of a Λ-coalescent under the Möhle–Sagitov conditions without simultaneous mergers, with uniqueness of Λ, and convergence of the ancestral partition process to Kingman's coalescent in finite-dimensional distributions. Simultaneous multiple mergers (Ξ-coalescents), the converse direction, and convergence of the whole-population process are not treated there. Independent formalization."
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0 with an added notice); the overlap is described under sources."
+
+status:
+  scope: "Objects. A Cannings model with N individuals is a finite probability space carrying offspring numbers (ν_1, ..., ν_N) with sum N whose law is invariant under permutations. Its ancestral matrix on a finite sample α is the one-generation transition matrix of the ancestral partition of α (each block picks the parent of one of its members). The ordered factorial moment for k_1 ≥ ... ≥ k_r ≥ 2 is E[(ν_1)_{k_1} ... (ν_r)_{k_r}] with descending factorials, and the moment condition is that, for every such k, this moment divided by c_N N^(k_1 + ... + k_r - r) converges. Theorem orderedCentralMoment_limits_iff_finSampleGeneratorLimits: if c_N > 0 eventually, the moment condition holds if and only if, for every n, the matrices (ancestral matrix on {0, ..., n - 1} minus the identity)/c_N converge. Theorem offspringMassAndTailLimits_iff_orderedFactorialMomentLimits: with c_N the pair coalescence probability, assumed positive eventually, the moment condition holds if and only if, for every r ≥ 1, there is a finite measure F_r on the simplex {x ∈ [0, 1]^r : Σ x_i ≤ 1} such that E[(ν_1)_2 ... (ν_r)_2]/(c_N N^r) converges to the mass of F_r and the scaled tail probabilities (N^r/c_N) P(ν_i > N x_i for all i) converge to ∫ over the orthant above x of (Π y_i²)^(-1) F_r(dy), at every x with positive coordinates whose orthant boundary is F_r-null. Not covered: the existence and uniqueness of the limiting Ξ-coalescent and the identification of the limiting rates with its generator; convergence of the ancestral process of the whole population; the published description of the limit by a single measure on the ranked infinite simplex (the library proves these, but they are not part of this entry); diploid, two-sex, or overlapping-generation models; populations of varying size; convergence rates; and coming down from infinity."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Möhle and Sagitov take c_N to be the pair coalescence probability; orderedCentralMoment_limits_iff_finSampleGeneratorLimits allows any positive normalizing sequence c_N, which includes that choice, while offspringMassAndTailLimits_iff_orderedFactorialMomentLimits uses the pair coalescence probability. The Cannings model is a finite probability space with exchangeable offspring numbers rather than an arbitrary random vector. The published offspring conditions are stated through limits of finite-dimensional offspring laws; here they are stated through the scaled moments of (ν_i)_2 and the scaled tail probabilities at continuity points of a family of measures on finite simplices."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.MohleSagitovXiCoalescent"
+  statements:
+    - source: "Möhle and Sagitov 2001, Theorem 2.1"
+      lean: "Rhone.MarkovChain.CanningsModel.orderedCentralMoment_limits_iff_finSampleGeneratorLimits"
+      module: "Rhone.Coalescent.MohleSagitov.FinSampleCriterion"
+      status: "proved"
+    - source: "Möhle and Sagitov 2001, conditions on the offspring distribution"
+      lean: "Rhone.Coalescent.MohleSagitov.IntegralRates.offspringMassAndTailLimits_iff_orderedFactorialMomentLimits"
+      module: "Rhone.Coalescent.MohleSagitov.TailClassification"
+      status: "adapted"

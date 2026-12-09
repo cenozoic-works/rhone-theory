@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.SmcPrimeBound.Challenge",
+  "challenge_module": "Palomar.SmcPrimeBound.Challenge",
   "solution_module": "Palomar.SmcPrimeBound.Solution",
   "theorem_names": [
     "Rhone.Palomar.SmcPrimeBound.eventKernel_isMarkovKernel",

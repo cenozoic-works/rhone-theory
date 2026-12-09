@@ -148,3 +148,17 @@ theorem Matrix.tendsto_pow_floor_exp_apply {S : Type*} [Fintype S] [DecidableEq 
   have h := Rhone.LinearAlgebra.tendsto_pow_floor_exp hc hc0 hA' ht
   exact ((LinearMap.toContinuousLinearMap (Matrix.entryLinearMap ℝ ℝ x y)).continuous.tendsto
     _).comp h
+
+theorem Rhone.LinearAlgebra.generator_expansion_isLittleO {S : Type*} [DecidableEq S]
+    (P : ℕ → Matrix S S ℝ) (c : ℕ → ℝ) (Q : Matrix S S ℝ)
+    (hc : ∀ᶠ N in atTop, 0 < c N)
+    (hG : ∀ i j, Tendsto (fun N => (P N i j - if i = j then 1 else 0) / c N)
+      atTop (𝓝 (Q i j))) (i j : S) :
+    (fun N => P N i j - (1 : Matrix S S ℝ) i j - c N * Q i j) =o[atTop] c := by
+  apply isLittleO_of_tendsto' (hc.mono (fun N hN hz => False.elim (hN.ne' hz)))
+  have ht := (hG i j).sub_const (Q i j)
+  simp only [sub_self] at ht
+  apply ht.congr'
+  filter_upwards [hc] with N hN
+  simp only [Matrix.one_apply]
+  field_simp

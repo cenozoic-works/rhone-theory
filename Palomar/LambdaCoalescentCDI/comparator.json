@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.LambdaCoalescentCDI.Challenge",
+  "solution_module": "Palomar.LambdaCoalescentCDI.Solution",
+  "theorem_names": [
+    "Rhone.Coalescent.lambda_semigroup_kernel_uniform_tightness",
+    "Rhone.Coalescent.lambda_reciprocalCriterion_of_tight_tails",
+    "Rhone.Coalescent.reciprocal_decreaseRate_lebesgue_tsum_eq_top"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

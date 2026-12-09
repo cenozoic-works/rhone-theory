@@ -54,12 +54,8 @@ theorem count_coe (n : State N K) (l : Fin (K + 1)) : count n l = n.val l := by
 
 theorem count_zero (n : State N K) : count n 0 = n.val 0 := count_coe n 0
 
-theorem sum_fin_eq_sum_range {M : Type*} [AddCommMonoid M] (f : ℕ → M) :
-    ∑ l : Fin (K + 1), f l = ∑ k ∈ range (K + 1), f k :=
-  Fin.sum_univ_eq_sum_range f (K + 1)
-
 theorem sum_count (n : State N K) : ∑ k ∈ range (K + 1), count n k = N := by
-  rw [← sum_fin_eq_sum_range]
+  rw [← Fin.sum_univ_eq_sum_range]
   simp only [count_coe]
   exact n.sum
 
@@ -127,7 +123,7 @@ theorem cellProb_nonneg [NeZero N] {s U : ℝ} (hs : s < 1) (hU : 0 ≤ U) (n : 
 theorem sum_cellProb [NeZero N] {s U : ℝ} (hs : s < 1) (hU : 0 ≤ U) (n : State N K) :
     ∑ l, cellProb s U n l = 1 := by
   simp only [cellProb]
-  rw [← Finset.sum_div, sum_fin_eq_sum_range (fun k => cellWeight s U n k)]
+  rw [← Finset.sum_div, Fin.sum_univ_eq_sum_range (fun k => cellWeight s U n k) (K + 1)]
   exact div_self (cellNorm_pos hs hU n).ne'
 
 theorem cellProb_zero (s U : ℝ) (n : State N K) :

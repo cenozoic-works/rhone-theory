@@ -5,7 +5,7 @@ Authors: Cenozoic Works
 -/
 module
 public import Rhone.Coalescent.KingmanSamplePartitionGeometry
-public import Rhone.Coalescent.SmcPrimeKingmanOneStepMarkLaw
+public import Rhone.Coalescent.SmcPrime.KingmanOneStepMarkLaw
 /-! # Live-position pairs and partition merges -/
 @[expose] public section
 namespace Rhone.Coalescent.SmcPrime

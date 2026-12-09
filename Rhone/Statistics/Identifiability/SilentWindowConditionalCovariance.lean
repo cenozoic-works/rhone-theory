@@ -40,17 +40,12 @@ lemma mixture_covariance_identity (μ : ι → ℝ) (P : ι → κ → ℝ) (hμ
     mixtureMean μ P j * mixtureMean μ P k + 1 * (mixtureMean μ P j * mixtureMean μ P k)
   ring
 
-omit [Fintype ι] [Fintype κ] in
-lemma psd_finset_sum (s : Finset ι) (A : ι → Matrix κ κ ℝ)
-    (hA : ∀ i ∈ s, (A i).PosSemidef) : (∑ i ∈ s, A i).PosSemidef :=
-  Matrix.posSemidef_sum s hA
-
 omit [Fintype κ] in
 theorem mixture_covariance_psd [Finite κ] (μ : ι → ℝ) (P : ι → κ → ℝ)
     (hμn : ∀ i, 0 ≤ μ i) (hμ : ∑ i, μ i = 1) :
     (mixtureSecond μ P - vecMulVec (mixtureMean μ P) (mixtureMean μ P)).PosSemidef := by
   rw [mixture_covariance_identity μ P hμ]
-  apply psd_finset_sum
+  apply Matrix.posSemidef_sum
   intro i _
   have ho : (vecMulVec (P i - mixtureMean μ P) (P i - mixtureMean μ P)).PosSemidef := by
     simpa only [star_trivial] using posSemidef_vecMulVec_self_star (P i - mixtureMean μ P)

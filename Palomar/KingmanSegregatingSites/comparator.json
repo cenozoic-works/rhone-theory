@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.KingmanSegregatingSites.Challenge",
+  "challenge_module": "Palomar.KingmanSegregatingSites.Challenge",
   "solution_module": "Palomar.KingmanSegregatingSites.Solution",
   "theorem_names": [
     "Rhone.Palomar.KingmanSegregatingSites.markedKingmanSegregating_mean",

@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.NeutralFixation.Challenge",
+  "challenge_module": "Palomar.NeutralFixation.Challenge",
   "solution_module": "Palomar.NeutralFixation.Solution",
   "theorem_names": [
     "Rhone.Palomar.NeutralFixation.fixation_real_of_nonDegenerate",

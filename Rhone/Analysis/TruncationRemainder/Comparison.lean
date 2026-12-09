@@ -272,10 +272,6 @@ theorem remainder_bound {V : ι → ℝ} {T U : (ι → ℝ) → ι → ℝ} {δ
       rw [pow_succ]; simp only [div_eq_mul_inv]; ring
     rwa [heq] at hfix
 
-private theorem geom_Ico_le {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) (K M : ℕ) :
-    ∑ k ∈ Finset.Ico K M, t ^ k ≤ t ^ K / (1 - t) :=
-  geom_sum_Ico_le_of_lt_one ht0 ht1
-
 theorem tail_bound {V : ι → ℝ} {q : ℕ → ι → ℝ} (hV : ∀ i, 0 ≤ V i) {P t σ : ℝ}
     (hP : 0 ≤ P) (ht0 : 0 ≤ t) (ht1 : t < 1)
     (hcoeff : ∀ k, BoundBy V (P * t ^ k) (fun i => σ ^ k * q k i))
@@ -298,7 +294,8 @@ theorem tail_bound {V : ι → ℝ} {q : ℕ → ι → ℝ} (hV : ∀ i, 0 ≤ 
     _ = P * V i * ∑ k ∈ Finset.Ico K M, t ^ k := by
         rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _ => by ring
     _ ≤ P * V i * (t ^ K / (1 - t)) :=
-        mul_le_mul_of_nonneg_left (geom_Ico_le ht0 ht1 K M) (mul_nonneg hP (hV i))
+        mul_le_mul_of_nonneg_left (geom_sum_Ico_le_of_lt_one (m := K) (n := M) ht0 ht1)
+            (mul_nonneg hP (hV i))
     _ = P * t ^ K / (1 - t) * V i := by ring
 
 theorem BoundBy.min_of {V : ι → ℝ} {C C' : ℝ} {u : ι → ℝ}

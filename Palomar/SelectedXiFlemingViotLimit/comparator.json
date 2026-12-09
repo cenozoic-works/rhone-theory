@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.SelectedXiFlemingViotLimit.Challenge",
+  "solution_module": "Palomar.SelectedXiFlemingViotLimit.Solution",
+  "theorem_names": [
+    "Rhone.Coalescent.existsUnique_selectedXiFVMartingaleLaw",
+    "Rhone.Palomar.SelectedXiFlemingViotLimit.exists_selectedXiFV_moment_duality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Muller's ratchet clicks in finite time: the infinite-dimensional Fleming-Viot ratchet diffusion"
+  description: "This entry formalizes the infinite system of stochastic differential equations for Muller's ratchet proposed by Etheridge, Pfaffelhuber, and Wakolbinger and studied by Audiffren and Pardoux (2013), written as a martingale problem for continuous paths in the infinite simplex of load-class frequencies, with selection coefficient α, mutation rate λ, and population size N = 1 (other values of N reduce to N = 1 by a change of time scale). For α, λ ≥ 0 and every initial state with finite second moment of the load, a solution of the martingale problem exists. In the neutral case α = 0, two solutions with the same initial law are equal. For α, λ > 0 there is a family of solutions, one for each admissible initial state, that satisfies the Markov property for the event that the best class is still occupied, and for which the ratchet clicks in finite time: the time at which the best class becomes empty is almost surely finite, has a geometric tail with constants that do not depend on the initial state, has finite exponential moments of every order below an explicit threshold, and the best class stays empty afterwards. Uniqueness of the solution for α > 0, which Audiffren and Pardoux prove by a Girsanov argument, is not formalized, so the clicking statements are proved for the constructed family of solutions and not for every solution."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE"]
+  msc2020: ["60J60", "60H10", "60G44", "92D15"]
+
+sources:
+  - title: "Muller's ratchet clicks in finite time"
+    authors: ["Julien Audiffren", "Etienne Pardoux"]
+    id: "doi:10.1016/j.spa.2013.02.008"
+    location: "arXiv:1303.2037v1 pagination: eqs. (1.1)-(1.2) and Theorems 1 and 2 (pp. 2-3); Theorem 3 and Proposition 2.2 (Section 2, pp. 5-6); proof of existence by a Girsanov transformation (Section 2.2)"
+    relationship: formalizes
+    note: "The main source. Equation (1.1) is the infinite system of SDEs for the load-class frequencies X_k, with drift α(M_1 - k)X_k + λ(X_{k-1} - X_k) and Wright-Fisher noise of intensity 1/N; IsAPInfiniteSimplexLaw is the corresponding martingale problem with N = 1. Theorem 3 (weak existence and uniqueness on X_δ) is formalized in its existence part by apInfiniteSimplexLaw_exists; its uniqueness part is not formalized for α > 0. Proposition 2.2 (the neutral case α = 0) is formalized in its uniqueness part by apNeutral_unique_of_init and in its existence part by the case α = 0 of apInfiniteSimplexLaw_exists; the moment bound (2.1) is not formalized. Theorem 1 (the click time T_0 is almost surely finite) and Theorem 2 (E[exp(η T_0)] < ∞ for 0 < η < η̄) are formalized by exists_apInfiniteSimplex_theorem1_and_theorem2 for a constructed family of solutions. The Lean proofs construct that family by tilting the neutral law with a Girsanov density, following the existence proof of Theorem 3, but the clicking argument was written in this project and is not a transcription of the paper's Sections 3-6."
+  - title: "How often does the ratchet click? Facts, heuristics, asymptotics"
+    authors: ["Alison Etheridge", "Peter Pfaffelhuber", "Anton Wakolbinger"]
+    id: "doi:10.1017/CBO9781139107020.016"
+    location: "Trends in Stochastic Analysis, London Mathematical Society Lecture Note Series 353, pp. 365-390 (2009)"
+    relationship: background
+    note: "Proposes the Fleming-Viot model of Muller's ratchet, the infinite system of SDEs that Audiffren and Pardoux write as their eq. (1.1). Cited for the origin of the model only; none of its asymptotic results are formalized."
+  - title: "A certain class of infinite dimensional diffusion processes arising in population genetics"
+    authors: ["Tokuzo Shiga"]
+    id: "doi:10.2969/jmsj/03910017"
+    location: "Theorem 2.1, as invoked in the proof of Proposition 2.2 of Audiffren and Pardoux (2013)"
+    relationship: background
+    note: "Audiffren and Pardoux deduce weak existence and uniqueness in the neutral case from Shiga's theorem on infinite-dimensional Wright-Fisher diffusions with linear drift. apNeutral_unique_of_init is the uniqueness statement for that neutral system in martingale-problem form; it is proved in this project and does not formalize Shiga's general theorem."
+
+status:
+  scope: "Objects. The infinite simplex is the set of sequences x : ℕ → ℝ with nonnegative entries that sum to 1 (as a HasSum statement); the mean load is Σ k x_k and the second load Σ k^2 x_k (tsum), and an initial state is admissible when k^2 x_k is summable. Paths are continuous maps from [0, ∞) to ℕ → ℝ with the product topology. The generator acts on real polynomials f in the first K + 1 coordinates, for every K, by Σ_{g,h ≤ K} x_g(δ_{gh} - x_h) ∂_g ∂_h f + Σ_{g ≤ K} (α(M_1(x) - g)x_g + λ(x_{g-1} - x_g)) ∂_g f, with x_{-1} = 0 and M_1 the mean load. A measure P on paths solves the martingale problem from x0 (IsAPInfiniteSimplexLaw) when it is a probability measure, paths start at x0 and stay in the infinite simplex almost surely, the expected mean load at time t is at most M_1(x0) + λt and the expected second load at most M_2(x0) + (2λM_1(x0) + λ)t + λ^2 t^2 (both as lower integrals in the extended nonnegative reals), and for every such polynomial f, all times s ≤ t, and every bounded continuous function h of the path at finitely many times r_j ≤ s, the expectation of (f(X_t) - f(X_s) - ∫_s^t Gf(X_u) du) h(X_{r_1}, ...) is zero. The click time is the infimum of the times t with X_t(0) = 0, in [0, ∞]. A family P of path laws indexed by initial states is an IsAPMarkovFamily when P(x) solves the martingale problem from every admissible x and, for all T, S ≥ 0 and admissible x, P(x)(click time > T + S) equals the integral over {click time > T} of P(X_T)(click time > S) with respect to P(x). Theorem apInfiniteSimplexLaw_exists: for α ≥ 0, λ ≥ 0, and every admissible x0, a solution of the martingale problem from x0 exists. Theorem apNeutral_unique_of_init: for α = 0 and λ ∈ ℝ, two probability measures on paths that stay in the infinite simplex, satisfy the martingale identities, and have the same law at time 0 are equal; no moment bound is assumed. Theorem exists_apInfiniteSimplex_theorem1_and_theorem2: for α > 0 and λ > 0 there exist a family P, a time T > 0, and p ∈ (0, 1) such that P is an IsAPMarkovFamily and, for every admissible x0, P(x0) solves the martingale problem from x0; P(x0)(click time > nT) ≤ (1 - p)^n for every n; the click time is almost surely finite; almost surely X_t(0) = 0 for all t after some time; and for every η with 0 < η < -log(1 - p)/T the expectation of exp(η × click time) is at most e^{ηT}/(1 - e^{ηT}(1 - p)). T and p depend only on α and λ. Not covered: uniqueness of solutions for α > 0 (part of Audiffren and Pardoux's Theorem 3), and hence the clicking statements for an arbitrary solution; the full Markov and strong Markov properties (only the identity for the survival event of the best class is proved); the moment bound (2.1) with exponent 2 + δ; pathwise (strong) solutions and the SDE formulation with Brownian motions; the later clicks (the minimal load tending to infinity); and quantitative click rates."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "The process is formulated as a martingale problem on continuous paths with polynomial test functions in finitely many coordinates, not as a system of SDEs driven by Brownian motions; weak solutions of eq. (1.1) give solutions of this martingale problem, and the formalization does not prove the converse. The population size is fixed to N = 1: a solution of eq. (1.1) with population size N, run at time scale Nt, solves the N = 1 system with parameters Nα and Nλ, so the statements for all α, λ > 0 cover every N, with click times divided by N. Admissible initial states need only a finite second load, which is weaker than the condition Σ k^{2+δ} x_k < ∞ of the paper. The solution concept includes two moment bounds on the mean and second load; they hold for solutions of eq. (1.1) but are part of the definition, so apInfiniteSimplexLaw_exists asserts more than bare existence while apNeutral_unique_of_init does not use them. Uniqueness for α > 0 is not proved, so Theorems 1 and 2 are proved for one constructed family of solutions (obtained in the library by Girsanov tilting of the neutral law and a weak limit) rather than for the solution; the Lean statement quantifies existentially over that family. The Markov property is proved only for the survival event of the best class. Theorem 2 is proved in a stronger form: the geometric tail and the exponential-moment threshold -log(1 - p)/T are uniform in the initial state and the moment bound is explicit, whereas the paper asserts existence of a threshold η̄ depending on N, λ, and α. Lean's tsum convention gives the value 0 to non-summable series; the mean load enters the generator through tsum, and the moment bounds in the definition make it finite almost surely at each time."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.AudiffrenPardouxInfiniteRatchet"
+  statements:
+    - source: "Audiffren and Pardoux 2013, Theorem 3 (existence part) and Proposition 2.2 (existence part)"
+      lean: "Rhone.Diffusion.apInfiniteSimplexLaw_exists"
+      module: "Rhone.Diffusion.MullerRatchet.AudiffrenPardouxInfiniteSimplex"
+      status: "adapted"
+    - source: "Audiffren and Pardoux 2013, Proposition 2.2 (uniqueness part); Shiga 1987, Theorem 2.1"
+      lean: "Rhone.Diffusion.AudiffrenPardouxInfiniteLaw.apNeutral_unique_of_init"
+      module: "Rhone.Diffusion.MullerRatchet.AudiffrenPardouxInfiniteLawBase"
+      status: "adapted"
+    - source: "Audiffren and Pardoux 2013, Theorems 1 and 2"
+      lean: "Rhone.Palomar.AudiffrenPardouxInfiniteRatchet.exists_apInfiniteSimplex_theorem1_and_theorem2"
+      module: "Palomar.AudiffrenPardouxInfiniteRatchet.Solution"
+      status: "adapted"

@@ -1,0 +1,94 @@
+/-
+Copyright (c) 2026 Cenozoic Works. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import Rhone.Diffusion.WrightFisher.Selection.MutationLaw
+
+/-!
+# Path convergence of Wright–Fisher binomial chains with selection and mutation -/
+
+@[expose] public section
+
+namespace Rhone.Diffusion
+
+open MeasureTheory Filter Topology Set MarkovChain Analysis
+open scoped NNReal BoundedContinuousFunction
+
+theorem wfSMChain_pathLaw_tendsto_wrightFisherDiffusion
+    (s : ℝ) {theta1 theta2 : ℝ}
+    (htheta1 : 0 ≤ theta1) (htheta2 : 0 ≤ theta2)
+    (i : ∀ N : ℕ, Fin (N + 1)) {x : ℝ}
+    (hx : Tendsto (fun N : ℕ => ((i N : ℕ) : ℝ) / N) atTop (𝓝 x))
+    {P : Measure C(ℝ≥0, ℝ)}
+    (hP : IsWrightFisherSelectionMutationDiffusionLaw s theta1 theta2 x P)
+    (F : C(ℝ≥0, ℝ) →ᵇ ℝ) :
+    Tendsto (fun N : ℕ =>
+      ∫ ω, F (rescaledPath (N : ℝ) fun m => ((ω m : ℕ) : ℝ) / N)
+        ∂((wfSMChain s theta1 theta2 N).pathLaw (i N)))
+      atTop (𝓝 (∫ w, F w ∂P)) := by
+  have hy01 : ∀ N : ℕ, ∀ z : Fin (N + 1),
+      ((z : ℕ) : ℝ) / N ∈ Icc (0 : ℝ) 1 := by
+    intro N z
+    rcases Nat.eq_zero_or_pos N with hN | hN
+    · subst hN
+      simp
+    · exact freq_mem_Icc hN z
+  let B := wfSMBound s theta1 theta2
+  let c := max B (1 / 4 + B ^ 2)
+  let C4 := 3 / 2 + 8 * B ^ 4
+  let e : ℕ → ℝ := fun N => C4 / N
+  have hβ : ∀ᶠ N : ℕ in atTop, ∀ z : Fin (N + 1),
+      |(wfSMChain s theta1 theta2 N).expect (fun j => ((j : ℕ) : ℝ) / N) z -
+        ((z : ℕ) : ℝ) / N| ≤ c / N := by
+    filter_upwards [wfSMChain_drift_eventually s htheta1 htheta2] with N hN z
+    exact (hN z).trans (div_le_div_of_nonneg_right (le_max_left B (1 / 4 + B ^ 2))
+      (Nat.cast_nonneg N))
+  have hv : ∀ᶠ N : ℕ in atTop, ∀ z : Fin (N + 1),
+      (wfSMChain s theta1 theta2 N).expect
+        (fun j => (((j : ℕ) : ℝ) / N - ((z : ℕ) : ℝ) / N) ^ 2) z ≤ c / N := by
+    filter_upwards [wfSMChain_secondMoment_eventually s htheta1 htheta2] with N hN z
+    exact (hN z).trans (div_le_div_of_nonneg_right (le_max_right B (1 / 4 + B ^ 2))
+      (Nat.cast_nonneg N))
+  have hq : ∀ᶠ N : ℕ in atTop, ∀ z : Fin (N + 1),
+      (wfSMChain s theta1 theta2 N).expect
+        (fun j => (((j : ℕ) : ℝ) / N - ((z : ℕ) : ℝ) / N) ^ 4) z ≤ e N / N := by
+    filter_upwards [wfSMChain_fourthMoment_eventually s htheta1 htheta2] with N hN z
+    refine (hN z).trans (le_of_eq ?_)
+    dsimp [e, C4, B]
+    rw [div_div, sq]
+  have he : Tendsto e atTop (𝓝 0) := tendsto_const_div_atTop_nhds_zero_nat C4
+  have hD : ∀ f ∈ polynomialFunctions,
+      Continuous f ∧ Continuous (wfSelectionMutationGenerator s theta1 theta2 f) := by
+    rintro _ ⟨p, rfl⟩
+    refine ⟨p.continuous, ?_⟩
+    have hp : wfSelectionMutationGenerator s theta1 theta2 (fun z => p.eval z) =
+        fun z => z * (1 - z) / 2 * p.derivative.derivative.eval z +
+          (s * z * (1 - z) + (theta1 * (1 - z) - theta2 * z) / 2) * p.derivative.eval z :=
+      funext fun z => by rw [wfSelectionMutationGenerator, wfGenerator_eval, Polynomial.deriv]
+    rw [hp]
+    fun_prop
+  exact tendsto_integral_of_chains_of_drift
+    (fun N => wfSMChain s theta1 theta2 N) (fun N z => ((z : ℕ) : ℝ) / N)
+    (fun N => (N : ℝ)) i hy01 tendsto_natCast_atTop_atTop c e hβ hv hq he
+    (wfSM_generatorLimit_polynomial s htheta1 htheta2) hD hx hP
+    (fun _ hQ => IsWrightFisherSelectionMutationDiffusionLaw.unique
+      htheta1 htheta2 hQ hP) F
+
+/-- Source: lucon2009_selection, Definitions 1.2–1.3, eq. (1)–(2), Lemma 1.1, pp. 1–2. -/
+theorem wfMutationChain_pathLaw_tendsto_wrightFisherDiffusion
+    {theta1 theta2 : ℝ} (htheta1 : 0 ≤ theta1) (htheta2 : 0 ≤ theta2)
+    (i : ∀ N : ℕ, Fin (N + 1)) {x : ℝ}
+    (hx : Tendsto (fun N : ℕ => ((i N : ℕ) : ℝ) / N) atTop (𝓝 x))
+    {P : Measure C(ℝ≥0, ℝ)}
+    (hP : IsWrightFisherSelectionMutationDiffusionLaw 0 theta1 theta2 x P)
+    (F : C(ℝ≥0, ℝ) →ᵇ ℝ) :
+    Tendsto (fun N : ℕ =>
+      ∫ ω, F (rescaledPath (N : ℝ) fun m => ((ω m : ℕ) : ℝ) / N)
+        ∂((wfSMChain 0 theta1 theta2 N).pathLaw (i N)))
+      atTop (𝓝 (∫ w, F w ∂P)) := by
+  exact wfSMChain_pathLaw_tendsto_wrightFisherDiffusion
+    0 htheta1 htheta2 i hx hP F
+
+end Rhone.Diffusion

@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.ConcreteBettingTest.Challenge",
+  "challenge_module": "Palomar.ConcreteBettingTest.Challenge",
   "solution_module": "Palomar.ConcreteBettingTest.Solution",
   "theorem_names": [
     "Rhone.Palomar.ConcreteBettingTest.concrete_uniform_pan_size",

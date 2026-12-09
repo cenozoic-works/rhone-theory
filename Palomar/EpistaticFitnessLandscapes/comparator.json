@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.EpistaticFitnessLandscapes.Challenge",
+  "solution_module": "Palomar.EpistaticFitnessLandscapes.Solution",
+  "theorem_names": [
+    "Rhone.Statistics.EpistaticLandscapes.epistasis_variance_decomposition",
+    "Rhone.Statistics.EpistaticLandscapes.landscape_autocorrelation_walsh",
+    "Rhone.Statistics.EpistaticLandscapes.reciprocal_sign_epistasis_of_two_local_maxima",
+    "Rhone.Statistics.EpistaticLandscapes.two_locus_multipeak_iff_rse",
+    "Rhone.Statistics.EpistaticLandscapes.house_of_cards_expected_optima_perm",
+    "Rhone.Statistics.EpistaticLandscapes.house_of_cards_expected_optima_iid",
+    "Rhone.Statistics.EpistaticLandscapes.nkVar_eq",
+    "Rhone.Statistics.EpistaticLandscapes.nk_autocorrelation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.AdaptiveDynamicsCanonicalEquation.Challenge",
+  "solution_module": "Palomar.AdaptiveDynamicsCanonicalEquation.Solution",
+  "theorem_names": [
+    "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.nnChain_pathLaw_tendsto_ode",
+    "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.ecoChain_pathLaw_tendsto_canonicalODE",
+    "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.ecoChain_mutation_profile_canonicalODE",
+    "Rhone.Diffusion.AdaptiveDynamics.abs_moranFixProb_sub_posPart_le",
+    "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.moranTraitChain_pathLaw_tendsto_canonicalODE",
+    "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.moranTraitChain_mutation_profile_canonicalODE"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

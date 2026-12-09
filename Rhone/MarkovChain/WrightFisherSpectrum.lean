@@ -68,8 +68,8 @@ theorem wf_mul_factorialBasis (N : ℕ) (i k : Fin (N + 1)) :
       (N.descFactorial k.val : ℝ) * ((i.val : ℝ) / N) ^ k.val := by
   change (∑ j : Fin (N + 1), binomRow N ((i.val : ℝ) / N) j.val *
     (j.val.descFactorial k.val : ℝ)) = _
-  rw [sum_fin_eq_range (fun j => binomRow N ((i.val : ℝ) / N) j *
-    (j.descFactorial k.val : ℝ))]
+  rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i.val : ℝ) / N) j *
+    (j.descFactorial k.val : ℝ)) _)]
   exact sum_binomRow_descFactorial N k.val _
 
 /-- Source: feller1951, sec. 8, eq. (8.1), p. 239. -/
@@ -91,8 +91,8 @@ theorem wf_factorial_intertwining (N : ℕ) :
     ← mul_assoc, ← Finset.sum_mul]
   have hp : (∑ j : Fin (N + 1), (i.val.descFactorial j.val : ℝ) *
       (Nat.stirlingSecond k.val j.val : ℝ)) = (i.val : ℝ) ^ k.val := by
-    rw [sum_fin_eq_range (fun j => (i.val.descFactorial j : ℝ) *
-      (Nat.stirlingSecond k.val j : ℝ))]
+    rw [(Fin.sum_univ_eq_sum_range (fun j => (i.val.descFactorial j : ℝ) *
+      (Nat.stirlingSecond k.val j : ℝ)) _)]
     have he : (∑ j ∈ range (N + 1), (i.val.descFactorial j : ℝ) *
         (Nat.stirlingSecond k.val j : ℝ)) =
         ∑ j ∈ range (k.val + 1), (i.val.descFactorial j : ℝ) *

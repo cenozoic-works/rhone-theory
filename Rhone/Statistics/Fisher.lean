@@ -6,6 +6,7 @@ Authors: Cenozoic Works
 module
 
 public import Rhone.Statistics.FisherLeastSquares
+public import Rhone.Statistics.Price
 public import Mathlib.Data.Fintype.Sigma
 
 /-!
@@ -168,7 +169,45 @@ theorem fisher_fundamental_theorem
     unfold fisherPartial fisherSelectedAlleleFreq
     simp only [sub_mul, Finset.sum_sub_distrib, mul_sub]
     rw [houtput, houtput]
-  rw [hpartial, haploid_traitMean_change P W (fisherScore X β) hbar.ne', hcov, hvar]
+  have hchange : wMean (haploidStep P W) (fisherScore X β) - wMean P (fisherScore X β) =
+      wCov P W (fisherScore X β) / wMean P W := by
+    set z := fisherScore X β
+    have hG : Nonempty G := by
+      by_contra hG
+      rw [not_nonempty_iff] at hG
+      simp at hp1
+    have hn : (Fintype.card G : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
+    have hPW : popMean (fun g => P g * W g) ≠ 0 := div_ne_zero hbar.ne' hn
+    have hP : popMean P ≠ 0 := by
+      rw [popMean, hp1]
+      exact div_ne_zero one_ne_zero hn
+    have hPWz : ∑ g, P g * W g * z g = wMean P (fun g => W g * z g) :=
+      Finset.sum_congr rfl fun g _ => mul_assoc _ _ _
+    have hPWm : ∑ g, P g * W g = wMean P W := rfl
+    have hPz : ∑ g, P g * z g = wMean P z := rfl
+    have e1 : nextMean (fun g => P g * W g) z = wMean (haploidStep P W) z := by
+      have hsel : wMean (haploidStep P W) z = wMean P (fun g => W g * z g) / wMean P W := by
+        simp only [wMean, haploidStep, Finset.sum_div]
+        exact Finset.sum_congr rfl fun g _ => by ring
+      rw [hsel, nextMean, popMean, popMean, hPWz, hPWm]
+      field_simp
+    have e2 : nextMean P z = wMean P z := by
+      rw [nextMean, popMean, popMean, hp1, hPz]
+      field_simp
+    have e3 : popCov (fun g => P g * W g) z / popMean (fun g => P g * W g) -
+        popCov P z / popMean P = wCov P W z / wMean P W := by
+      simp only [popCov, popMean, hPWz, hPWm, hPz, hp1, wCov]
+      field_simp
+      ring
+    calc wMean (haploidStep P W) z - wMean P z
+        = (nextMean (fun g => P g * W g) z - popMean z) - (nextMean P z - popMean z) := by
+          rw [e1, e2]
+          ring
+      _ = popCov (fun g => P g * W g) z / popMean (fun g => P g * W g) -
+          popCov P z / popMean P := by
+          rw [robertson_price (fun g => P g * W g) z hPW, robertson_price P z hP]
+      _ = wCov P W z / wMean P W := e3
+  rw [hpartial, hchange, hcov, hvar]
 
 /-- Source: ewens_lessard2015, p. 61, eq. 13. -/
 theorem fisher_partial_nonneg

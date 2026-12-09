@@ -30,7 +30,7 @@ theorem wfResize_nonneg (M N : ℕ) (i : Fin (M + 1)) (j : Fin (N + 1)) :
 
 theorem wfResize_row_sum (M N : ℕ) (i : Fin (M + 1)) : ∑ j, wfResize M N i j = 1 := by
   unfold wfResize
-  rw [sum_fin_eq_range (fun j => binomRow N ((i : ℝ) / M) j), sum_binomRow]
+  rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i : ℝ) / M) j) _), sum_binomRow]
 
 theorem wfResize_expect_het (M : ℕ) {N : ℕ} (hN : 0 < N) (i : Fin (M + 1)) :
     ∑ j, wfResize M N i j * het N j = (1 - 1 / (N : ℝ)) * het M i := by
@@ -39,10 +39,10 @@ theorem wfResize_expect_het (M : ℕ) {N : ℕ} (hN : 0 < N) (i : Fin (M + 1)) :
       (1 - 1 / (N : ℝ)) * (2 * p * (1 - p)) := by
     intro p
     have h1 : ∑ j : Fin (N + 1), binomRow N p j * (j : ℝ) = N * p := by
-      rw [sum_fin_eq_range (fun j => binomRow N p j * j), sum_binomRow_mul]
+      rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N p j * j) _), sum_binomRow_mul]
     have h2 : ∑ j : Fin (N + 1), binomRow N p j * ((j : ℝ) * j) =
         N * p * (1 - p) + (N * p) ^ 2 := by
-      rw [sum_fin_eq_range (fun j => binomRow N p j * (j * j)), sum_binomRow_mul_mul]
+      rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N p j * (j * j)) _), sum_binomRow_mul_mul]
     have e : ∀ j : Fin (N + 1), binomRow N p j * het N j =
         (2 / (N : ℝ)) * (binomRow N p j * (j : ℝ)) -
           (2 / (N : ℝ) ^ 2) * (binomRow N p j * ((j : ℝ) * j)) := by

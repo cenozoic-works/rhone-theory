@@ -2,8 +2,8 @@ module
 
 public import Rhone.Combinatorics.KingmanHistories
 public import Rhone.Combinatorics.KingmanShapeBases
-public import Rhone.Coalescent.KingmanShapeRankedRecurrence
-public import Rhone.Coalescent.KingmanUnrankedShapeRootCount
+public import Rhone.Coalescent.KingmanTreeShape.RankedRecurrence
+public import Rhone.Coalescent.KingmanTreeShape.UnrankedRootCount
 public import Rhone.Coalescent.KingmanTopologyProbability
 public import Rhone.Coalescent.KingmanRootSplit
 public import Rhone.Coalescent.KingmanRootSamplingLimit
@@ -106,6 +106,6 @@ theorem sum_jumpMatrix_roots_eq_partitionJump {L : Type*} [Fintype L] [Decidable
     (∑ G ∈ univ.filter (fun G : Finset (Finset L) => ADR11.roots G = σ.parts),
         ADR11.jumpMatrix F G) =
       (partitionChain L).jumpChain.P π σ :=
-  Rhone.Coalescent.External.ADR11.sum_jumpMatrix_roots_eq_partitionJump hF π σ hπ
+  Rhone.Coalescent.KingmanForest.sum_jumpMatrix_roots_eq_partitionJump hF π σ hπ
 
 end Rhone.Palomar.KingmanTrees

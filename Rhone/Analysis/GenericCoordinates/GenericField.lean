@@ -84,7 +84,7 @@ theorem ratioIn_eq_thetaB_div_thetaA : ratioIn = thetaB / thetaA := by
 
 theorem E_squarefree_generic (i j : ℕ) (hi : 1 ≤ i) (hj : 1 ≤ j) :
     Squarefree (E GenericField[X] i j (C thetaA) (C thetaB) X) := by
-  let : CharZero RatioField := Rhone.Analysis.Rescale.charZero_qb
+  let : CharZero RatioField := by infer_instance
   exact Rhone.Analysis.Rescale.E_squarefree thetaA thetaB ratio genericToLaurent
     genericToLaurent_thetaA genericToLaurent_thetaB
     Rhone.Analysis.Rescale.qb_transcendental i j hi hj
@@ -93,7 +93,7 @@ theorem E_coprime_generic (i j p q : ℕ) (hi : 1 ≤ i) (hj : 1 ≤ j)
     (hp : 1 ≤ p) (hq : 1 ≤ q) (hne : (i, j) ≠ (p, q)) :
     IsCoprime (E GenericField[X] i j (C thetaA) (C thetaB) X)
       (E GenericField[X] p q (C thetaA) (C thetaB) X) := by
-  let : CharZero RatioField := Rhone.Analysis.Rescale.charZero_qb
+  let : CharZero RatioField := by infer_instance
   exact Rhone.Analysis.Rescale.E_coprime_of_ne thetaA thetaB ratio genericToLaurent
     genericToLaurent_thetaA genericToLaurent_thetaB
     Rhone.Analysis.Rescale.qb_transcendental i j p q hi hj hp hq hne

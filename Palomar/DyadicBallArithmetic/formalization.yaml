@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Soundness of executable dyadic ball arithmetic for field operations, exp, log, sqrt, and integer powers"
+  description: "This entry formalizes outward-rounded interval (ball) arithmetic on exact rational endpoints with integer mantissa, exponent, and radius, as executable Lean definitions, and proves that each operation encloses the corresponding real quantity. For a ball with endpoints lower and upper, outward rounding to a power-of-two grid contains the original interval; addition, subtraction, multiplication, reciprocal, and division enclose x + y, x - y, x y, 1/y, and x/y whenever x and y lie in the input balls. The executable enclosures of exp, log, and log(1 + x) (Taylor and artanh series with explicit remainder terms and argument reduction), of sqrt (integer square roots), of integer powers (binary exponentiation with exponent guards), and the fixed-point integer variants of exp and log, contain Real.exp, Real.log, Real.sqrt, and zpow of every point in the input ball whenever the executable returns a result. A checker for relative error at most 2^(-53) against a finite binary64 word is sound. The statements are soundness statements only; no bound on the width of the returned balls is proved."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NA", "cs.LO"]
+  msc2020: ["65G30", "65G20", "68V15"]
+
+sources:
+  - title: "Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic"
+    authors: ["Fredrik Johansson"]
+    id: "doi:10.1109/TC.2017.2690633"
+    location: "Sec. 1 (midpoint-radius representation) and Sec. 5, first paragraph (the inclusion property f(x) ∈ F(X) for every x ∈ X that a valid interval extension F of f must satisfy)"
+    relationship: adapts
+    note: "Sec. 5 states the correctness property required of every ball operation: an interval extension F of a point function f is valid when f(x) ∈ F(X) for every set X and every point x ∈ X; the paper presents Arb's operations, including the elementary functions, as rigorous in this sense, without stating formal theorems for them. The Lean theorems are that inclusion property for this entry's own operations, so they formalize an adapted version: roundBounds_contains_real, add_contains_real, sub_contains_real, mul_contains_real, reciprocal_contains_real, and div_contains_real for outward rounding and the field operations; BallExp.encloseBall_sound, BallLog.encloseBall_sound, BallLog.encloseLog1p_sound, BallSqrt.mem_sqrt, and BallPow.mem_powIntSafe for exp, log, log(1 + x), sqrt, and integer powers; and BallFixed.encloseExp_sound and encloseLog_sound for the fixed-point variants. The adaptation: in Lean a ball is an integer mantissa, an integer exponent, and a natural-number radius measured in the same unit, so that the ball is the interval from (mantissa - radius) 2^exponent to (mantissa + radius) 2^exponent, with no separate low-precision radius; endpoints are exact rationals; the Lean operations are not the Arb algorithms; and the statements for operations that can fail hold whenever the executable returns a result. Not formalized: the paper's error bounds and the quality, width, or convergence of the enclosures (Sec. 5.1), Arb's floating-point midpoint and radius types, and its polynomial, power series, and matrix arithmetic. checkRelative_sound concerns binary64 decoding and is not from this paper."
+  - title: "IEEE Standard for Floating-Point Arithmetic"
+    authors: ["IEEE"]
+    id: "doi:10.1109/IEEESTD.2019.8766229"
+    location: "Sec. 3.4 (binary interchange format encodings, binary64)"
+    relationship: background
+    note: "Defines the binary64 word layout (1 sign bit, 11 exponent bits with bias 1023, 52 fraction bits) that BallExport.decode follows for finite words, as used in checkRelative_sound."
+  - title: "interval"
+    authors: ["Geoffrey Irving"]
+    type: other
+    id: "https://github.com/girving/interval/tree/2562d37bb6a763245cc1db1862ad7a6b00af8638"
+    location: "Interval/Interval/Basic.lean, Mul.lean, Division.lean, Exp.lean, Log.lean, Sqrt.lean, Pow.lean; Interval/Floating/ (repository created 2024-05-26)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "Conservative interval arithmetic in Lean 4 over Mathlib reals on a software floating-point type with 64-bit mantissas, with enclosures of field operations, exp, log, powers, sqrt, and trigonometric and other functions, and an approximation typeclass. Substantial overlap in subject and in the statement shape (an operation returns a set containing the real value); the data types and algorithms differ (the Lean definitions here use exact rational endpoints and an integer radius). Independent formalization."
+  - title: "LeanCert"
+    authors: ["alerad"]
+    type: other
+    id: "https://github.com/alerad/leancert/tree/fe6aa4903b16e9b27209deac8a64302abd62e030"
+    location: "Repository root and LeanCert/ (repository created 2026-01-02)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "A Lean 4 library that turns numerical interval certificates into theorems about real-valued functions, including bounds on exp. Overlapping in purpose. Independent formalization."
+  - title: "FloatLib"
+    authors: ["lean-dojo"]
+    type: other
+    id: "https://github.com/lean-dojo/FloatLib/tree/cae852a3ad458573386ec4574c0a46960fb5ac30"
+    location: "FloatLib/ (repository created 2026-09-14); described in R. J. George, W. Adkisson, and A. Anandkumar, FloatLib: Verified Floating-Point Arithmetic and Numerical Computation in Lean, arXiv:2609.19352"
+    license: "MIT"
+    relationship: other
+    note: "A Lean 4 library of verified floating-point arithmetic and numerical computation, with an interval tactic for real inequalities. It covers rounding and correctly rounded transcendental functions rather than ball enclosures. Partial overlap in the aim of certified enclosures of exp and log. Independent formalization."
+
+related_formalizations:
+  - id: "https://github.com/girving/interval"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+  - id: "https://github.com/alerad/leancert"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+  - id: "https://github.com/lean-dojo/FloatLib"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, MIT); the overlap is described under sources."
+
+status:
+  scope: "Objects. A dyadic ball is a triple (mantissa m, exponent e, radius r) of two integers and a natural number; its lower and upper endpoints are (m - r) 2^e and (m + r) 2^e, as rationals. roundBounds lo hi e returns a ball of exponent e whose endpoints are the largest and smallest multiples of 2^e that enclose lo and hi. The operations add, sub, mul, reciprocal, and div apply roundBounds to the exact endpoint formulas, using the minimum and maximum of the four endpoint products for mul and div; reciprocal and div return no result when the divisor ball contains 0. BallExp.encloseBall returns an enclosure of the exponential of a ball by evaluating a Taylor series with a remainder bound on a reduced argument z in [0, 1/2], squaring a given number of times, and taking a reciprocal for negative arguments. BallLog.encloseBall and BallLog.encloseLog1p use the series for log y in terms of (y - 1)/(y + 1) on [1/2, 2] with a remainder bound and a user-supplied power of two to reduce the argument, and add k log 2. BallSqrt.sqrt encloses a square root using integer square roots of the scaled endpoints. BallPow.powIntSafe computes integer powers by binary exponentiation after checking that the working exponents lie in [-16384, 16384]. BallFixed.encloseExp and encloseLog are the same series computed in directed fixed-point integer arithmetic. BallExport.checkRelative accepts a ball and a 64-bit word when the word decodes to a finite binary64 value whose distance to both endpoints is at most 2^(-53) times the smaller endpoint magnitude, which must be positive. Theorems: roundBounds_contains_real, add_contains_real, sub_contains_real, and mul_contains_real state that, if a real x lies between the lower and upper endpoints of the input balls, then the real result (x + y, x - y, x y) lies between the endpoints of the output ball. Theorems reciprocal_contains_real and div_contains_real state this for 1/y and x/y whenever the executable returns a result. Theorems BallExp.encloseBall_sound, BallLog.encloseBall_sound, BallLog.encloseLog1p_sound, BallSqrt.mem_sqrt, and BallPow.mem_powIntSafe state that whenever the executable returns a ball and x lies in the input ball, Real.exp x, Real.log x, Real.log (1 + x), Real.sqrt x, and x ^ z (integer power) lie in the output ball. Theorems BallFixed.encloseExp_sound and encloseLog_sound state this for the exponential and the logarithm of a rational point computed in fixed-point arithmetic. Theorem BallExport.checkRelative_sound: if checkRelative accepts a ball and a word, then for every real x in the ball the word decodes to a rational value with |value - x| at most 2^(-53) |x|. Not covered: the width or convergence rate of the returned balls (a ball that is far too wide satisfies every statement); success of the executable for any particular input; complex arguments; trigonometric functions; the 128-bit fixed-width kernel and the base 2^64 limb multiplication model, which are in the library but not in this entry; floating-point rounding of the executable (the endpoints are exact rationals); performance."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Balls are an integer mantissa, an integer exponent, and a natural-number radius in the same unit; this is a restriction of general midpoint-radius arithmetic. Endpoint computations use exact rational arithmetic (unbounded integers), so the statements say nothing about machine word limits; only the exponent guard of BallPow is a bound. The soundness statements are conditional on the executable returning a result, and several functions take user-supplied tuning inputs (a number of series terms, a list of squaring exponents, reduction exponents kl and kh) whose unsuitable values make the function return no result. Real-valued semantics are stated in Mathlib's Real, with rational endpoints cast to Real. Division and reciprocal reject balls containing 0, so the Lean convention that x/0 = 0 does not enter. BallExport.decode accepts finite binary64 words with exponent field below 2047, decoding subnormals, and returns no value for infinities and NaNs; signed zero is decoded to the rational 0. checkRelative_sound concerns the decoded rational value, not a floating-point operation."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Computation"
+  statements:
+    - source: "Johansson 2017 (outward rounding)"
+      lean: "Rhone.Computation.Ball.roundBounds_contains_real"
+      module: "Rhone.Computation.Ball.Proof"
+      status: "adapted"
+    - source: "Johansson 2017 (addition)"
+      lean: "Rhone.Computation.Ball.add_contains_real"
+      module: "Rhone.Computation.Ball.Proof"
+      status: "adapted"
+    - source: "Johansson 2017 (subtraction)"
+      lean: "Rhone.Computation.Ball.sub_contains_real"
+      module: "Rhone.Computation.Ball.Proof"
+      status: "adapted"
+    - source: "Johansson 2017 (multiplication)"
+      lean: "Rhone.Computation.Ball.mul_contains_real"
+      module: "Rhone.Computation.Ball.Proof"
+      status: "adapted"
+    - source: "Johansson 2017 (reciprocal)"
+      lean: "Rhone.Computation.Ball.reciprocal_contains_real"
+      module: "Rhone.Computation.Ball.Proof"
+      status: "adapted"
+    - source: "Johansson 2017 (division)"
+      lean: "Rhone.Computation.Ball.div_contains_real"
+      module: "Rhone.Computation.Ball.Proof"
+      status: "adapted"
+    - source: "Johansson 2017 (exponential enclosure)"
+      lean: "Rhone.Computation.BallExp.encloseBall_sound"
+      module: "Rhone.Computation.Ball.ExpProof"
+      status: "adapted"
+    - source: "Johansson 2017 (logarithm enclosure)"
+      lean: "Rhone.Computation.BallLog.encloseBall_sound"
+      module: "Rhone.Computation.Ball.LogProof"
+      status: "adapted"
+    - source: "Johansson 2017 (logarithm enclosure)"
+      lean: "Rhone.Computation.BallLog.encloseLog1p_sound"
+      module: "Rhone.Computation.Ball.LogProof"
+      status: "adapted"
+    - source: "Johansson 2017 (square root enclosure)"
+      lean: "Rhone.Computation.BallSqrt.mem_sqrt"
+      module: "Rhone.Computation.Ball.SqrtProof"
+      status: "adapted"
+    - source: "Johansson 2017 (integer powers)"
+      lean: "Rhone.Computation.BallPow.mem_powIntSafe"
+      module: "Rhone.Computation.Ball.PowProof"
+      status: "adapted"
+    - source: "Johansson 2017 (exponential enclosure, fixed-point variant)"
+      lean: "Rhone.Computation.BallFixed.encloseExp_sound"
+      module: "Rhone.Computation.Ball.FixedProof"
+      status: "adapted"
+    - source: "Johansson 2017 (logarithm enclosure, fixed-point variant)"
+      lean: "Rhone.Computation.BallFixed.encloseLog_sound"
+      module: "Rhone.Computation.Ball.FixedLogProof"
+      status: "adapted"
+    - source: "IEEE 754-2019, Sec. 3.4"
+      lean: "Rhone.Computation.BallExport.checkRelative_sound"
+      module: "Rhone.Computation.Ball.ExportProof"
+      status: "adapted"

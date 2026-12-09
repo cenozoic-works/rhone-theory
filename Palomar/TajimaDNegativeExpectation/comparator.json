@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.TajimaDNegativeExpectation.Challenge",
+  "solution_module": "Palomar.TajimaDNegativeExpectation.Solution",
+  "theorem_names": [
+    "Rhone.Statistics.markedKingman_four_tajimaD_integral_neg",
+    "Rhone.Statistics.markedKingmanTajimaD_gamma_mixture",
+    "Rhone.Statistics.markedKingman_tajimaD_gamma_expectation",
+    "Rhone.Statistics.markedKingman_tajimaD_integral_sign_of_centered_pgf",
+    "Rhone.Statistics.VariableSizeTajimaExpectation.variableSizeTajimaD_exact",
+    "Rhone.Statistics.VariableSizeTajimaExpectation.variableSizeTajimaD_sector_series"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

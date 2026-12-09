@@ -5,9 +5,9 @@ Authors: Cenozoic Works
 -/
 module
 
-public import Rhone.Coalescent.SmcSupport.CountKernel
-public import Rhone.Coalescent.SmcSupport.MarkedEventRates
-public import Rhone.Coalescent.SmcSupport.SamplerValidity
+public import Rhone.Coalescent.ARGSampler.CountKernel
+public import Rhone.Coalescent.ARGSampler.MarkedEventRates
+public import Rhone.Coalescent.ARGSampler.SamplerValidity
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 

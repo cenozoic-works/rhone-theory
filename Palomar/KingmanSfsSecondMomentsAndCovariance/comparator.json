@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.KingmanSfsSecondMomentsAndCovariance.Challenge",
+  "solution_module": "Palomar.KingmanSfsSecondMomentsAndCovariance.Solution",
+  "theorem_names": [
+    "Rhone.Statistics.markedKingmanSfs_covariance",
+    "Rhone.Statistics.markedKingman_linear_sfs_variance",
+    "Rhone.Statistics.markedKingman_fayWu_variance",
+    "Rhone.Statistics.markedKingman_fayWuNumerator_variance",
+    "Rhone.Statistics.markedKingman_fuLiDNumerator_variance",
+    "Rhone.Statistics.markedKingman_fuLiFNumerator_variance",
+    "Rhone.Statistics.variableSizeMarkedSfs_covariance",
+    "Rhone.Statistics.variableSizeMarkedThreeSfs_negative_covariance"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

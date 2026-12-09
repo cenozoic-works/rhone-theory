@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Palomar.PhylodynamicCongruenceAndSerialBreaking.Challenge",
+  "solution_module": "Palomar.PhylodynamicCongruenceAndSerialBreaking.Solution",
+  "theorem_names": [
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.bdsRoots_bounds",
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.bdsRootMinus_pure_bd",
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.stadlerP0_mem_Icc",
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_stadlerP0",
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_stadlerQ",
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.stadlerP0_tendsto_rootMinus",
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.stadler_constant_rate_biological_congruence",
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_pulledSpeciation",
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_extantBranchFactor",
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.louca_pennell_congruence_nonidentifiable",
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.pulledSpeciation_unique_of_eq_pulledDiversification",
+    "Rhone.Statistics.Phylogenetics.Phylodynamics.louca_pennell_yule_vs_accelerating_bd_witness",
+    "Rhone.Statistics.Identifiability.SamplingDesign.hasDerivAt_fbd_pulledSpeciation",
+    "Rhone.Statistics.Identifiability.SamplingDesign.fbd_pulledSpeciation_breaks_congruence",
+    "Rhone.Statistics.Identifiability.SamplingDesign.fbd_serial_sampling_recovers_rates",
+    "Rhone.Statistics.Identifiability.SamplingDesign.fbd_serial_sampling_breaks_louca_pennell",
+    "Rhone.Statistics.Identifiability.SamplingDesign.louca_pennell_congruent_separated_by_serial_sampling",
+    "Rhone.Statistics.Identifiability.SamplingDesign.louca_pennell_yule_vs_accelerating_bd_separated_by_fbd"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

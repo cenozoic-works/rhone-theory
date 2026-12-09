@@ -42,18 +42,4 @@ theorem checkMoran_lintegral_hitTime (n : Nat) (hn : 0 < n) (r : Rat)
   rw [FinChain.lintegral_hitTime (moranChain_isAbsorbingSet n hr) (moranChain_reaches n hr)]
   exact congrArg ENNReal.ofReal (((checkMoran_iff_absorbTime n hn r hr table).1 ht).2 i).symm
 
-theorem checkWfReport_iff (n : Nat) (hn : 0 < n) (kernel : Array (Array Rat))
-    (table : Array Rat) :
-    checkWfReport n kernel table = true ↔ kernel = wfKernel n ∧ table.size = n + 1 ∧
-      ∀ i : Fin (n + 1), (table.getD i 0 : Real) =
-        (wfChain n).absorbTime (fixationBoundary n) i := by
-  simp [checkWfReport, checkWf_iff_absorbTime n hn]
-
-theorem checkMoranReport_iff (n : Nat) (hn : 0 < n) (r : Rat)
-    (hr : 0 < (r : Real)) (kernel : Array (Array Rat)) (table : Array Rat) :
-    checkMoranReport n r kernel table = true ↔ kernel = moranKernel n r ∧
-      table.size = n + 1 ∧ ∀ i : Fin (n + 1), (table.getD i 0 : Real) =
-        (moranChain n (r : Real) hr).absorbTime (fixationBoundary n) i := by
-  simp [checkMoranReport, checkMoran_iff_absorbTime n hn r hr]
-
 end Rhone.Computation.Absorption

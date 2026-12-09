@@ -17,8 +17,6 @@ Thm 11.14; durrett2008, sec. 1.3.2. -/
 @[expose] public section
 
 namespace Rhone.Probability
-
-set_option linter.unusedDecidableInType false
 set_option linter.style.openClassical false
 
 open Finset

@@ -5,7 +5,7 @@ Authors: Cenozoic Works
 -/
 module
 public import Rhone.Coalescent.KingmanSamplePartition
-public import Rhone.Coalescent.SmcPrimeKingmanPrefix
+public import Rhone.Coalescent.SmcPrime.KingmanPrefix
 /-! # Prefix dependence of the sample partition -/
 @[expose] public section
 namespace Rhone.Coalescent.SmcPrime

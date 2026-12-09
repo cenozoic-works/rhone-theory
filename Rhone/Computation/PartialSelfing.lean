@@ -7,7 +7,7 @@ public import Rhone.Computation.Absorption
 public import Init.Data.List.OfFn
 public import Init.Data.Nat.Mod
 
-/-! # Init-only rational fair-transmission laws and complete local certificates -/
+/-! # Rational fair-transmission laws for partial selfing -/
 
 @[expose] public section
 namespace Rhone.Computation.PartialSelfing
@@ -91,22 +91,5 @@ abbrev ValidInput (d t : Nat) (s : Rat) (q p : Array Rat) : Prop :=
   (∀ a b c e : Fin d, 0 ≤ parentLaw d q (pair a b, pair c e)) ∧
   sumDip d (dipLaw d p) = 1 ∧ sumParents d (parentLaw d q) = 1 ∧
   kinship (parentLaw d q) = 0
-
-abbrev ValidCertificate (d t : Nat) (s : Rat) (q p environment : Array Rat)
-    (table : Array (Array Rat)) (moments : Array Rat) (equilibrium qKinship : Rat) : Prop :=
-  ValidInput d t s q p ∧ environment.size = d * d ∧
-  (∀ a b : Fin d, dipLaw d environment (pair a b) = outcross (parentLaw d q) (pair a b)) ∧
-  table.size = t + 1 ∧ moments.size = t + 1 ∧ table.getD 0 #[] = p ∧
-  (∀ k : Fin (t + 1), (table.getD k #[]).size = d * d ∧
-    moments.getD k 0 = ibd (dipLaw d (table.getD k #[]))) ∧
-  (∀ k : Fin t, ∀ a b : Fin d,
-    dipLaw d (table.getD (k.val + 1) #[]) (pair a b) =
-      s * selfed (dipLaw d (table.getD k #[])) (pair a b) +
-      (1 - s) * dipLaw d environment (pair a b)) ∧
-  equilibrium = fixed s ∧ qKinship = kinship (parentLaw d q)
-
-def check (d t : Nat) (s : Rat) (q p environment : Array Rat)
-    (table : Array (Array Rat)) (moments : Array Rat) (equilibrium qKinship : Rat) : Bool :=
-  decide (ValidCertificate d t s q p environment table moments equilibrium qKinship)
 
 end Rhone.Computation.PartialSelfing

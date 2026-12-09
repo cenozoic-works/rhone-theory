@@ -1,0 +1,3 @@
+module
+
+public import Rhone.Coalescent.ExchangeablePartition.RankedPaintboxConverse

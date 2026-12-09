@@ -1,0 +1,21 @@
+rhone-theory
+Copyright 2026 Cenozoic Works
+Licensed under the Apache License, Version 2.0; see LICENSE.
+
+This library contains files ported or adapted from the Apache-2.0 projects below.
+Each such file begins with a Provenance comment naming its source and commit.
+
+- lean4-adr11, https://github.com/vltanh/lean4-adr11 (The-Anh Vu-Le)
+- exchangeability, https://github.com/cameronfreer/exchangeability (Cameron Freer)
+- Descent, https://github.com/SauersML/Descent
+- fisher-information, https://github.com/abenenson/fisher-information (Adam Benenson)
+- statlib, https://github.com/stat-lib/statlib (Remy Degenne, Yongxi Lin)
+- random-trees-lean, https://github.com/igor-kortchemski/random-trees-lean (Igor Kortchemski)
+- Mathlib, https://github.com/leanprover-community/mathlib4 (short adapted arguments)
+
+The NOTICE file of fisher-information reads:
+
+  Fisher Information
+  Copyright 2026 Adam Benenson
+  Includes generic mathematical files under Apache 2.0.
+  See ORIGIN.json for the initial public package file inventory.

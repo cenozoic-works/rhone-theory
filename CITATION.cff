@@ -1,15 +1,40 @@
 cff-version: 1.2.0
-title: "rhone-theory: a formal web of population genetics in Lean 4"
+title: "Population genetics in Lean 4."
 message: "Cite this repository as below."
 type: software
 authors:
   - name: "Cenozoic Works"
-version: 1.0.0
+version: 2.0.0
 license: Apache-2.0
-keywords:
-  - population genetics
-  - Lean 4
-  - Mathlib
-  - coalescent theory
-  - formal verification
-abstract: "Population genetics in Lean 4 over Mathlib."
+abstract: "Population genetics in Lean 4."
+references:
+  - type: software
+    title: "lean4-adr11"
+    authors: [{family-names: "Vu-Le", given-names: "The-Anh"}]
+    repository-code: "https://github.com/vltanh/lean4-adr11"
+    license: Apache-2.0
+  - type: software
+    title: "exchangeability"
+    authors: [{family-names: "Freer", given-names: "Cameron"}]
+    repository-code: "https://github.com/cameronfreer/exchangeability"
+    license: Apache-2.0
+  - type: software
+    title: "Descent"
+    authors: [{name: "SauersML"}]
+    repository-code: "https://github.com/SauersML/Descent"
+    license: Apache-2.0
+  - type: software
+    title: "fisher-information"
+    authors: [{family-names: "Benenson", given-names: "Adam"}]
+    repository-code: "https://github.com/abenenson/fisher-information"
+    license: Apache-2.0
+  - type: software
+    title: "statlib"
+    authors: [{family-names: "Degenne", given-names: "Rémy"}, {family-names: "Lin", given-names: "Yongxi"}]
+    repository-code: "https://github.com/stat-lib/statlib"
+    license: Apache-2.0
+  - type: software
+    title: "random-trees-lean"
+    authors: [{family-names: "Kortchemski", given-names: "Igor"}]
+    repository-code: "https://github.com/igor-kortchemski/random-trees-lean"
+    license: Apache-2.0

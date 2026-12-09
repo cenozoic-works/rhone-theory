@@ -115,7 +115,7 @@ automation:
     - method: "agent"
       framework: "AI research agents"
       tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
-  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
 
 review:
   status: "agent-reviewed"
@@ -150,11 +150,11 @@ alignment:
       status: "proved"
     - source: "Andre 1881, section II no. 6"
       lean: "Rhone.Coalescent.card_ranked_shape_recurrence"
-      module: "Rhone.Coalescent.KingmanShapeRankedRecurrence"
+      module: "Rhone.Coalescent.KingmanTreeShape.RankedRecurrence"
       status: "proved"
     - source: "Wedderburn 1922, section 1, p. 122"
       lean: "Rhone.Coalescent.card_unranked_shape_recurrence"
-      module: "Rhone.Coalescent.KingmanUnrankedShapeRootCount"
+      module: "Rhone.Coalescent.KingmanTreeShape.UnrankedRootCount"
       status: "proved"
     - source: "Kingman 1982"
       lean: "Rhone.Coalescent.kingman_topology_probability_of_clade_factors"
@@ -185,7 +185,7 @@ alignment:
       module: "Rhone.Coalescent.KingmanForestHistoryBridge"
       status: "proved"
     - source: "Kingman 1982"
-      lean: "Rhone.Coalescent.External.ADR11.sum_jumpMatrix_roots_eq_partitionJump"
+      lean: "Rhone.Coalescent.KingmanForest.sum_jumpMatrix_roots_eq_partitionJump"
       module: "Rhone.Coalescent.KingmanForestPartitionJump"
       status: "proved"
 

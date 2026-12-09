@@ -1,10 +1,28 @@
 /-
+Provenance:
+  source: https://github.com/leanprover-community/mathlib4
+  commit: c55e6e786f49471c72fbddbec5415808896aec1e
+  path: Mathlib/Combinatorics/Enumerative/Stirling.lean
+  license: Apache-2.0
+  authors: Beibei Xiong, Yu Shao, Weijie Jiang, Zhengfeng Yang
+  bib: mathlib_stirling_c55e6e786f49
+  declarations: Rhone.Combinatorics.pow_eq_sum_stirlingSecond_mul_fallingProd
+    <- Nat.pow_eq_sum_stirlingSecond_mul_descFactorial
+  changes: Existing ring generalization moved unchanged from StirlingSecond.lean.
+
+Portions adapted from Mathlib (Mathlib/Combinatorics/Enumerative/Stirling.lean):
+Copyright (c) 2025 Beibei Xiong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+
 Copyright (c) 2026 Cenozoic Works. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Rhone.Combinatorics.StirlingSecond
+public import Mathlib.Combinatorics.Enumerative.Stirling
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Tactic.Ring
 public import Mathlib.Order.Partition.Finpartition
 public import Mathlib.Data.Finset.Option
 public import Mathlib.Data.Fintype.Card
@@ -16,6 +34,41 @@ public import Mathlib.Data.Fintype.Card
 namespace Rhone.Combinatorics
 
 open Finset
+
+/-- Source: mathlib_stirling_c55e6e786f49, “Nat.pow_eq_sum_stirlingSecond_mul_descFactorial”. -/
+theorem pow_eq_sum_stirlingSecond_mul_fallingProd {R : Type*} [CommRing R] (x : R) (n : ℕ) :
+    x ^ n = ∑ k ∈ range (n + 1), (Nat.stirlingSecond n k : R) * ∏ i ∈ range k, (x - i) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have hF : ∀ k : ℕ, x * ∏ i ∈ range k, (x - i) =
+        ∏ i ∈ range (k + 1), (x - i) + k * ∏ i ∈ range k, (x - i) := by
+      intro k
+      rw [prod_range_succ]
+      ring
+    have hterm : ∀ k : ℕ, x * ((Nat.stirlingSecond n k : R) * ∏ i ∈ range k, (x - i)) =
+        (Nat.stirlingSecond n k : R) * ∏ i ∈ range (k + 1), (x - i) +
+          ((Nat.stirlingSecond n k : R) * k) * ∏ i ∈ range k, (x - i) := by
+      intro k
+      rw [mul_left_comm, hF]
+      ring
+    have hshift : ∑ k ∈ range (n + 1), ((Nat.stirlingSecond n k : R) * k) *
+          ∏ i ∈ range k, (x - i) =
+        ∑ k ∈ range (n + 1), ((k : R) + 1) * (Nat.stirlingSecond n (k + 1) : R) *
+          ∏ i ∈ range (k + 1), (x - i) := by
+      rw [sum_range_succ' (fun k => ((Nat.stirlingSecond n k : R) * k) *
+          ∏ i ∈ range k, (x - i)) n,
+        sum_range_succ (fun k => ((k : R) + 1) * (Nat.stirlingSecond n (k + 1) : R) *
+          ∏ i ∈ range (k + 1), (x - i)) n,
+        Nat.stirlingSecond_eq_zero_of_lt n.lt_add_one]
+      simp [mul_comm]
+    rw [pow_succ', ih, mul_sum]
+    simp only [hterm]
+    rw [sum_add_distrib, hshift, sum_range_succ' _ (n + 1)]
+    simp only [Nat.stirlingSecond_succ_succ, Nat.stirlingSecond_succ_zero, Nat.cast_add,
+      Nat.cast_mul, Nat.cast_zero, zero_mul, add_zero, Nat.cast_succ, add_mul, sum_add_distrib]
+    simp only [Finset.sum_const_zero, zero_add]
+    rw [add_comm, add_assoc]
 
 variable {α : Type*} [DecidableEq α]
 

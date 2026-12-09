@@ -6,6 +6,7 @@ module
 public import Rhone.Coalescent.IslandPairTimes
 public import Rhone.Coalescent.IslandPairReach
 public import Rhone.MarkovChain.JumpHold
+public import Rhone.Coalescent.StrobeckConservative
 
 /-! # Labelled island pair hitting-time expectations -/
 
@@ -48,8 +49,18 @@ theorem meanTime_eq_expectedTime (d : Nat) (hd : 2 ≤ d) (m c : Real)
 theorem expectedTime_same (d : Nat) (hd : 2 ≤ d) (m c : Real)
     (hm : 0 < m) (hc : 0 < c) (a : Fin d) :
     (chain d m c hm.le hc.le).expectedTime {none} (some (a,a)) = d / c := by
-  rw [← meanTime_eq_expectedTime d hd m c hm hc]
-  simp [meanTime, sameTime]
+  rw [← Rhone.Coalescent.StructuredPair.chain_const_eq_island d m c hm.le hc.le]
+  have hrate : 0 < destinationRate d m := by
+    unfold destinationRate
+    have hd1 : (0 : Real) < (d - 1 : Nat) := by exact_mod_cast (by omega : 0 < d - 1)
+    exact div_pos hm hd1
+  refine Rhone.Coalescent.StructuredPair.strobeck_transitive _ _ ?_ hc ?_ a
+  · intro x y
+    by_cases hxy : x = y
+    · rw [hxy]
+    · exact Relation.ReflTransGen.single ⟨hxy, hrate⟩
+  · intro x y
+    exact ⟨Equiv.swap x y, Equiv.swap_apply_left x y, fun _ _ => rfl⟩
 
 theorem expectedTime_different (d : Nat) (hd : 2 ≤ d) (m c : Real)
     (hm : 0 < m) (hc : 0 < c) (a b : Fin d) (hab : a ≠ b) :

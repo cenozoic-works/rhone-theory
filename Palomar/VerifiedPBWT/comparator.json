@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.VerifiedPBWT.Challenge",
+  "solution_module": "Palomar.VerifiedPBWT.Solution",
+  "theorem_names": [
+    "Rhone.Computation.Pbwt.orders_perm",
+    "Rhone.Computation.Pbwt.orders_sorted",
+    "Rhone.Computation.Pbwt.matchStart_suffix",
+    "Rhone.Computation.Pbwt.matchStart_previous_mismatch",
+    "Rhone.Computation.Pbwt.matchStart_between",
+    "Rhone.Computation.Pbwt.update_refines",
+    "Rhone.Computation.Pbwt.states_refines",
+    "Rhone.Computation.Pbwt.states_valid"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -37,8 +37,6 @@ theorem cont_rho_zero (i j : ℕ) (θA θB : R) (k : ℕ) :
   refine cont_of_offdiag_zero _ _ _ (fun s => ?_) k
   simp [ccoef]
 
-theorem card_Ico_cast (t t' : ℕ) : (Finset.Ico t t').card = t' - t := Nat.card_Ico t t'
-
 theorem sign_bcoef_run (i j : ℕ) {t t' : ℕ} (h : t ≤ t') :
     (-1 : R) ^ (t + t') * LinearAlgebra.RecombinationExpansion.runProd (bcoef R i j) t t'
       = 2 ^ (t' - t) * ∏ s ∈ Finset.Ico t t', (((i - s) * (j - s) : ℕ) : R) := by
@@ -46,7 +44,7 @@ theorem sign_bcoef_run (i j : ℕ) {t t' : ℕ} (h : t ≤ t') :
       = (-2 : R) ^ (t' - t) * ∏ s ∈ Finset.Ico t t', (((i - s) * (j - s) : ℕ) : R) := by
     rw [LinearAlgebra.RecombinationExpansion.runProd, show (fun s => bcoef R i j s) = fun s =>
         (-2 : R) * (((i - s) * (j - s) : ℕ) : R)
-      from rfl, Finset.prod_mul_distrib, Finset.prod_const, card_Ico_cast]
+      from rfl, Finset.prod_mul_distrib, Finset.prod_const, Nat.card_Ico]
   have hsign : (-1 : R) ^ (t + t') * (-2 : R) ^ (t' - t) = 2 ^ (t' - t) := by
     rw [show (-2 : R) = (-1 : R) * 2 from by ring, mul_pow, ← mul_assoc, ← pow_add,
       show t + t' + (t' - t) = 2 * t' from by omega, pow_mul]
@@ -64,7 +62,7 @@ theorem sign_ccoef_run (ρ : R) {t t' : ℕ} (h : t' ≤ t) :
       ring
     rw [LinearAlgebra.RecombinationExpansion.runProd, Finset.prod_congr rfl hcg,
         Finset.prod_mul_distrib, Finset.prod_mul_distrib,
-      Finset.prod_const, Finset.prod_const, card_Ico_cast]
+      Finset.prod_const, Finset.prod_const, Nat.card_Ico]
   have hsign : (-1 : R) ^ (t + t') * (-1 : R) ^ (t - t') = 1 := by
     rw [← pow_add, show t + t' + (t - t') = 2 * t from by omega, pow_mul]
     norm_num

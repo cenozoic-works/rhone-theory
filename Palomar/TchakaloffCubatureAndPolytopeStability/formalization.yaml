@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Positive finite cubature for vector-valued integrals in finite dimension, and stability of exact matching under perturbation"
+  description: "This entry formalizes, in a finite-dimensional real normed space E of dimension d, exact finite cubature for integrals of vector-valued maps and the stability of exact matching under perturbation of the map. If a probability measure μ and an integrable map f satisfy f(x) ∈ s for almost every x, then the integral of f lies in the convex hull of s. If s has full measure and f is integrable, the integral of f equals a convex combination, with strictly positive weights, of at most d + 1 values f(x_i) at points x_i of s; a variant holds for a finite measure restricted to a measurable set, with nonnegative weights summing to the measure of the set, and for a continuous map on a compact space the weights are nonnegative with exactly d + 1 nodes. If a point m lies in the interior of the convex hull of the range of p and the maps q_n converge pointwise to p, then for all large n, m is a strictly positive convex combination of at most d + 1 points of the range of q_n; the same holds for the relative interior when the q_n take values in the affine span of the range of p. For a continuous integrable map p and a probability measure that charges every nonempty open set, the integral of p lies in the relative interior of the convex hull of the range of p. As an application, a point in the interior of the convex hull of the exponential features (e^(-s_i t))_i, for t > 0, is for all large n an exact strictly positive mixture of at most d + 1 of the rational-power features ((1 + s_i t/(n + 2))^(-(n + 2)))_i, and for s_i ≥ 0 an exact mixture of at most d + 1 Erlang Laplace transforms (r/(r + s_i))^(n+2)."
+  authors:
+  - "X. Lee"
+  - "N. Volkov"
+  responsible_maintainers:
+  - "X. Lee"
+  - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "math.MG", "math.FA"]
+  msc2020: ["52A20", "52A27", "28A25", "65D32"]
+
+sources:
+- title: "Formules de cubatures mécaniques à coefficients non négatifs"
+  authors:
+  - "V. Tchakaloff"
+  id: "Bulletin des Sciences Mathématiques, 2e série, 81 (1957), 123-134"
+  location: "pp. 123-134 (the paper as a whole; the text was not accessible when this entry was prepared)"
+  relationship: "adapts"
+  note: "The original source of Tchakaloff's theorem: the integral of every function in a finite-dimensional space of functions against a measure is reproduced exactly by a nonnegative combination of at most (dimension of the space) point evaluations. The Lean statements are a vector-valued reformulation of this: a map f into a space of dimension d plays the role of d coordinate functions, and Carathéodory's theorem gives at most d + 1 nodes. exists_positive_cubature_of_integrable_ae_mem and exists_finite_measure_cubature_of_integrableOn are the adapted statements; the polynomial and moment formulation of Tchakaloff's theorem is not formalized here."
+- title: "The proof of Tchakaloff's Theorem"
+  authors:
+  - "Christian Bayer"
+  - "Josef Teichmann"
+  id: "doi:10.1090/S0002-9939-06-08249-9"
+  location: "Proceedings of the American Mathematical Society 134(10):3035-3040 (2006); the main theorem and its Carathéodory-type proof (the text was not accessible when this entry was prepared)"
+  relationship: "background"
+  note: "A short proof of Tchakaloff's theorem for measures on R^n with finite moments. The Lean proof of integral_mem_convexHull_of_ae_mem, which handles the convex hull of a set that is not closed or compact, was written independently in this project."
+- title: "formal-papers-2025"
+  authors:
+  - "Google DeepMind"
+  type: "other"
+  id: "https://github.com/google-deepmind/formal-papers-2025/tree/6ef2753ce1aa0af97ab518e696ca3cd9f6a75421"
+  location: "arxiv/2511.15425/Papers/arxiv_2511_15425/Quadrature.lean: exists_tchakaloff_quadrature, exists_exact_quadrature_real, exists_exact_quadrature_kMeasure (file first committed 2026-12-05)"
+  license: "Apache-2.0"
+  relationship: "other"
+  note: "A formalization of material from Schäfer and Ullrich, \"Beyond Tchakaloff Quadrature: Positive Functionals, Frames and Widths\" (arXiv:2511.15425). exists_tchakaloff_quadrature is Tchakaloff's theorem in function-space form: for a measure space and a finite-dimensional subspace V of integrable real or complex functions, there are effDim V nodes and nonnegative weights reproducing the integral of every function in V. It is the same underlying theorem as exists_positive_cubature_of_integrable_ae_mem and exists_finite_cubature_of_continuous, in a different formulation: a subspace of functions there, a single vector-valued map here, with strictly positive weights and nodes constrained to a full-measure set here. The stability, relative-interior, and Erlang statements of this entry have no counterpart there. Independent formalization."
+- title: "Mathlib"
+  authors:
+  - "Mathlib contributors"
+  type: "other"
+  id: "https://github.com/leanprover-community/mathlib4/tree/c55e6e786f49471c72fbddbec5415808896aec1e"
+  location: "Mathlib/Analysis/Convex/Caratheodory.lean: eq_pos_convex_span_of_mem_convexHull; Mathlib/Analysis/Convex/Integral.lean: Convex.integral_mem; Mathlib/Analysis/Convex/Topology.lean: Set.Finite.isCompact_convexHull; Mathlib/Analysis/Convex/Intrinsic.lean: intrinsicInterior"
+  license: "Apache-2.0"
+  relationship: "other"
+  note: "Carathéodory's theorem with positive coefficients (used for the bound d + 1 on the number of nodes); the integral of a function with values in a closed convex set lies in that set (Convex.integral_mem, which requires the set to be closed); compactness of the convex hull of a finite set; and the relative interior. A search of the pinned Mathlib revision found no statement that the integral lies in the convex hull of a set of full measure when that set is not closed, and no cubature or Tchakaloff statement."
+
+related_formalizations:
+- id: "https://github.com/google-deepmind/formal-papers-2025"
+  relationship: "independent"
+  note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+- id: "https://github.com/leanprover-community/mathlib4"
+  relationship: "other"
+  note: "Lean 4 and Mathlib; Carathéodory's theorem and the integral of a function with values in a closed convex set, described under sources."
+
+status:
+  scope: "Objects. E is a finite-dimensional real normed space of dimension d, and N = d + 1. For a map p into E, the convex hull of its range and the interior of that hull (or its intrinsic, i.e. relative, interior) are taken in E. Erlang-type objects: PositiveTime is the type of positive reals; atomFeature s t is the vector (exp(-s_i t))_i and powerFeature s n t is the vector ((1 + s_i t/(n + 2))⁻¹)^(n+2) for i in Fin d. Theorems. isCompact_convexHull_range_of_continuous: for a continuous map from a compact space into E, the convex hull of its range is compact. exists_finite_cubature_of_continuous: for a Borel probability measure μ on a nonempty compact space X and a continuous f : X → E, there are N nodes x_i in X and weights w_i ≥ 0 with sum 1 such that the sum of w_i f(x_i) equals the integral of f. integral_mem_convexHull_of_ae_mem: for a probability measure, an integrable map f into E, and a set s ⊆ E with f(x) ∈ s almost everywhere, the integral of f lies in the convex hull of s, with no closedness assumption on s. exists_positive_cubature_of_integrable_ae_mem: for a probability measure μ on a measurable space X, an integrable f : X → E, and a set s ⊆ X containing almost every point, there are n ≤ N, nodes x_i in s, and weights w_i > 0 with sum 1 such that the sum of w_i f(x_i) equals the integral of f. exists_finite_measure_cubature_of_integrableOn: for a finite measure μ, a measurable set s, and f integrable on s, there are n ≤ N, nodes x_i in s, and weights w_i > 0 whose sum is the measure of s and with the sum of w_i f(x_i) equal to the integral of f over s. ball_subset_convexHull_of_vertex_perturbation: if the ball of radius r about m lies in the convex hull of finitely many points p_i and each q_i is within r/4 of p_i, then the ball of radius r/4 about m lies in the convex hull of the q_i, in any real normed space. exists_finite_inscribed_polytope: if m is in the interior of the convex hull of s, then m is in the interior of the convex hull of a finite subset of s. curve_eventually_exists_positive_exact_match: if m is in the interior of the convex hull of the range of p : α → E and q_n(x) → p(x) for every x, then for all large n there are a nonempty finite set t of at most N points of the range of q_n and weights w_y > 0 on t with sum 1 and the sum of w_y y equal to m. relativeInterior_eventually_exists_positive_exact_match: the same with the intrinsic interior in place of the interior, assuming that every q_n(x) lies in the affine span of the range of p. integral_mem_relativeInterior_convexHull_of_fullSupport: if α carries a probability measure that charges every nonempty open set, p is continuous and integrable, then the integral of p lies in the intrinsic interior of the convex hull of the range of p. boundedContinuous_expectation_approximants_exact_match: if p is bounded and continuous on such an α, and probability measures ν_n(x) on α satisfy that the integral of p against ν_n(x) tends to p(x) for each x, then for all large n the integral of p against μ is a strictly positive convex combination of at most N points of the form (integral of p against ν_n(x)). eventually_positive_power_match: if m is in the interior of the convex hull of the range of atomFeature s, then for all large n there are a nonempty finite set of at most d + 1 points in the range of powerFeature s n and weights w_y > 0 with sum 1 and the sum of w_y y equal to m. eventually_positive_rate_power_match: if in addition every s_i ≥ 0, then for all large n there are at most d + 1 weights w_y > 0 with sum 1 and rates r_y > 0 with the sum of w_y (r_y/(r_y + s_i))^(n+2) equal to m_i for every i. Not covered: the polynomial and moment formulation of Tchakaloff's theorem and the number of nodes for a space of polynomials, lower bounds on the number of nodes, infinite-dimensional Choquet theory, algorithms for computing the nodes and weights, and quantitative rates in n."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "The cubature statements are for a vector-valued map into a space of dimension d, giving at most d + 1 nodes; Tchakaloff's theorem is usually stated for a space of functions of dimension n, giving at most n nodes (a map into R^n plus the constant function 1 corresponds to a space of dimension n + 1 and a bound of n + 1). The weights are real numbers summing to 1 for a probability measure, and nonnegative reals summing to the measure of the set in the finite-measure variant; the nodes are not required to be distinct. In exists_positive_cubature_of_integrable_ae_mem the set s is not required to be measurable. exists_finite_cubature_of_continuous gives exactly d + 1 nodes with nonnegative weights, not strictly positive weights. The stability statements are eventual in n, with no rate. For the Erlang features the target m is assumed to lie in the interior of the convex hull of the exponential features. The first Erlang statement allows arbitrary real s_i, for which a factor 1 + s_i t/(n + 2) can vanish for particular n and t (the inverse of zero is zero in Lean), but the conclusion is claimed only for all large n. Weights and rates are given as functions on E, positive on the finite set t."
+
+automation:
+  methods:
+  - method: "agent"
+    framework: "AI coding agents"
+    tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+  - method: "agent"
+    framework: "AI research agents"
+    tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.TchakaloffCubatureAndPolytopeStability"
+  statements:
+  - source: "No external source; Carathéodory's theorem"
+    lean: "Rhone.Probability.isCompact_convexHull_range_of_continuous"
+    module: "Rhone.Probability.Cubature.CompactConvexCubature"
+    status: "proved"
+  - source: "Tchakaloff 1957; Bayer and Teichmann 2006"
+    lean: "Rhone.Probability.exists_finite_cubature_of_continuous"
+    module: "Rhone.Probability.Cubature.CompactConvexCubature"
+    status: "adapted"
+  - source: "Tchakaloff 1957; Bayer and Teichmann 2006"
+    lean: "Rhone.Probability.integral_mem_convexHull_of_ae_mem"
+    module: "Rhone.Probability.Cubature.MeasurableCarrierCubature"
+    status: "adapted"
+  - source: "Tchakaloff 1957; Bayer and Teichmann 2006"
+    lean: "Rhone.Probability.exists_positive_cubature_of_integrable_ae_mem"
+    module: "Rhone.Probability.Cubature.MeasurableCarrierCubature"
+    status: "adapted"
+  - source: "Tchakaloff 1957; Bayer and Teichmann 2006"
+    lean: "Rhone.Probability.exists_finite_measure_cubature_of_integrableOn"
+    module: "Rhone.Probability.Cubature.MeasurableCarrierCubature"
+    status: "adapted"
+  - source: "No external source; Hahn-Banach separation"
+    lean: "Rhone.Algebra.FinitePanelGeometry.ball_subset_convexHull_of_vertex_perturbation"
+    module: "Rhone.Algebra.FinitePanelGeometry.StablePolytope"
+    status: "proved"
+  - source: "No external source; Carathéodory's theorem"
+    lean: "Rhone.Algebra.FinitePanelGeometry.exists_finite_inscribed_polytope"
+    module: "Rhone.Algebra.FinitePanelGeometry.StablePolytope"
+    status: "proved"
+  - source: "No external source"
+    lean: "Rhone.Algebra.FinitePanelGeometry.curve_eventually_exists_positive_exact_match"
+    module: "Rhone.Algebra.FinitePanelGeometry.StablePolytope"
+    status: "proved"
+  - source: "No external source"
+    lean: "Rhone.Algebra.FinitePanelGeometry.relativeInterior_eventually_exists_positive_exact_match"
+    module: "Rhone.Algebra.FinitePanelGeometry.RelativeInterior"
+    status: "proved"
+  - source: "No external source; supporting-hyperplane argument"
+    lean: "Rhone.Algebra.FinitePanelGeometry.integral_mem_relativeInterior_convexHull_of_fullSupport"
+    module: "Rhone.Algebra.FinitePanelGeometry.FullSupportBarycenter"
+    status: "proved"
+  - source: "No external source"
+    lean: "Rhone.Algebra.FinitePanelGeometry.boundedContinuous_expectation_approximants_exact_match"
+    module: "Rhone.Algebra.FinitePanelGeometry.FullSupportBarycenter"
+    status: "proved"
+  - source: "No external source; Myers, Fefferman, and Patterson 2008 and Bhaskar and Song 2014 for the exponential-feature setting"
+    lean: "Rhone.Algebra.Identifiability.ErlangApproximation.eventually_positive_power_match"
+    module: "Rhone.Algebra.Identifiability.ErlangTransformApproximation"
+    status: "proved"
+  - source: "No external source; Myers, Fefferman, and Patterson 2008 and Bhaskar and Song 2014 for the exponential-feature setting"
+    lean: "Rhone.Algebra.Identifiability.ErlangApproximation.eventually_positive_rate_power_match"
+    module: "Rhone.Algebra.Identifiability.ErlangTransformApproximation"
+    status: "proved"

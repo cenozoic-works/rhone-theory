@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Palomar.TchakaloffCubatureAndPolytopeStability.Challenge",
+  "solution_module": "Palomar.TchakaloffCubatureAndPolytopeStability.Solution",
+  "theorem_names": [
+    "Rhone.Probability.isCompact_convexHull_range_of_continuous",
+    "Rhone.Probability.exists_finite_cubature_of_continuous",
+    "Rhone.Probability.integral_mem_convexHull_of_ae_mem",
+    "Rhone.Probability.exists_positive_cubature_of_integrable_ae_mem",
+    "Rhone.Probability.exists_finite_measure_cubature_of_integrableOn",
+    "Rhone.Algebra.FinitePanelGeometry.ball_subset_convexHull_of_vertex_perturbation",
+    "Rhone.Algebra.FinitePanelGeometry.exists_finite_inscribed_polytope",
+    "Rhone.Algebra.FinitePanelGeometry.curve_eventually_exists_positive_exact_match",
+    "Rhone.Algebra.FinitePanelGeometry.relativeInterior_eventually_exists_positive_exact_match",
+    "Rhone.Algebra.FinitePanelGeometry.integral_mem_relativeInterior_convexHull_of_fullSupport",
+    "Rhone.Algebra.FinitePanelGeometry.boundedContinuous_expectation_approximants_exact_match",
+    "Rhone.Algebra.Identifiability.ErlangApproximation.eventually_positive_power_match",
+    "Rhone.Algebra.Identifiability.ErlangApproximation.eventually_positive_rate_power_match"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

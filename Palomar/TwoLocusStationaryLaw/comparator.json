@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.TwoLocusStationaryLaw.Challenge",
+  "solution_module": "Palomar.TwoLocusStationaryLaw.Solution",
+  "theorem_names": [
+    "Rhone.Palomar.TwoLocusStationaryLaw.exists_isStationaryLaw",
+    "Rhone.Palomar.TwoLocusStationaryLaw.stationaryLaw_unique_of_zero"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

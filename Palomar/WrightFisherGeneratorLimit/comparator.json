@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.WrightFisherGeneratorLimit.Challenge",
+  "challenge_module": "Palomar.WrightFisherGeneratorLimit.Challenge",
   "solution_module": "Palomar.WrightFisherGeneratorLimit.Solution",
   "theorem_names": [
     "Rhone.Palomar.WrightFisherGeneratorLimit.wf_eq_binomial",

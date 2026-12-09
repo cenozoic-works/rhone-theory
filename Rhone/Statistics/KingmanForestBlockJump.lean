@@ -5,8 +5,10 @@ Authors: Cenozoic Works
 -/
 module
 
-public import ADR11.Coalescent.Factorization
-public import Rhone.Statistics.External.ADR11
+public import Rhone.External.ADR11.Coalescent.Factorization
+public import Rhone.External.ADR11.Trees.Hierarchy
+public import Rhone.Coalescent.Kingman
+public import Rhone.Coalescent.KingmanChain
 
 /-!
 # Forest roots and the Kingman block jump chain
@@ -15,11 +17,85 @@ Uses `lean4-adr11` by The-Anh Vu-Le. -/
 
 @[expose] public section
 
-namespace Rhone.Statistics.External.ADR11
+namespace Rhone.Statistics.KingmanForest
 
-open Finset _root_.ADR11
+open Finset Rhone.ADR11
 
 variable {L : Type*} [Fintype L] [DecidableEq L]
+
+/-- Uses `lean4-adr11` by The-Anh Vu-Le. -/
+theorem kingmanGenerator_self_eq_neg_coalRate (F : Finset (Finset L)) :
+    kingmanGenerator F F = -((Rhone.Coalescent.coalRate #(roots F) : ℚ) : ℝ) := by
+  rw [kingmanGenerator_apply_self, Rhone.Coalescent.coalRate_eq_choose]
+  push_cast
+  rfl
+
+theorem kingmanGenerator_eq_one_of_mem_merges {F G : Finset (Finset L)} (hF : IsForest F)
+    (hG : G ∈ merges F) : kingmanGenerator F G = 1 := by
+  have hne : G ≠ F := fun h => hF.self_not_mem_merges (h ▸ hG)
+  rw [kingmanGenerator_apply_of_isForest]
+  simp [hne, hG]
+
+theorem sum_kingmanGenerator_merges {F : Finset (Finset L)} (hF : IsForest F) :
+    ∑ G ∈ merges F, kingmanGenerator F G = ((Rhone.Coalescent.coalRate #(roots F) : ℚ) : ℝ) := by
+  rw [Finset.sum_congr rfl fun G hG => kingmanGenerator_eq_one_of_mem_merges hF hG,
+    Finset.sum_const, hF.card_merges, Rhone.Coalescent.coalRate_eq_choose]
+  simp
+
+theorem sum_kingmanGenerator_card_roots {F : Finset (Finset L)} (hF : IsForest F) (j : ℕ) :
+    ∑ G ∈ univ.filter (fun G : Finset (Finset L) => #(roots G) = j), kingmanGenerator F G =
+      (if j = #(roots F) then -((#(roots F)).choose 2 : ℝ) else 0) +
+        (if j + 1 = #(roots F) then ((#(roots F)).choose 2 : ℝ) else 0) := by
+  have hpt : ∀ G, kingmanGenerator F G =
+      (if G = F then -((#(roots F)).choose 2 : ℝ) else 0) + (if G ∈ merges F then 1 else 0) := by
+    intro G
+    rw [kingmanGenerator_apply_of_isForest]
+    by_cases h : G = F
+    · subst h
+      simp [hF.self_not_mem_merges]
+    · simp [h]
+  simp only [hpt, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_filter, Finset.mem_univ,
+    true_and]
+  congr 1
+  · by_cases h : #(roots F) = j
+    · simp [h]
+    · simp [h, Ne.symm h]
+  · rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
+    by_cases h : j + 1 = #(roots F)
+    · have : (univ.filter (fun G : Finset (Finset L) => #(roots G) = j)).filter
+          (fun G => G ∈ merges F) = merges F := by
+        ext G
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, and_iff_right_iff_imp]
+        intro hG
+        have := (hF.of_mem_merges hG).2.1
+        omega
+      rw [this, hF.card_merges]
+      simp [h]
+    · have : (univ.filter (fun G : Finset (Finset L) => #(roots G) = j)).filter
+          (fun G => G ∈ merges F) = ∅ := by
+        ext G
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty,
+          iff_false, not_and]
+        intro hj hG
+        have := (hF.of_mem_merges hG).2.1
+        omega
+      rw [this]
+      simp [h]
+
+theorem sum_kingmanGenerator_card_roots_eq_blockQ {n : ℕ} {F : Finset (Finset L)}
+    (hF : IsForest F) (hk : #(roots F) < n + 1) (j : Fin (n + 1)) :
+    ∑ G ∈ univ.filter (fun G : Finset (Finset L) => #(roots G) = (j : ℕ)), kingmanGenerator F G =
+      Rhone.Coalescent.blockQ n ⟨#(roots F), hk⟩ j := by
+  rw [sum_kingmanGenerator_card_roots hF, Rhone.Coalescent.blockQ,
+    Rhone.Coalescent.coalRate_eq_choose]
+  have hj : (j = ⟨#(roots F), hk⟩) ↔ (j : ℕ) = #(roots F) := by
+    rw [Fin.ext_iff]
+  by_cases h1 : (j : ℕ) = #(roots F)
+  · have h2 : ¬ ((j : ℕ) + 1 = #(roots F)) := by omega
+    simp [hj.mpr h1]
+  · by_cases h2 : (j : ℕ) + 1 = #(roots F)
+    · simp [h1, h2, hj]
+    · simp [h1, h2, hj]
 
 /-- Uses `lean4-adr11` by The-Anh Vu-Le. -/
 theorem jumpMatrix_eq_identity_add_generator {F : Finset (Finset L)} (hF : IsForest F)
@@ -34,7 +110,7 @@ theorem jumpMatrix_eq_identity_add_generator {F : Finset (Finset L)} (hF : IsFor
   by_cases h : G = F
   · subst G
     simp [hF.self_not_mem_merges, hr]
-  · by_cases hm : G ∈ _root_.ADR11.merges F <;> simp [h, hm, one_div]
+  · by_cases hm : G ∈ Rhone.ADR11.merges F <;> simp [h, hm, one_div]
 
 /-- Uses `lean4-adr11` by The-Anh Vu-Le. -/
 theorem sum_jumpMatrix_card_roots_eq_blockJump {n : ℕ} {F : Finset (Finset L)}
@@ -71,4 +147,4 @@ theorem sum_jumpMatrix_card_roots_eq_blockJump {n : ℕ} {F : Finset (Finset L)}
     · rw [ite_eq_right hj, ite_eq_right (fun h => hj (he.mp h))]
       simp
 
-end Rhone.Statistics.External.ADR11
+end Rhone.Statistics.KingmanForest

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cenozoic Works
 -/
 module
-public import Rhone.Coalescent.SmcPrimeKingmanClades
+public import Rhone.Coalescent.SmcPrime.KingmanClades
 public import Rhone.Coalescent.KingmanPartition
 /-! # Sample partitions of the Kingman event process -/
 @[expose] public section

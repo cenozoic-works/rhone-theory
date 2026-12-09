@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.SamplingRecursion.Challenge",
+  "challenge_module": "Palomar.SamplingRecursion.Challenge",
   "solution_module": "Palomar.SamplingRecursion.Solution",
   "theorem_names": [
     "Rhone.Palomar.SamplingRecursion.exists_isSolution",

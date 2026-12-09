@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.WeakRegularSeparation.Challenge",
+  "challenge_module": "Palomar.WeakRegularSeparation.Challenge",
   "solution_module": "Palomar.WeakRegularSeparation.Solution",
   "theorem_names": [
     "Rhone.Palomar.WeakRegularSeparation.nonnegative_internal_branch_separation_iff",

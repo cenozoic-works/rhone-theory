@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Deterministic limit of trait-substitution chains: the canonical equation of adaptive dynamics"
+  description: "This entry formalizes a deterministic limit theorem for trait-substitution chains on the trait interval [0, 1] in the style of the canonical equation of adaptive dynamics. On the lattice k/(m + 1), nearest-neighbour chains with right and left jump probabilities pR and pL are rescaled so that the lattice step is 1/(m + 1) and time runs at L(m + 1) chain steps per unit. If L(pR − pL) converges uniformly to a Lipschitz field b and the chains reflect at the ends of the interval, the laws of the linearly interpolated paths converge weakly, in the space of continuous paths, to the point mass at the unique solution of s' = b(s). Two specializations are proved. In the first, the jump probabilities are a supply factor (mutation probability times step-variance profile times resident density) multiplied by the positive part of the invasion fitness f(s', s). In the second, the positive part is replaced by the exact Moran fixation probability in a population of size N_m with (m + 1)/N_m → 0. Both converge to s' = (1/2) μ(s) σ²(s) n̄(s) ∂₁f(s, s) under a quadratic Taylor bound on f. A sharp bound |ρ_N(1 + d) − max(d, 0)| ≤ 1/N + d² on the Moran fixation probability is also proved."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["q-bio.PE", "math.PR", "math.DS"]
+  msc2020: ["92D15", "60F17", "60J20", "34F05"]
+
+sources:
+  - title: "The dynamical theory of coevolution: a derivation from stochastic ecological processes"
+    authors: ["Ulf Dieckmann", "Richard Law"]
+    id: "doi:10.1007/s002850050022"
+    location: "Secs. 3.1-3.2, eq. (3.6); sec. 4.2, eq. (4.12); sec. 7, item 3 (p. 609)"
+    relationship: adapts
+    note: "Source of the canonical equation s' = (1/2) μ(s) σ²(s) n̄(s) ∂₁f(s, s) (eq. (4.12)) and of the trait-substitution process whose jump probability is proportional to the positive part of invasion fitness (sec. 3, eq. (3.6)). The paper obtains (4.12) from the first jump moment of the master equation and states in sec. 7, item 3 that it is exact only for infinitesimal mutation steps; it does not state a path-space convergence theorem. ecoChain_pathLaw_tendsto_canonicalODE and ecoChain_mutation_profile_canonicalODE adapt the model to a nearest-neighbour chain on a one-dimensional lattice and prove weak convergence of the interpolated path laws to the Dirac mass at the unique solution of the canonical equation. The step-variance profile σ² is not derived from a mutation kernel: it is part of a given supply function (see the divergences)."
+  - title: "Random processes in genetics"
+    authors: ["P. A. P. Moran"]
+    id: "doi:10.1017/S0305004100033193"
+    location: "Pp. 60-71"
+    relationship: background
+    note: "Origin of the Moran model and of its single-mutant fixation probability (1 − 1/r)/(1 − r^(−N)) for relative fitness r, which is the definition of moranFixProb. abs_moranFixProb_sub_posPart_le and moranTraitChain_pathLaw_tendsto_canonicalODE use this formula; the theorems themselves are not in the source."
+  - title: "Markov Processes: Characterization and Convergence"
+    authors: ["Stewart N. Ethier", "Thomas G. Kurtz"]
+    id: "doi:10.1002/9780470316658"
+    location: "Ch. 4"
+    relationship: background
+    note: "Standard reference for convergence of Markov chains to deterministic limits through generators and martingale problems. nnChain_pathLaw_tendsto_ode is a deterministic-limit (law of large numbers) statement of this kind. The Lean proof was written in this project through tightness in the space of continuous paths and a martingale characterization of limit points, and is not a transcription of the book's argument."
+  - title: "Unifying evolutionary dynamics: from individual stochastic processes to macroscopic models"
+    authors: ["Nicolas Champagnat", "Régis Ferrière", "Sylvie Méléard"]
+    id: "doi:10.1016/j.tpb.2005.10.004"
+    relationship: background
+    note: "Derives trait-substitution sequences, and in a further small-step limit the canonical equation, rigorously from an individual-based birth-and-death model. This entry does not formalize that derivation: it starts from a chain with prescribed jump probabilities. Listed so that the rigorous literature on the canonical equation is credited."
+  - title: "A rigorous model study of the adaptive dynamics of Mendelian diploids"
+    authors: ["Pierre Collet", "Sylvie Méléard", "Johan A. J. Metz"]
+    id: "doi:10.1007/s00285-012-0562-5"
+    location: "Sec. 5 (small mutational steps and the time scale of the canonical equation)"
+    relationship: background
+    note: "States, for a diploid individual-based model, that the trait-substitution sequence rescaled in time converges in law to the deterministic solution of the canonical equation when the mutation step tends to zero. The theorems here are one-dimensional haploid-style lattice statements with a given jump law and do not formalize that result."
+  - title: "Evolutionarily Singular Strategies and the Adaptive Growth and Branching of the Evolutionary Tree"
+    authors: ["Stefan A. H. Geritz", "Éva Kisdi", "Géza Meszéna", "Johan A. J. Metz"]
+    id: "doi:10.1023/A:1006554906681"
+    relationship: background
+    note: "Background for invasion fitness f(s', s), its gradient ∂₁f(s, s), and the monomorphic trait-substitution regime. No statement is drawn from it."
+
+status:
+  scope: "Objects. A regular data record on [0, 1] consists of a supply function (nonnegative and continuous on [0, 1]), an invasion fitness f(s', s), a continuous gradient function g, a constant C ≥ 0 with |f(s + d, s) − g(s) d| ≤ C d² for all s in [0, 1] and all real d, a Lipschitz bound on s ↦ (1/2) supply(s) g(s) over [0, 1], and the inward-pointing boundary signs g(0) ≥ 0 and g(1) ≤ 0. The canonical drift is b(s) = (1/2) supply(s) g(s) evaluated at s clamped to [0, 1]. The lattice is grid m k = k/(m + 1) for k = 0, ..., m + 1. A nearest-neighbour chain on this lattice has transition probability nnTransition: stay with probability 1 − pR − pL, step right with probability pR, and step left with probability pL. The ecological chain uses pR = (1/2) supply(grid) max(f(grid + h, grid), 0)/(h L) and the symmetric expression for pL, with h = 1/(m + 1) and L a rate scale built from bounds on supply and g. The Moran chain replaces max(f, 0) by the Moran fixation probability of relative fitness max(1/2, 1 + f), capped so that each jump probability is at most 1/2. Theorems. nnChain_pathLaw_tendsto_ode: for nearest-neighbour chains with nonnegative pR and pL, pR + pL ≤ 1, no jump out of the interval, and L₀(pR − pL) within err(m) → 0 of a continuous Lipschitz field b₀ on the lattice, and for starting points whose lattice positions converge to s₀, there are chains with these transition probabilities and a continuous path γ with values in [0, 1] such that γ(t) = s₀ + ∫₀ᵗ b₀(γ(u)) du, γ is the only such path, and the laws of the interpolated paths of the chains, run at L₀(m + 1) steps per unit time, converge weakly to the Dirac mass at γ. ecoChain_pathLaw_tendsto_canonicalODE: the same conclusion for the ecological chain, with the drift equal to the canonical drift of the data record. ecoChain_mutation_profile_canonicalODE: the same for supply = μ σ² n̄ built from nonnegative continuous profiles μ, σ², and n̄, with the explicit integral equation γ(t) = s₀ + ∫₀ᵗ (1/2) μ(γ) σ²(γ) n̄(γ) g(γ) du. abs_moranFixProb_sub_posPart_le: for N ≥ 1 and d > −1, |ρ_N(1 + d) − max(d, 0)| ≤ 1/N + d², where ρ_N(r) = (1 − 1/r)/(1 − r^(−N)) for r ≠ 1 and 1/N for r = 1. moranTraitChain_pathLaw_tendsto_canonicalODE and moranTraitChain_mutation_profile_canonicalODE: the conclusions of the two ecological theorems for the Moran chain with population sizes N_m ≥ 1 satisfying (m + 1)/N_m → 0. Not covered: trait spaces of dimension above one or several coevolving species; mutation kernels other than nearest-neighbour lattice steps; any derivation of the trait-substitution chain from an individual-based model; the higher-order corrections of Dieckmann and Law; stochastic fluctuations around the deterministic path; behaviour at singular strategies and evolutionary branching; rates of convergence; and any statement about finite mutation step sizes."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "(1) The state space is [0, 1] discretized on the lattice k/(m + 1), with only the steps ±1/(m + 1); Dieckmann and Law treat multi-dimensional trait spaces and general mutation kernels. (2) The factor μ σ² n̄ is a given supply function, and the lattice step 1/(m + 1) is tied to m. The jump probabilities carry a factor 1/h, so that the drift is of order one as h → 0. The theorems are therefore limits in which the jump rate is compensated for the shrinking step, and not limits with a fixed mutation variance σ². The name σ² for a factor of the supply is a labelling, not a derivation from a mutation distribution. (3) The invasion fitness f is an arbitrary function satisfying a global quadratic bound |f(s + d, s) − g(s) d| ≤ C d² for all real d, and the resident density n̄ is given and not derived from ecological dynamics. (4) The chains are discrete-time chains run at L(m + 1) steps per unit time, where L is a rate scale built from bounds on supply and g, rather than the continuous-time jump process of the paper. Convergence is weak convergence of path laws to a Dirac mass, which is the form in which a deterministic limit is stated here. (5) For the Moran chain, the relative fitness is clamped below at 1/2 and each jump probability is capped at 1/2; for large m both modifications are inactive. The Moran fixation probability uses the convention 1/N at relative fitness 1. (6) The existential statement fixes the chains only through their transition probabilities; the proofs show that these probabilities form stochastic matrices. (7) The paper's equation (4.12) is a statement about the mean path to first order; the Lean theorems are convergence theorems for an explicit family of chains and do not formalize the derivation of (4.12) from the master equation. (8) The Challenge copies definitions so that it does not import the proof modules; the generator-limit statement and the algebraic finite-step identities in the library module are not part of this entry."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation"
+  statements:
+    - source: "Ethier and Kurtz 1986, ch. 4; Dieckmann and Law 1996, sec. 4.2"
+      lean: "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.nnChain_pathLaw_tendsto_ode"
+      module: "Palomar.AdaptiveDynamicsCanonicalEquation.Solution"
+      status: "adapted"
+    - source: "Dieckmann and Law 1996, secs. 3.1-3.2, eq. (3.6) and sec. 4.2, eq. (4.12)"
+      lean: "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.ecoChain_pathLaw_tendsto_canonicalODE"
+      module: "Palomar.AdaptiveDynamicsCanonicalEquation.Solution"
+      status: "adapted"
+    - source: "Dieckmann and Law 1996, sec. 4.2, eq. (4.12), in the parameters (μ, σ², n̄)"
+      lean: "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.ecoChain_mutation_profile_canonicalODE"
+      module: "Palomar.AdaptiveDynamicsCanonicalEquation.Solution"
+      status: "adapted"
+    - source: "Moran 1958"
+      lean: "Rhone.Diffusion.AdaptiveDynamics.abs_moranFixProb_sub_posPart_le"
+      module: "Rhone.Diffusion.AdaptiveDynamicsCanonicalLimit"
+      status: "proved"
+    - source: "Dieckmann and Law 1996, sec. 4.2, eq. (4.12); Moran 1958"
+      lean: "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.moranTraitChain_pathLaw_tendsto_canonicalODE"
+      module: "Palomar.AdaptiveDynamicsCanonicalEquation.Solution"
+      status: "adapted"
+    - source: "Dieckmann and Law 1996, sec. 4.2, eq. (4.12); Moran 1958, in the parameters (μ, σ², n̄)"
+      lean: "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.moranTraitChain_mutation_profile_canonicalODE"
+      module: "Palomar.AdaptiveDynamicsCanonicalEquation.Solution"
+      status: "adapted"

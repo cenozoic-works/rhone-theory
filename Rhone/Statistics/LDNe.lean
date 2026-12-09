@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Rhone.MarkovChain.WFLDStationaryLimit
+public import Rhone.MarkovChain.LinkageDisequilibrium.StationaryLimit
 
 /-!
 # Moments of sampled linkage disequilibrium and a plug-in effective size

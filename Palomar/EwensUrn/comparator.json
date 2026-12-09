@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.EwensUrn.Challenge",
+  "challenge_module": "Palomar.EwensUrn.Challenge",
   "solution_module": "Palomar.EwensUrn.Solution",
   "theorem_names": [
     "Rhone.Palomar.EwensUrn.sum_esf",

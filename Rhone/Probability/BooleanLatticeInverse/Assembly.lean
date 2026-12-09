@@ -138,12 +138,6 @@ theorem Qc_isMultiB (q : Config KA 2 → F) (r : List (LinearAlgebra.BooleanLatt
     | freeB b => exact isMulti_cons (ih (shB M) s) _
     | pair p b => exact isMulti_cons (ih (linkAB M) _) _
 
-theorem cons_succAbove_succ {β : Type*} {n : ℕ} (e : β) (s : Fin (n + 1) → β)
-    (x : Fin (n + 1)) :
-    (fun y => (Fin.cons e s : Fin (n + 2) → β) (x.succ.succAbove y))
-      = Fin.cons e (fun y => s (x.succAbove y)) :=
-  Fin.cons_comp_succ_succAbove e s x
-
 theorem Qc_single_A (q : Config KA 2 → F) (πA : Fin KA → F)
     (r : List (LinearAlgebra.BooleanLatticeInverse.Slot KA))
     (M : Finset (Fin (n + 1) × Fin m)) (s : Fin n → Fin KA → F) (w : Fin m → Fin 2 → F)
@@ -233,15 +227,19 @@ theorem Qc_delA (r : List (LinearAlgebra.BooleanLatticeInverse.Slot KA)) {n m : 
     cases h with
     | freeA p =>
       simp only [Qc]
-      rw [ih (isMatching_shA hM) x.succ _ (by simpa using hs) w, pullM_succ_shA,
-        cons_succAbove_succ]
+      rw [ih (isMatching_shA hM) x.succ _ (by simpa using hs) w, pullM_succ_shA]
+      exact congrArg (fun z => Qc q r (n + 1) m (shA (pullM x M)) z w)
+        (Fin.cons_comp_succ_succAbove (Pi.single p 1) s x)
     | freeB b =>
       simp only [Qc]
       rw [ih (isMatching_shB hM) x s hs, pullM_shB]
     | pair p b =>
       simp only [Qc]
-      rw [ih (isMatching_linkAB hM) x.succ _ (by simpa using hs), pullM_succ_linkAB,
-        cons_succAbove_succ]
+      rw [ih (isMatching_linkAB hM) x.succ _ (by simpa using hs), pullM_succ_linkAB]
+      exact congrArg
+        (fun z => Qc q r (n + 1) (m + 1) (linkAB (pullM x M)) z
+          (Fin.cons (Pi.single b 1) w))
+        (Fin.cons_comp_succ_succAbove (Pi.single p 1) s x)
 
 include hπB in
 theorem Qc_delB (r : List (LinearAlgebra.BooleanLatticeInverse.Slot KA)) {n m : ℕ}
@@ -258,12 +256,16 @@ theorem Qc_delB (r : List (LinearAlgebra.BooleanLatticeInverse.Slot KA)) {n m : 
       rw [ih (isMatching_shA hM) y _ w hw, pullMB_shA]
     | freeB b =>
       simp only [Qc]
-      rw [ih (isMatching_shB hM) y.succ s _ (by simpa using hw), pullMB_succ_shB,
-        cons_succAbove_succ]
+      rw [ih (isMatching_shB hM) y.succ s _ (by simpa using hw), pullMB_succ_shB]
+      exact congrArg (fun z => Qc q r n (m + 1) (shB (pullMB y M)) s z)
+        (Fin.cons_comp_succ_succAbove (Pi.single b 1) w y)
     | pair p b =>
       simp only [Qc]
-      rw [ih (isMatching_linkAB hM) y.succ _ _ (by simpa using hw), pullMB_succ_linkAB,
-        cons_succAbove_succ]
+      rw [ih (isMatching_linkAB hM) y.succ _ _ (by simpa using hw), pullMB_succ_linkAB]
+      exact congrArg
+        (fun z => Qc q r (n + 1) (m + 1) (linkAB (pullMB y M))
+          (Fin.cons (Pi.single p 1) s) z)
+        (Fin.cons_comp_succ_succAbove (Pi.single b 1) w y)
 
 include hπA hπB in
 theorem Qc_centred_eq_asm

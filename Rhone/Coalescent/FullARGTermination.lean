@@ -7,7 +7,7 @@ module
 
 public import Rhone.MarkovChain.FullARGTerminationFoster
 public import Rhone.Coalescent.FullARGTerminationDrift
-public import Rhone.Coalescent.FiniteIntervalGenealogyLawSupport
+public import Rhone.Coalescent.FiniteIntervalGenealogy.LawSupport
 
 /-!
 # Termination of the unrestricted backward process behind `fullARGGenealogyLaw`

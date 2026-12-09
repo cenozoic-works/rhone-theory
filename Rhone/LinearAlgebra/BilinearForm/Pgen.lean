@@ -144,8 +144,6 @@ def ptNeg (K : ℕ) : Fin K → S := fun _ => -1
 
 def ptOne {K : ℕ} (i₀ : Fin K) : Fin K → S := fun k => if k = i₀ then 0 else 1
 
-theorem fin_pos {K : ℕ} (i : Fin K) : 0 < K := Fin.pos i
-
 @[simp] theorem prodAll_ptNeg (K : ℕ) : prodAll (ptNeg K : Fin K → S) = (-1) ^ K := by
   simp [prodAll, ptNeg]
 
@@ -161,7 +159,7 @@ theorem fin_pos {K : ℕ} (i : Fin K) : 0 < K := Fin.pos i
 theorem key_ptNeg {K : ℕ} (i : Fin K) :
     sfac (ptNeg K : Fin K → S) * prodErase (ptNeg K : Fin K → S) i
       = prodAll (ptNeg K : Fin K → S) := by
-  have hK : 0 < K := fin_pos i
+  have hK : 0 < K := Fin.size_positive i
   rw [sfac_ptNeg, prodErase_ptNeg, prodAll_ptNeg, ← pow_succ']
   congr 1
   omega
@@ -179,7 +177,7 @@ theorem prodErase_ptOne_of_ne {K : ℕ} {i₀ i : Fin K} (h : i ≠ i₀) :
 
 theorem sfac_ptOne {K : ℕ} (i₀ : Fin K) :
     sfac (ptOne i₀ : Fin K → S) = 2 * (K : S) - 2 := by
-  have hK : 0 < K := fin_pos i₀
+  have hK : 0 < K := Fin.size_positive i₀
   have h1 : ∀ k ∈ Finset.univ.erase i₀, (ptOne i₀ : Fin K → S) k = 1 := by
     intro k hk
     simp [ptOne, (Finset.mem_erase.mp hk).1]

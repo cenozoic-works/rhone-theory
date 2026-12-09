@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.MohleSagitovXiCoalescent.Challenge",
+  "solution_module": "Palomar.MohleSagitovXiCoalescent.Solution",
+  "theorem_names": [
+    "Rhone.Coalescent.MohleSagitov.IntegralRates.offspringMassAndTailLimits_iff_orderedFactorialMomentLimits",
+    "Rhone.MarkovChain.CanningsModel.orderedCentralMoment_limits_iff_finSampleGeneratorLimits"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

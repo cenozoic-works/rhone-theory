@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The two-type Ξ-Fleming–Viot process with frequency-dependent selection: well-posedness and moment duality"
+  description: "This entry formalizes the two-type Ξ-Fleming–Viot (Ξ-Wright–Fisher) process with frequency-dependent selection of González Casanova and Spanò. Ξ is a finite measure on the ranked infinite simplex, and s_1, s_2, ... ≥ 0 are selection rates with Σ m s_m finite. The process is given by a martingale problem for polynomial test functions on càdlàg paths in [0, 1]. For every initial frequency x in [0, 1] this martingale problem has exactly one solution. Its moments satisfy E_x[X_t^n] = E_n[x^(D_t)], where D is the branching-coalescing block-counting process (the Ξ-ancestral selection graph), constructed as the limit of capped chains and shown not to explode. Scaling limits of discrete population models are not part of this entry."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE"]
+  msc2020: ["60J70", "60J25", "60F17", "60J90", "92D15"]
+
+sources:
+  - title: "Duality and fixation in Ξ-Wright–Fisher processes with frequency-dependent selection"
+    authors: ["Adrián González Casanova", "Dario Spanò"]
+    id: "doi:10.1214/17-AAP1305"
+    location: "Annals of Applied Probability 28 (2018), 250-284; arXiv:1612.04947v3: Proposition 3.4 and SDE (23) (pp. 17-18), Remark 3.5 and generator (24) (p. 18), Lemma 3.6 (p. 19), Definition 3.7 and generator (35)-(36) (pp. 24-25), Proposition 3.8 (p. 25), Proposition 2.9 (p. 15)"
+    relationship: adapts
+    note: "Source of the process, its generator (24), the branching-coalescing dual (35)-(36), and the moment duality E_x[X_t^n] = E_n[x^(D_t)] of Proposition 3.8, which exists_selectedXiFV_moment_duality formalizes for every solution of the martingale problem. Existence and uniqueness are proved there for the strong solution of SDE (23) (Lemma 3.6); existsUnique_selectedXiFVMartingaleLaw instead proves existence and uniqueness in law for the martingale problem, by duality. The capped dual chains follow the finite-sample duality of Proposition 2.9. The convergence of discrete models in Proposition 3.4 is not part of this entry. Fixation and absorption (Section 4) are not formalized."
+  - title: "Coalescents with Simultaneous Multiple Collisions"
+    authors: ["Jason Schweinsberg"]
+    id: "doi:10.1214/EJP.v5-68"
+    location: "Electronic Journal of Probability 5 (2000), paper 12, 1-50: the Ξ-coalescent and its merger rates"
+    relationship: background
+    note: "Source of the Ξ-coalescent rates used in the coalescing part of the generator and of the dual, through xiBlockRateNat."
+  - title: "Markov Processes: Characterization and Convergence"
+    authors: ["Stewart N. Ethier", "Thomas G. Kurtz"]
+    id: "doi:10.1002/9780470316658"
+    location: "Wiley, 1986: Chapter 4, Section 4.4 (duality)"
+    relationship: background
+    note: "Background for uniqueness of martingale problems by duality. The Lean proofs were written in this project."
+  - title: "Descent"
+    authors: ["SauersML"]
+    type: other
+    id: "https://github.com/SauersML/Descent/tree/28bbf4915b40b80e84ec9354e0bf450b0e4c7120"
+    location: "Descent/Coalescent/Duality.lean: duality_identity, diffusionGenerator_pow, moment_closure (file first committed 2026-08-05)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "The generator identity between the neutral Wright–Fisher diffusion applied to x^n and Kingman's block-counting generator applied to n, the neutral Kingman special case of the generator identity behind exists_selectedXiFV_moment_duality, at the level of polynomials only (no process, no selection, no multiple mergers). Independent formalization."
+
+related_formalizations:
+  - id: "https://github.com/SauersML/Descent"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+
+status:
+  scope: "Objects. Ξ is a finite measure on RankedMass (probability vectors (p_0, p_1, ...) with p_1 ≥ p_2 ≥ ...), and q_{n,j} denotes the rate at which the block count of the Ξ-coalescent goes from n to j (with q_{n,n} the negative total rate). The selection rates s_m ≥ 0 satisfy s_0 = 0 and Σ m s_m < ∞. The generator acts on x^n as Σ_j q_{n,j} x^j + Σ_m n s_m (x^(n+m) - x^n), and on polynomials by linearity. A law P on the half-line Skorokhod space of càdlàg paths in ℝ (with the Borel σ-algebra of its J1 topology) solves the martingale problem started at x if it is a probability measure, almost every path stays in [0, 1] and starts at x, and for every polynomial q, all s ≤ t, and every bounded continuous function h of finitely many path values at times at most s, the expectation of (q(X_t) - q(X_s) - ∫_s^t (generator of q)(X_u) du) h = 0 (path values are clamped to [0, 1] inside q and the generator). The capped dual chain on {0, ..., K} plus a cemetery moves from j to k < j at rate q_{j,k}, from j to j + m at rate j s_m when j + m ≤ K, and to the cemetery at the rate j Σ_{j+m>K} s_m. Theorem existsUnique_selectedXiFVMartingaleLaw: for every x in [0, 1] the martingale problem has exactly one solution among probability measures. Theorem exists_selectedXiFV_moment_duality: the capped chains exist with exactly these rates; for every t ≥ 0 and all n, m, the transition probabilities from n to m converge as K → ∞ to limits p_t(n, m) ≥ 0 that sum to 1 over m (no explosion); and every solution P started at x in [0, 1] satisfies E_P[X_t^n] = Σ_m p_t(n, m) x^m. Not covered: convergence of discrete Cannings or Wright–Fisher models with potential-parent selection to this process (the library proves these, but they are not part of this entry); fixation probabilities and the absorption results of Section 4 of González Casanova and Spanò; strong solutions of the SDE; mutation; more than two types and the measure-valued Ξ-Fleming–Viot process; selection with Σ m s_m = ∞; diploid models."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "The process is characterized by a martingale problem on polynomial test functions, on the half-line Skorokhod space of càdlàg real paths with the Borel σ-algebra of a J1 topology given by averaged windows, rather than as the strong solution of the SDE (23) of the source; well-posedness is proved in law. Path values are clamped to [0, 1] inside test functions, which is immaterial since solutions stay in [0, 1]. The selection term is parametrized by rates s_m of branching into m + 1 lines, which corresponds to the source's parametrization by the law of the number of potential parents and the selection intensity. The dual chain on ℕ is obtained as the limit of chains capped at K with a cemetery, and is represented by its transition probabilities p_t(n, m). The moment-duality statement is existential in the dual chains and their limiting transition probabilities, but the chains are pinned down by the stated rate matrices and the limits by the stated convergence."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.SelectedXiFlemingViotLimit"
+  statements:
+    - source: "González Casanova and Spanò 2018, Lemma 3.6 and Remark 3.5"
+      lean: "Rhone.Coalescent.existsUnique_selectedXiFVMartingaleLaw"
+      module: "Rhone.Coalescent.Xi.PotentialParentXiLimit"
+      status: "adapted"
+    - source: "González Casanova and Spanò 2018, Definition 3.7 and Proposition 3.8"
+      lean: "Rhone.Palomar.SelectedXiFlemingViotLimit.exists_selectedXiFV_moment_duality"
+      module: "Palomar.SelectedXiFlemingViotLimit.Solution"
+      status: "proved"

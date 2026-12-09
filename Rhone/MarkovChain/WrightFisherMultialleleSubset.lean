@@ -41,19 +41,36 @@ private theorem colour_polynomial (K : ℕ) (p : Fin K → ℝ) (S : Finset (Fin
     Finset.filter_notMem_eq_sdiff, ← Finset.compl_eq_univ_sdiff]
   rw [← Finset.sum_mul, ← map_sum, ← map_sum]
 
+noncomputable def categoricalCountRow (N K : ℕ) (p : Fin K → ℝ)
+    (b : AlleleCounts N K) : ℝ :=
+  (Nat.multinomial (Finset.univ : Finset (Fin K)) b.val : ℝ) *
+    ∏ l : Fin K, p l ^ b.val l
+
+theorem categoricalCountRow_nonneg (N K : ℕ) (p : Fin K → ℝ)
+    (hp : ∀ l, 0 ≤ p l) (b : AlleleCounts N K) : 0 ≤ categoricalCountRow N K p b := by
+  unfold categoricalCountRow
+  exact mul_nonneg (by positivity) (Finset.prod_nonneg fun l _ => pow_nonneg (hp l) _)
+
+theorem categoricalCountRow_sum (N K : ℕ) (p : Fin K → ℝ)
+    (hp : ∑ l, p l = 1) : ∑ b, categoricalCountRow N K p b = 1 := by
+  have h := Finset.sum_pow_eq_sum_piAntidiag (Finset.univ : Finset (Fin K)) p N
+  rw [← Finset.sum_coe_sort (Finset.piAntidiag (Finset.univ : Finset (Fin K)) N)] at h
+  rw [hp, one_pow] at h
+  simpa [categoricalCountRow] using h.symm
+
 /-- Source: cannings1974, sec. 3.1. -/
-private theorem subset_coeff (N K : ℕ) (a : AlleleCounts N K)
+private theorem subset_coeff (N K : ℕ) (p : Fin K → ℝ)
     (S : Finset (Fin K)) (j : ℕ) :
-    ((∑ l : Fin K, C ((a.val l : ℝ) / N) *
+    ((∑ l : Fin K, C (p l) *
       (X : Polynomial ℝ) ^ (if l ∈ S then 1 else 0)) ^ N).coeff j =
       ∑ b : AlleleCounts N K,
-        if (∑ l ∈ S, b.val l) = j then wfMultiallele N K a b else 0 := by
+        if (∑ l ∈ S, b.val l) = j then categoricalCountRow N K p b else 0 := by
   classical
   have hterm (b : AlleleCounts N K) :
       (Nat.multinomial (Finset.univ : Finset (Fin K)) b.val : Polynomial ℝ) *
-        (∏ l : Fin K, (C ((a.val l : ℝ) / N) *
+        (∏ l : Fin K, (C (p l) *
           X ^ (if l ∈ S then 1 else 0)) ^ b.val l) =
-      C (wfMultiallele N K a b) * X ^ (∑ l ∈ S, b.val l) := by
+      C (categoricalCountRow N K p b) * X ^ (∑ l ∈ S, b.val l) := by
     have he : (∑ l : Fin K, (if l ∈ S then 1 else 0) * b.val l) =
         ∑ l ∈ S, b.val l := by
       simp only [ite_mul, one_mul, zero_mul]
@@ -64,13 +81,26 @@ private theorem subset_coeff (N K : ℕ) (a : AlleleCounts N K)
     rw [← map_natCast (C : ℝ →+* Polynomial ℝ), ← mul_assoc, ← C_mul, he]
     rfl
   have h := Finset.sum_pow_eq_sum_piAntidiag (Finset.univ : Finset (Fin K))
-    (fun l => C ((a.val l : ℝ) / N) *
+    (fun l => C (p l) *
       (X : Polynomial ℝ) ^ (if l ∈ S then 1 else 0)) N
   rw [← Finset.sum_coe_sort (Finset.piAntidiag (Finset.univ : Finset (Fin K)) N)] at h
   simp_rw [hterm] at h
   have hc := congrArg (fun p : Polynomial ℝ => p.coeff j) h
   rw [Polynomial.finsetSum_coeff] at hc
   simpa only [coeff_C_mul_X_pow, eq_comm] using hc
+
+theorem categoricalCountRow_subset_count (N K : ℕ) (p : Fin K → ℝ)
+    (hp : ∑ l, p l = 1) (S : Finset (Fin K)) (j : ℕ) :
+    (∑ b : AlleleCounts N K,
+      if (∑ l ∈ S, b.val l) = j then categoricalCountRow N K p b else 0) =
+      binomRow N (∑ l ∈ S, p l) j := by
+  classical
+  have hcompl : (∑ l ∈ Sᶜ, p l) = 1 - ∑ l ∈ S, p l := by
+    have h := Finset.sum_add_sum_compl S p
+    rw [hp] at h
+    linarith
+  rw [← subset_coeff, colour_polynomial, hcompl, linear_power_coeff]
+  rfl
 
 /-- Source: ewens2004, sec. 3.5; cannings1974, sec. 3.1, pp. 268–269. -/
 theorem wfMultiallele_subset_count (N K : ℕ) (a : AlleleCounts N K)
@@ -79,23 +109,17 @@ theorem wfMultiallele_subset_count (N K : ℕ) (a : AlleleCounts N K)
       if (∑ l ∈ S, b.val l) = j then wfMultiallele N K a b else 0) =
       binomRow N ((∑ l ∈ S, (a.val l : ℝ)) / N) j := by
   classical
-  rw [← subset_coeff]
-  by_cases hN : N = 0
-  · cases j <;> simp [hN, binomRow, Polynomial.coeff_one]
   let p : Fin K → ℝ := fun l => (a.val l : ℝ) / N
+  change (∑ b : AlleleCounts N K,
+      if (∑ l ∈ S, b.val l) = j then categoricalCountRow N K p b else 0) = _
+  by_cases hN : N = 0
+  · subst N
+    rw [← subset_coeff]
+    cases j <;> simp [binomRow, Polynomial.coeff_one]
   have hp : (∑ l : Fin K, p l) = 1 := by
     dsimp [p]
     rw [← Finset.sum_div, a.sum_real, div_self (Nat.cast_ne_zero.mpr hN)]
-  have hcompl : (∑ l ∈ Sᶜ, p l) = 1 - ∑ l ∈ S, p l := by
-    have h := Finset.sum_add_sum_compl S p
-    rw [hp] at h
-    linarith
-  have hs : (∑ l ∈ S, p l) = (∑ l ∈ S, (a.val l : ℝ)) / N := by
-    dsimp [p]
-    rw [← Finset.sum_div]
-  change ((∑ l : Fin K, C (p l) *
-    (X : Polynomial ℝ) ^ (if l ∈ S then 1 else 0)) ^ N).coeff j = _
-  rw [colour_polynomial, hcompl, linear_power_coeff, ← hs]
-  rfl
+  rw [categoricalCountRow_subset_count _ _ _ hp]
+  simp [p, ← Finset.sum_div]
 
 end Rhone.MarkovChain

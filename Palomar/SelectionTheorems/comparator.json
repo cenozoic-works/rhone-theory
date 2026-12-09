@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.SelectionTheorems.Challenge",
+  "challenge_module": "Palomar.SelectionTheorems.Challenge",
   "solution_module": "Palomar.SelectionTheorems.Solution",
   "theorem_names": [
     "Rhone.Palomar.SelectionTheorems.fisher_fundamental_theorem",

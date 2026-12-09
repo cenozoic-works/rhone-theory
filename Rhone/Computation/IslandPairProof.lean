@@ -43,10 +43,4 @@ theorem timeContrast_eq (d : Nat) (hd : 2 ≤ d) (m c : Rat) (hm : 0 < m) (hc : 
   rw [hn] at *
   field_simp [ne_of_gt hm, ne_of_gt hc, ne_of_gt hden]; ring
 
-theorem check_iff (d : Nat) (m c : Rat) (claim : Array Rat) :
-    check d m c claim = true ↔ claim = values d m c := by simp [check]
-
-theorem check_complete (d : Nat) (m c : Rat) : check d m c (values d m c) = true := by
-  simp [check]
-
 end Rhone.Computation.IslandPair

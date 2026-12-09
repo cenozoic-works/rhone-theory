@@ -1,14 +1,14 @@
 # rhone-theory
 
-Population genetics in Lean 4 over Mathlib.
+Population genetics in Lean 4.
 
-Results are attributed to models from OpenAI, Anthropic, Meta, internal models, and human experts.
+These results were achieved through a combination of human expertise, our own internal tools, models, and algorithms, and third-party models from Google, OpenAI, Anthropic, and Meta.
 
 | Path | Content |
 |---|---|
 | `Rhone/` | Lean library, one directory per area of mathematics |
-| `Rhone/Unproved/` | statements without proofs; not in the default target |
-| `Palomar/` | registry entries |
+| `Rhone/External/` | ports of formalizations developed elsewhere (see [NOTICE](NOTICE)) |
+| `Palomar/` | registry entries: Challenge, Solution, comparator |
 | `graph/bib/rhone.bib` | bibliography |
 
 ```
@@ -18,9 +18,7 @@ lake build
 
 Lean and Mathlib `v4.35.0-rc3`.
 
-Depends on [Mathlib](https://github.com/leanprover-community/mathlib4) (Apache-2.0) and
-[`vltanh/lean4-adr11`](https://github.com/vltanh/lean4-adr11) by The-Anh Vu-Le (Apache-2.0),
-bridged in `Rhone/Statistics/External/`.
+Depends only on [Mathlib](https://github.com/leanprover-community/mathlib4) (Apache-2.0).
 
 Pull requests are not accepted. Report problems through the issue tracker; see
 [SECURITY.md](SECURITY.md).

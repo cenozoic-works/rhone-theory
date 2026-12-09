@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.FiniteChains.Challenge",
+  "challenge_module": "Palomar.FiniteChains.Challenge",
   "solution_module": "Palomar.FiniteChains.Solution",
   "theorem_names": [
     "Rhone.Palomar.FiniteChains.wf_charpoly",

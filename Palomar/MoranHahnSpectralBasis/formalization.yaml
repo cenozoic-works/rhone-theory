@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hahn polynomial eigenbasis and spectrum of the two-allele Moran chain with parent-independent mutation"
+  description: "This entry formalizes the spectral decomposition of the discrete-time two-allele Moran chain with N individuals and parent-independent mutation: at each step one individual dies and is replaced by the offspring of a uniformly chosen individual, which mutates with probability m to type A with probability a and otherwise keeps its parent's type. For N > 0, 0 < m < 1, and 0 < a < 1, the transition matrix on the counts 0, ..., N has the N + 1 distinct eigenvalues 1 − n(α + β + n − 1)/(N(N + α + β)), n = 0, ..., N, with α = Nma/(1 − m) and β = Nm(1 − a)/(1 − m); every eigenvalue is of this form; and the vectors obtained by evaluating explicit Hahn polynomials of degree n at the counts form a basis of eigenvectors. The transition matrix is stochastic for 0 ≤ m ≤ 1 and 0 ≤ a ≤ 1. For symmetric mutation (a = 1/2, mutation probability u = m/2 to the other type, 0 < u < 1/2), the Hahn eigenvectors are orthogonal with respect to the stationary law of the chain."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE", "math.CA"]
+  msc2020: ["60J10", "33C45", "92D10", "15A18"]
+
+sources:
+  - title: "On a Genetics Model of Moran"
+    authors: ["Samuel Karlin", "James McGregor"]
+    id: "doi:10.1017/s0305004100036513"
+    relationship: background
+    note: "The original spectral analysis of the Moran model with mutation through Hahn-type orthogonal polynomials, cited by Khare and Zhou (2009, sec. 4.1.1) for the Karlin–McGregor spectral representation of the continuous-time model. The entry formalizes the discrete-time two-allele chain and does not formalize the continuous-time representation or the transition-density expansion."
+  - title: "Rates of convergence of some multivariate Markov chains with polynomial eigenfunctions"
+    authors: ["Kshitij Khare", "Hua Zhou"]
+    id: "doi:10.1214/08-AAP562"
+    location: "Sec. 4.1.1, eqs. (4.3) and (4.4), Proposition 4.7(1)"
+    relationship: formalizes
+    note: "Eqs. (4.3) and (4.4) define the d-allele Moran chain with mutation matrix (1 − m)I + m(1 p^T); with α_i = Nmp_i/(1 − m), Proposition 4.7(1) gives the eigenvalues 1 − n(|α| + n − 1)/(N(N + |α|)) with the multivariate Hahn polynomials as eigenbasis. The entry formalizes the case d = 2: moranPIMRow is (4.3)–(4.4) with p = (a, 1 − a), moranPIMKernelEigenvalue_eq_urn is the eigenvalue formula, and moranPIMRow_hahn_eigen, moranPIMRow_has_hahn_basis, moranPIMKernelEigenvalue_injective, and moranPIMRow_hasEigenvalue_iff give the eigenvectors, the eigenbasis, the simplicity of the N + 1 eigenvalues, and the full spectrum. The convergence-rate statement Proposition 4.7(2) and the multivariate case are not formalized. The Lean proofs were written in this project."
+  - title: "NIST Digital Library of Mathematical Functions, Section 18.20: Hahn Class: Explicit Representations"
+    authors: ["National Institute of Standards and Technology"]
+    id: "https://dlmf.nist.gov/18.20"
+    location: "Eq. 18.20.5"
+    relationship: background
+    note: "The terminating hypergeometric representation Q_n(x; α, β, N) = 3F2(−n, n + α + β + 1, −x; α + 1, −N; 1) of the Hahn polynomials. moranHahnPIMCoeff_eq_product writes the coefficients of moranHahnPIM N α β n in the falling-factorial basis as the term ratios of this series, with the DLMF parameters (α − 1, β − 1) in place of (α, β); the Lean polynomials are therefore the Hahn polynomials Q_n(x; α − 1, β − 1, N)."
+  - title: "Random processes in genetics"
+    authors: ["P. A. P. Moran"]
+    id: "doi:10.1017/s0305004100033193"
+    relationship: background
+    note: "Introduces the Moran model; credited by Khare and Zhou (2009) for the case d = 2. No result of the paper is formalized here."
+  - title: "Mathematical Population Genetics I: Theoretical Introduction"
+    authors: ["Warren J. Ewens"]
+    id: "doi:10.1007/978-0-387-21822-9"
+    location: "2nd edition, 2004, sec. 3.4"
+    relationship: background
+    note: "Textbook treatment of the Moran model with mutation and its stationary distribution, which the library proves separately (moranMutationLaw, used in moranHahnVector_orthogonal)."
+
+status:
+  scope: "Objects. States are counts i in {0, ..., N} of allele A. moranPIMRow N m a is the tridiagonal matrix with up-probability ((1 − m)i + maN)(N − i)/N², down-probability ((1 − m)(N − i) + m(1 − a)N)i/N², and the remainder on the diagonal. moranMutationRow N u is the symmetric-mutation chain (up-probability ((1 − u)i + u(N − i))(N − i)/N², and symmetrically down), and moranMutationLaw N u is its stationary law, defined by the detailed-balance product. With α = moranPIMParameter N m a = Nma/(1 − m) and β = moranPIMParameter N m (1 − a), moranHahnPIM N α β n is the polynomial Σ_{k ≤ n} c_k x(x − 1)...(x − k + 1) with c_k = Π_{j<k} (λ_j − λ_n)/((j + 1)(N − j)(α + j)) and λ_k = k(k − 1 + α + β); moranPIMHahnVector evaluates it at the counts, and moranPIMKernelEigenvalue N m a n = 1 − ((1 − m)/N²)λ_n. moranHahn and moranHahnVector are the symmetric versions with α = β = uN/(1 − 2u). Compared theorems. (1) moranHahnPIMCoeff_eq_product: c_k = Π_{j<k} (j − n)(n + α + β − 1 + j)/((j + 1)(N − j)(α + j)), for all real N, α, β (with Lean's division by zero). (2) moranHahnPIM_natDegree: for α, β > 0 and n ≤ N, moranHahnPIM N α β n has degree n. (3) moranHahnPIM_eq_symmetric: moranHahnPIM N η η n = moranHahn N η n. (4) moranPIMRow_eq_symmetric: moranPIMRow N m (1/2) = moranMutationRow N (m/2). (5) moranPIMRow_markov: for N > 0, 0 ≤ m ≤ 1, and 0 ≤ a ≤ 1, the entries are nonnegative and every row sums to 1. (6) moranPIMKernelEigenvalue_eq_urn: for N > 0 and m < 1, moranPIMKernelEigenvalue N m a n = 1 − n(α + β + n − 1)/(N(N + α + β)). (7) moranPIMRow_hahn_eigen: for N > 0, 0 < m < 1, and a > 0, each moranPIMHahnVector N m a n is a right eigenvector of moranPIMRow N m a with eigenvalue moranPIMKernelEigenvalue N m a n. (8) moranPIMKernelEigenvalue_injective: for 0 < m < 1 and 0 < a < 1, the N + 1 eigenvalues are distinct. (9) moranPIMRow_has_hahn_basis: under the same hypotheses, the N + 1 Hahn vectors form a basis of R^(N+1) consisting of eigenvectors. (10) moranPIMRow_hasEigenvalue_iff: under the same hypotheses, μ is an eigenvalue of moranPIMRow N m a if and only if μ = moranPIMKernelEigenvalue N m a n for some n. (11) moranMutationRow_has_hahn_basis: for N > 0 and 0 < u < 1/2, the symmetric Hahn vectors form an eigenbasis of moranMutationRow N u with eigenvalues moranHahnKernelEigenvalue N u n. (12) moranHahnVector_orthogonal: under the same hypotheses, distinct symmetric Hahn vectors are orthogonal in the inner product weighted by moranMutationLaw N u. Not covered: more than two alleles; orthogonality in the parent-independent case with a ≠ 1/2; norms of the eigenvectors and the spectral expansion of the transition probabilities; convergence rates; the continuous-time Moran process; m = 1 and the degenerate parameter values a ∈ {0, 1}."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Only the two-allele case of Khare and Zhou's multivariate result is formalized. The chain is the discrete-time chain of Khare and Zhou's (4.3)–(4.4); Karlin and McGregor treat the continuous-time process, whose generator has the same eigenvectors. The Hahn polynomials are defined through their falling-factorial expansion with the Pólya-urn parameters α, β of Khare and Zhou, which are the DLMF parameters shifted by one, and they are normalized by value 1 at x = 0 rather than by a leading coefficient. The symmetric chain is parametrized by the probability u of mutating to the other type, so that it is the parent-independent chain with m = 2u and a = 1/2. Eigenvectors are right eigenvectors of the row-stochastic matrix (functions on the state space). moranHahnPIMCoeff_eq_product holds for all real parameters because Lean defines division by zero as zero."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.MarkovChain"
+  statements:
+    - source: "DLMF, eq. 18.20.5"
+      lean: "Rhone.MarkovChain.moranHahnPIMCoeff_eq_product"
+      module: "Rhone.MarkovChain.Moran.ParentIndependentHahn"
+      status: "adapted"
+    - source: "Khare and Zhou 2009, Proposition 4.7(1)"
+      lean: "Rhone.MarkovChain.moranHahnPIM_natDegree"
+      module: "Rhone.MarkovChain.Moran.ParentIndependentHahn"
+      status: "proved"
+    - source: "This project"
+      lean: "Rhone.MarkovChain.moranHahnPIM_eq_symmetric"
+      module: "Rhone.MarkovChain.Moran.ParentIndependentHahn"
+      status: "proved"
+    - source: "This project"
+      lean: "Rhone.MarkovChain.moranPIMRow_eq_symmetric"
+      module: "Rhone.MarkovChain.Moran.ParentIndependentHahn"
+      status: "proved"
+    - source: "Khare and Zhou 2009, eqs. (4.3) and (4.4)"
+      lean: "Rhone.MarkovChain.moranPIMRow_markov"
+      module: "Rhone.MarkovChain.Moran.ParentIndependentHahn"
+      status: "proved"
+    - source: "Khare and Zhou 2009, Proposition 4.7(1)"
+      lean: "Rhone.MarkovChain.moranPIMKernelEigenvalue_eq_urn"
+      module: "Rhone.MarkovChain.Moran.ParentIndependentHahn"
+      status: "proved"
+    - source: "Khare and Zhou 2009, Proposition 4.7(1)"
+      lean: "Rhone.MarkovChain.moranPIMRow_hahn_eigen"
+      module: "Rhone.MarkovChain.Moran.ParentIndependentHahn"
+      status: "proved"
+    - source: "Khare and Zhou 2009, Proposition 4.7(1)"
+      lean: "Rhone.MarkovChain.moranPIMKernelEigenvalue_injective"
+      module: "Rhone.MarkovChain.Moran.ParentIndependentHahn"
+      status: "proved"
+    - source: "Khare and Zhou 2009, Proposition 4.7(1)"
+      lean: "Rhone.MarkovChain.moranPIMRow_has_hahn_basis"
+      module: "Rhone.MarkovChain.Moran.ParentIndependentHahn"
+      status: "proved"
+    - source: "Khare and Zhou 2009, Proposition 4.7(1)"
+      lean: "Rhone.MarkovChain.moranPIMRow_hasEigenvalue_iff"
+      module: "Rhone.MarkovChain.Moran.ParentIndependentHahn"
+      status: "proved"
+    - source: "Karlin and McGregor 1962; Khare and Zhou 2009, Proposition 4.7(1)"
+      lean: "Rhone.MarkovChain.moranMutationRow_has_hahn_basis"
+      module: "Rhone.MarkovChain.Moran.Hahn"
+      status: "proved"
+    - source: "Karlin and McGregor 1962"
+      lean: "Rhone.MarkovChain.moranHahnVector_orthogonal"
+      module: "Rhone.MarkovChain.Moran.Hahn"
+      status: "proved"

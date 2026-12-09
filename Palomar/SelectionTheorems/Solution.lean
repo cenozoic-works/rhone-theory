@@ -3,7 +3,7 @@ module
 public import Rhone.Statistics.Fisher
 public import Rhone.Statistics.MultilevelPrice
 public import Rhone.Statistics.LandeArnoldRegression
-public import Rhone.MarkovChain.GeiringerConvergence
+public import Rhone.MarkovChain.Geiringer.Convergence
 
 @[expose] public section
 

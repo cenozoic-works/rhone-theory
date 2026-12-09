@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.IslandPairCoalescence.Challenge",
+  "challenge_module": "Palomar.IslandPairCoalescence.Challenge",
   "solution_module": "Palomar.IslandPairCoalescence.Solution",
   "theorem_names": [
     "Rhone.Palomar.IslandPairCoalescence.expectedTime_same",

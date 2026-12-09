@@ -23,7 +23,7 @@ theorem markedKingmanWattersonVarianceEstimate_mean {n : ℕ} (hn : 2 ≤ n) (θ
       (θ : ℝ) / (tajimaA1 n : ℝ) +
         (θ : ℝ) ^ 2 * (tajimaA2 n : ℝ) / (tajimaA1 n : ℝ) ^ 2 := by
   have ha1 : 0 < (tajimaA1 n : ℝ) := by
-    have hq : (0 : ℚ) < tajimaA1 n := zero_lt_harmonic (by omega)
+    have hq : (0 : ℚ) < tajimaA1 n := harmonic_pos (by omega)
     exact_mod_cast hq
   have ha2 : 0 ≤ (tajimaA2 n : ℝ) := by
     have hq : (0 : ℚ) ≤ tajimaA2 n := by

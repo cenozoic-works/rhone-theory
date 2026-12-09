@@ -17,9 +17,4 @@ def differentTime (d : Nat) (m c : Rat) : Rat := sameTime d c + (d - 1 : Nat) / 
 def timeContrast (d : Nat) (m c : Rat) : Rat :=
   c * (d - 1 : Nat) / (2 * d * m + c * (d - 1 : Nat))
 
-def values (d : Nat) (m c : Rat) : Array Rat :=
-  #[sameTime d c, differentTime d m c, timeContrast d m c]
-
-def check (d : Nat) (m c : Rat) (claim : Array Rat) : Bool := decide (claim = values d m c)
-
 end Rhone.Computation.IslandPair

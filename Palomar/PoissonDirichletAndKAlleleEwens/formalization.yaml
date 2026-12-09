@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Ewens sampling formula from three models: the Poisson–Dirichlet directing law, the K-allele Wright–Fisher diffusion as K → ∞, and the exact finite Moran model"
+  description: "Three derivations of the Ewens sampling formula with mutation parameter θ > 0. (1) There is exactly one probability measure on ranked mass sequences with no dust whose paintbox mixture has, along every injection of {0, …, n − 1} into the natural numbers, the labelled Ewens partition law and the unlabelled Ewens sampling formula; this is the Poisson–Dirichlet(θ) law, characterized here by these sampling laws rather than constructed by stick-breaking. (2) For the neutral K-allele Wright–Fisher diffusion with uniform parent-independent mutation, given by its generator on polynomials, there is a stationary continuous-path solution of the martingale problem, and the stationary law is unique; its sampling moments are the Dirichlet(θ/K, …, θ/K) moments; the probability that an n-sample induces a given partition has an exact closed form; and as K → ∞ the unlabelled sample partition probabilities converge to the Ewens sampling formula, which is also the law of the allelic partition of the Kingman coalescent with mutation. (3) In a discrete-time Moran model of N genes in which each event is, with probability u, a mutation of a uniformly chosen gene to a new allele and otherwise a copy of a uniform parent onto a uniform position, the roster chain has a stationary law, and under every stationary law the allelic partition of any m distinct positions follows the Ewens sampling formula exactly, with θ = N u / (1 − u)."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE"]
+  msc2020: ["92D10", "60G09", "60J70", "60J10", "60C05"]
+
+sources:
+  - title: "The sampling theory of selectively neutral alleles"
+    authors: ["W. J. Ewens"]
+    id: "doi:10.1016/0040-5809(72)90035-4"
+    relationship: formalizes
+    note: "Origin of the sampling formula esf θ p for the allelic partition of a sample of n genes under neutral infinite-alleles mutation, obtained there as the limit of the K-allele model. tendsto_kAllelePartitionProb_esf and wfDiffusion_kAllele_ewens_limit formalize this limit; the closed form of the formula appears as a clause of wfDiffusion_kAllele_ewens_limit. The article was not opened during this review, so no equation locator is given."
+  - title: "Random Discrete Distributions"
+    authors: ["J. F. C. Kingman"]
+    id: "doi:10.1111/j.2517-6161.1975.tb01024.x"
+    relationship: background
+    note: "Introduces the Poisson–Dirichlet(θ) law as the limit of ranked symmetric Dirichlet(θ/K, …, θ/K) frequencies as K → ∞. This entry proves the corresponding limit only for the finite-sample partition probabilities, not for the ranked frequencies themselves. Not opened during this review; no locator is given."
+  - title: "The stationary distribution of the infinitely-many neutral alleles diffusion model"
+    authors: ["G. A. Watterson"]
+    id: "doi:10.2307/3212519"
+    relationship: background
+    note: "Identifies the Poisson–Dirichlet law as the stationary distribution of the infinitely-many-alleles diffusion, obtained from the K-allele diffusions. The infinite-dimensional diffusion is not formalized here; only the K-allele diffusions and the K → ∞ limit of their sample partition probabilities are. Not opened during this review; no locator is given."
+  - title: "Random partitions in population genetics"
+    authors: ["J. F. C. Kingman"]
+    id: "doi:10.1098/rspa.1978.0089"
+    relationship: formalizes
+    note: "Shows that the Ewens partition structure is represented by the Poisson–Dirichlet(θ) law. existsUnique_poissonDirichlet_ewens states this as existence and uniqueness of a dust-free directing measure with the Ewens sampling laws. The article was not opened during this review, so no locator is given."
+  - title: "Recent progress in coalescent theory"
+    authors: ["Nathanaël Berestycki"]
+    id: "arXiv:0909.3985"
+    location: "Theorem 1.1, p. 10; Corollary 1.1, p. 11; Theorems 1.5 and 1.6, pp. 17–19; Theorem 2.9, p. 55"
+    relationship: formalizes
+    note: "Theorem 1.1 and Corollary 1.1 (Kingman's correspondence) together with Theorems 1.5 and 1.6 (the Chinese restaurant partition is the Poisson–Dirichlet(0, θ) partition, with the stated probabilities) give the content of existsUnique_poissonDirichlet_ewens. Theorem 2.9 (the allelic partition of the Kingman coalescent with mutation rate θ/2 per lineage is the Poisson–Dirichlet partition) is the last clause of wfDiffusion_kAllele_ewens_limit. Locators were checked in the arXiv v1 PDF."
+  - title: "Markov Processes: Characterization and Convergence"
+    authors: ["Stewart N. Ethier", "Thomas G. Kurtz"]
+    id: "doi:10.1002/9780470316658"
+    location: "Chapter 4, sec. 3 (the martingale problem) and sec. 9 (stationary distributions)"
+    relationship: background
+    note: "The formulation used for the K-allele diffusion: a path law on continuous functions solving the martingale problem for the polynomial generator, and a stationary law as a probability measure that annihilates the generator. No theorem is transcribed from the book."
+  - title: "On a conjecture of G. A. Watterson"
+    authors: ["A. C. Trajstman"]
+    id: "doi:10.2307/1426229"
+    relationship: formalizes
+    note: "Exactness of the Ewens sampling formula for the stationary Moran model with infinitely many alleles, for samples of every size; with N genes and mutation probability u per event this is θ = N u / (1 − u), as in stationarySampleProfile_eq_esf. The article was not opened during this review (it is not open access), so no locator is given and the attribution rests on the standard literature account."
+  - title: "Exact results for the Moran neutral allele model"
+    authors: ["F. P. Kelly"]
+    id: "doi:10.2307/1426347"
+    relationship: background
+    note: "Further exact stationary results for the same Moran model, including the sampling formula. Not opened during this review; no locator is given."
+  - title: "Mathematical Population Genetics I: Theoretical Introduction"
+    authors: ["Warren J. Ewens"]
+    id: "doi:10.1007/978-0-387-21822-9"
+    relationship: background
+    note: "Textbook account of the Ewens sampling formula for the Moran and Wright–Fisher models and its K-allele derivation. Background only."
+  - title: "atlas-lean"
+    authors: ["facebookresearch"]
+    type: other
+    id: "https://github.com/facebookresearch/atlas-lean/tree/8fa1788d0d1a5673304e9b51348c29b91c2a435a"
+    location: "MathlibExt/Probability/PoissonDirichlet.lean: gemMeasure, pdMeasure (first committed 2026-11-19); Domains/Biology/PopulationGenetics/Ewens.lean: ewensProb, sum_ewensProb, hoppeLaw_eq_ewensProb; Domains/Biology/PopulationGenetics/Moran.lean (fixation probabilities only); Domains/Biology/PopulationGenetics/Diffusion/WrightFisher.lean (one-dimensional generator identities only)"
+    license: "Apache-2.0 text with an additional usage notice in the LICENSE file (GitHub reports NOASSERTION)"
+    relationship: other
+    note: "Defines GEM(θ) by stick-breaking and Poisson–Dirichlet(θ) as its decreasing rearrangement, with almost-sure properties, and proves the Ewens sampling formula is the law of the Hoppe urn. No link between the Poisson–Dirichlet law and the Ewens sampling formula, no K-allele diffusion, and no exact Moran sampling result were found there. An independent formalization."
+  - title: "formal-papers-2019"
+    authors: ["google-deepmind"]
+    type: other
+    id: "https://github.com/google-deepmind/formal-papers-2019/tree/3345dc9d42e49acc6b62889c2b99f7de6d555683"
+    location: "arxiv/1901.09665/Papers/arxiv_1901_09665/SymmetricDirichletPD.lean and PDCharacterization.lean (repository created 2026-12-02)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "A formalization of a paper on two-parameter Poisson–Dirichlet superpopulation models and Good–Turing estimation, with symmetric Dirichlet instances. It overlaps with this entry only in the use of Dirichlet laws and Poisson–Dirichlet-type partition probabilities. An independent formalization."
+  - title: "Descent"
+    authors: ["SauersML"]
+    type: other
+    id: "https://github.com/SauersML/Descent/tree/28bbf4915b40b80e84ec9354e0bf450b0e4c7120"
+    location: "Descent/Coalescent/Ewens.lean; Descent/Coalescent/Duality.lean (files first committed 2026-08-05)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "The finite Ewens law and a Wright–Fisher and Kingman moment duality identity. No Poisson–Dirichlet characterization, K-allele limit, or exact Moran result. An independent formalization."
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4); the overlap is described under sources."
+  - id: "https://github.com/google-deepmind/formal-papers-2019"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+  - id: "https://github.com/SauersML/Descent"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+
+status:
+  scope: "Objects. RankedMass is the type of probability mass functions s on the natural numbers with s(1) ≥ s(2) ≥ …, where s(0) is the dust mass; rankedPaintboxMixture ρ is the mixture of paintbox laws on equivalence relations on the natural numbers. esfPart n θ is the labelled Ewens law θ^k ∏(n_i − 1)!/θ(θ + 1)⋯(θ + n − 1) of a partition of {0, …, n − 1} with blocks of sizes n_i, and esf θ p is the Ewens sampling formula for an integer partition p of n. The K-allele diffusion lives on the simplex of K frequencies (the one-locus case of the library's two-locus simplex); its generator on polynomials is Σ x_g(δ_gh − x_h)∂_g∂_h f + θ Σ (1/K − x_g)∂_g f. IsStationaryLaw says that ν is a probability measure with ∫ G f dν = 0 for every polynomial f; IsProcessStationary says that P is a law on continuous paths from [0, ∞) that solves the martingale problem for G (all polynomial test functions, all bounded continuous functions of finitely many past values) with paths in the simplex, and has one-dimensional marginal ν at every time. kAlleleLabelledPartitionProb ν P and kAllelePartitionProb ν p are the probabilities, under frequencies drawn from ν, that n i.i.d. allele draws induce the set partition P or the integer partition p. markedKingmanLaw n θ is the law of the Kingman coalescent of n lineages with independent mutation counts on its branches at rate θ/2 per unit branch length. The Moran chain acts on rosters Fin N → Fin (N + 1): an event is either an ordered pair (parent, death) with probability (1 − u)/N² (the death position takes the parent's allele, a null event when they coincide) or a death position with probability u/N (it takes a fresh allele, chosen absent from the current roster). Theorem existsUnique_poissonDirichlet_ewens: for θ > 0 there is exactly one probability measure ρ on RankedMass with s(0) = 0 for ρ-almost every s such that, for every n and every injection e of {0, …, n − 1} into the natural numbers, the partition induced along e under rankedPaintboxMixture ρ has the labelled law esfPart n θ and the unlabelled law esf θ. Theorem existsUnique_kAlleleStationaryLaw: for K ≥ 1 and θ > 0 there are ν and P with IsProcessStationary, ν is a stationary law, and every stationary law equals ν. Theorem kAlleleStationary_sampleMoment: for every stationary law ν and every map σ from {0, …, n − 1} to the K alleles, ∫ ∏_a x_{σ(a)} dν = ∏_i (θ/K)(θ/K + 1)⋯(θ/K + m_i − 1)/θ(θ + 1)⋯(θ + n − 1), where m_i counts the a with σ(a) = i. Theorem kAlleleLabelledPartitionProb_eq: under any stationary law the labelled partition P with k blocks has probability K(K − 1)⋯(K − k + 1)/K^k · θ^k ∏_B (θ/K + 1)⋯(θ/K + |B| − 1)/θ(θ + 1)⋯(θ + n − 1). Theorem tendsto_kAllelePartitionProb_esf: for any choice of stationary laws, kAllelePartitionProb p tends to esf θ p as K → ∞. Theorem wfDiffusion_kAllele_ewens_limit: for θ > 0 there are stationary path laws and stationary laws for every K, the latter unique, whose unlabelled partition probabilities sum to 1 over the integer partitions of n and tend to esf θ p as K → ∞, where esf θ p = n!/θ(θ + 1)⋯(θ + n − 1) · ∏_j (θ/j)^{a_j}/a_j! (a_j the number of parts equal to j) and esf θ p is the probability that the allelic partition of the marked Kingman coalescent is p. Theorem stationarySampleProfile_eq_esf: for N ≥ 1 and 0 < u < 1 there are a fresh-allele choice and a finite Markov chain on rosters whose transition matrix is the event law above; it has a stationary probability vector; and for every real vector π with total mass 1 that is invariant under the chain (nonnegativity is not assumed), every m, and every injection of {0, …, m − 1} into the N positions, the π-probability that the allelic partition at those positions has block sizes p equals esf (N u/(1 − u)) p. Not covered: a construction of the Poisson–Dirichlet law by stick-breaking or by Poisson processes, and the convergence of ranked K-allele frequencies to it; the measure-valued Fleming–Viot process and the infinitely-many-alleles diffusion; non-uniform or parent-dependent mutation; selection; continuous-time or Wright–Fisher versions of the exact Moran statement; and the two-parameter family."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "The Poisson–Dirichlet(θ) law is not constructed explicitly: it is characterized as the unique dust-free measure on ranked masses whose paintbox sampling laws are the Ewens laws, and uniqueness is asserted among dust-free measures. Ranked masses are encoded as probability mass functions on the natural numbers with the dust at index 0. The K-allele diffusion is the one-locus slice of the library's two-locus generator (second locus with one allele, recombination 0, selection 0); its generator has no factor 1/2, which is a choice of time scale and leaves the stationary law, Dirichlet(θ/K, …, θ/K), unchanged. A stationary law is defined by annihilation of the generator on polynomials, and the path process by the martingale problem, not by a stochastic differential equation. The K → ∞ limit is proved for sample partition probabilities of a fixed sample size, not for the frequency process; for K = 0 the sequence is given the value 0. The Moran model is a discrete-time chain with ordered parent and death draws, self-replacement allowed, on rosters of allele names in Fin (N + 1), with a fresh name chosen by a fixed function; the sampling formula is proved for every invariant real vector of total mass 1, which includes every stationary probability law. Probabilities are real numbers or values of measures in the extended nonnegative reals, as stated. Only θ > 0 and 0 < u < 1 are treated."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone"
+  statements:
+    - source: "Kingman 1978 (Proc. R. Soc. A); Berestycki 2009, Theorem 1.1, Corollary 1.1, Theorems 1.5 and 1.6"
+      lean: "Rhone.Probability.FlemingViotEwens.existsUnique_poissonDirichlet_ewens"
+      module: "Rhone.Statistics.SamplingFormulas.FlemingViotEwens"
+      status: "proved"
+    - source: "Ethier and Kurtz 1986, ch. 4, secs. 3 and 9"
+      lean: "Rhone.Diffusion.existsUnique_kAlleleStationaryLaw"
+      module: "Rhone.Statistics.SamplingFormulas.WrightFisherKAlleleEwens"
+      status: "proved"
+    - source: "Kingman 1975; Watterson 1976 (Dirichlet stationary moments of the K-allele diffusion)"
+      lean: "Rhone.Diffusion.kAlleleStationary_sampleMoment"
+      module: "Rhone.Statistics.SamplingFormulas.WrightFisherKAlleleEwens"
+      status: "proved"
+    - source: "Ewens 1972 (finite-K sample partition probability)"
+      lean: "Rhone.Diffusion.kAlleleLabelledPartitionProb_eq"
+      module: "Rhone.Statistics.SamplingFormulas.WrightFisherKAlleleEwens"
+      status: "proved"
+    - source: "Ewens 1972 (the K → ∞ limit)"
+      lean: "Rhone.Diffusion.tendsto_kAllelePartitionProb_esf"
+      module: "Rhone.Statistics.SamplingFormulas.WrightFisherKAlleleEwens"
+      status: "proved"
+    - source: "Ewens 1972; Berestycki 2009, Theorem 2.9"
+      lean: "Rhone.Diffusion.wfDiffusion_kAllele_ewens_limit"
+      module: "Rhone.Statistics.SamplingFormulas.WrightFisherKAlleleEwens"
+      status: "proved"
+    - source: "Trajstman 1974; Kelly 1977"
+      lean: "Rhone.Palomar.PoissonDirichletAndKAlleleEwens.stationarySampleProfile_eq_esf"
+      module: "Palomar.PoissonDirichletAndKAlleleEwens.Solution"
+      status: "proved"

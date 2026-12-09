@@ -25,10 +25,8 @@ lemma ac_positivePart {x : ℝ → ℝ} {a b : ℝ}
     apply LipschitzWith.of_dist_le_mul
     intro u v
     simp only [NNReal.coe_one, one_mul, Real.dist_eq, sub_sub_sub_cancel_right, le_refl]
-  apply ac_comp_lipschitzOn x (fun z => max (z - threshold) 0) univ hx
-  · exact (hl.max_const 0).lipschitzOnWith
-  · intro t _
-    exact mem_univ _
+  exact (hl.max_const 0).lipschitzOnWith.comp_absolutelyContinuousOnInterval
+    (fun t _ => mem_univ (x t)) hx
 
 lemma halfLine_ac_ae_differentiable {f : ℝ → ℝ}
     (hf : ∀ b, 0 ≤ b → AbsolutelyContinuousOnInterval f 0 b) :

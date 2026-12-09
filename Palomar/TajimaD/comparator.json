@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.TajimaD.Challenge",
+  "challenge_module": "Palomar.TajimaD.Challenge",
   "solution_module": "Palomar.TajimaD.Solution",
   "theorem_names": [
     "Rhone.Palomar.TajimaD.markedKingmanLaw_probability",

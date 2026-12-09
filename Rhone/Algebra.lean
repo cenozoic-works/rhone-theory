@@ -28,8 +28,8 @@ public import Rhone.Algebra.SymbolicFrequencies.Q22
 public import Rhone.Algebra.SymbolicFrequencies.NoFormula
 public import Rhone.Algebra.SymbolicFrequencies.Specialize
 public import Rhone.Algebra.SymbolicFrequencies.Block
-public import Rhone.Algebra.KilledSystemULast.NoFormulaSwapped
-public import Rhone.Algebra.KilledSystemULast.NoFormula
+public import Rhone.Algebra.KilledSystem.ULast.NoFormulaSwapped
+public import Rhone.Algebra.KilledSystem.ULast.NoFormula
 public import Rhone.Algebra.ClosedForms.Overcount
 public import Rhone.Algebra.ClosedForms.Rho0
 public import Rhone.Algebra.BilinearForm.Multiplicity

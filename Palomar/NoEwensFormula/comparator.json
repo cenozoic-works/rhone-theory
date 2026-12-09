@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.NoEwensFormula.Challenge",
+  "challenge_module": "Palomar.NoEwensFormula.Challenge",
   "solution_module": "Palomar.NoEwensFormula.Solution",
   "theorem_names": [
     "Rhone.Palomar.NoEwensFormula.boundedDen_eval",

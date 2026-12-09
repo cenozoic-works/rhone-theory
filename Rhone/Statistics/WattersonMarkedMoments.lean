@@ -20,7 +20,7 @@ open scoped NNReal
 theorem markedKingmanWatterson_mean {n : ℕ} (hn : 2 ≤ n) (θ : ℝ≥0) :
     (∫ x, markedKingmanWatterson n x ∂Coalescent.markedKingmanLaw n θ) = (θ : ℝ) := by
   have ha1 : (tajimaA1 n : ℝ) ≠ 0 := by
-    have hq : (0 : ℚ) < tajimaA1 n := zero_lt_harmonic (by omega)
+    have hq : (0 : ℚ) < tajimaA1 n := harmonic_pos (by omega)
     exact ne_of_gt (by exact_mod_cast hq)
   unfold markedKingmanWatterson
   rw [integral_div, markedKingmanSegregating_mean hn θ]
@@ -32,7 +32,7 @@ theorem markedKingmanWatterson_variance {n : ℕ} (hn : 2 ≤ n) (θ : ℝ≥0) 
       (θ : ℝ) / (tajimaA1 n : ℝ) +
         (θ : ℝ) ^ 2 * (tajimaA2 n : ℝ) / (tajimaA1 n : ℝ) ^ 2 := by
   have ha1 : (tajimaA1 n : ℝ) ≠ 0 := by
-    have hq : (0 : ℚ) < tajimaA1 n := zero_lt_harmonic (by omega)
+    have hq : (0 : ℚ) < tajimaA1 n := harmonic_pos (by omega)
     exact ne_of_gt (by exact_mod_cast hq)
   change variance (fun x => markedKingmanSegregating n x / (tajimaA1 n : ℝ))
     (Coalescent.markedKingmanLaw n θ) = _

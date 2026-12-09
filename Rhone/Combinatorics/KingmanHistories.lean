@@ -3,8 +3,9 @@ Copyright (c) 2026 Cenozoic Works. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
-public import ADR11.Coalescent.Factorization
-public import Rhone.Combinatorics.External.ADR11Counts
+public import Rhone.External.ADR11.Coalescent.Factorization
+public import Rhone.External.ADR11.Trees.Hierarchy
+public import Rhone.External.ADR11.Counts
 /-!
 # Chronologically ranked histories of Kingman forest mergers: counts and masses
 

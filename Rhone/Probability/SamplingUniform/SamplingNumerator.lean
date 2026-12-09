@@ -35,9 +35,6 @@ noncomputable def samplingNumerator (a b ρ p r : R) (m : ℕ) : R :=
         clearedPhi a b ρ (p - p ^ 2) (1 - 2 * p) (r - r ^ 2) (1 - 2 * r)
           S.card T.card 0)
 
-theorem finset_fin_card_le {m : ℕ} (S : Finset (Fin m)) : S.card ≤ m := by
-  simpa using Finset.card_le_card (Finset.subset_univ S)
-
 section Naturality
 variable {S : Type*} [CommRing S] [IsDomain S]
 
@@ -60,8 +57,8 @@ theorem samplingNumerator_map (φ : R →+* S) (a b ρ p r : R)
   apply Finset.sum_congr rfl
   intro V _
   rw [map_mul, map_mul, map_pow, map_pow, map_mul,
-    fullRatio_map φ a b ρ m U.card V.card (finset_fin_card_le U)
-      (finset_fin_card_le V) (hD U.card V.card),
+    fullRatio_map φ a b ρ m U.card V.card (card_finset_fin_le U)
+      (card_finset_fin_le V) (hD U.card V.card),
     clearedPhi_map φ a b ρ _ _ _ _ hD]
   simp only [map_sub, map_pow, map_one, map_mul, map_ofNat]
 
@@ -106,7 +103,7 @@ theorem map_samplingNumerator_eq_Dfull_mul_q (φ : R →+* F) (A B P u v : R)
   intro T _
   simp only [map_mul, map_pow, hu, hv, hclear]
   have hratio := congrArg φ (Dfull_mul_fullRatio A B P m S.card T.card
-    (finset_fin_card_le S) (finset_fin_card_le T))
+    (card_finset_fin_le S) (card_finset_fin_le T))
   simp only [map_mul, Dfull_map, hA, hB, hP] at hratio
   linear_combination p ^ (m - S.card) * r ^ (m - T.card) *
     Phi q (piOf p) (piOf r) S.card T.card 0 * hratio
@@ -133,7 +130,7 @@ theorem generic_samplingNumerator (a b ρ : K)
   rw [← genericPhi_clear a b ρ (hD S.card T.card)]
   have hratio := Dfull_mul_fullRatio (R := MvPolynomial (Fin 2) K)
     (C a) (C b) (C ρ) m S.card T.card
-    (finset_fin_card_le S) (finset_fin_card_le T)
+    (card_finset_fin_le S) (card_finset_fin_le T)
   rw [← Dfull_map C, ← Dfull_map C] at hratio
   linear_combination X 0 ^ (m - S.card) * X 1 ^ (m - T.card) *
     genericPhi a b ρ S.card T.card 0 * hratio

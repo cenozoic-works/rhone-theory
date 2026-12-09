@@ -54,7 +54,7 @@ theorem expSegSites_eq (θ : ℚ) (n : ℕ) : expSegSites θ n = θ * harmonic (
 theorem wattersonEstimator_unbiased (θ : ℚ) {n : ℕ} (hn : 2 ≤ n) :
     wattersonEstimator n (expSegSites θ n) = θ := by
   have h : harmonic (n - 1) ≠ 0 := by
-    have : 0 < harmonic (n - 1) := zero_lt_harmonic (by omega)
+    have : 0 < harmonic (n - 1) := harmonic_pos (by omega)
     exact this.ne'
   unfold wattersonEstimator tajimaA1
   rw [expSegSites_eq]

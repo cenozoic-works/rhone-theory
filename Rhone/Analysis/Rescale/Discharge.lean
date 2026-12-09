@@ -407,10 +407,6 @@ section Witness
 noncomputable def qb : FractionRing (Polynomial ℚ) :=
   algebraMap (Polynomial ℚ) (FractionRing (Polynomial ℚ)) Polynomial.X
 
-theorem charZero_qb : CharZero (FractionRing (Polynomial ℚ)) :=
-  charZero_of_injective_algebraMap
-    (IsFractionRing.injective (Polynomial ℚ) (FractionRing (Polynomial ℚ)))
-
 theorem qb_transcendental (c d : ℤ)
     (h : (c : FractionRing (Polynomial ℚ)) + (d : FractionRing (Polynomial ℚ)) * qb = 0) :
     c = 0 ∧ d = 0 := by

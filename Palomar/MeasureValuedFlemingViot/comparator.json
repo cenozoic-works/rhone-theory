@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.MeasureValuedFlemingViot.Challenge",
+  "solution_module": "Palomar.MeasureValuedFlemingViot.Solution",
+  "theorem_names": [
+    "Rhone.Coalescent.IsFVPathLaw.unique",
+    "Rhone.Coalescent.fvPathLaw_exists_uniform",
+    "Rhone.Coalescent.neutralFV_dirichletProcess_stationaryPathLaw",
+    "Rhone.Coalescent.selectedFV_fertilityTilted_stationaryPathLaw"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

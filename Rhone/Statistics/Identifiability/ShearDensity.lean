@@ -34,9 +34,6 @@ theorem upperShear_apply (p : ℝ × ℝ) : upperShear p = (p.1, p.1+p.2) := rfl
 
 theorem upperShear_symm_apply (p : ℝ × ℝ) : upperShear.symm p = (p.1, -p.1+p.2) := rfl
 
-theorem upperShear_preserving : MeasurePreserving upperShear planeVolume planeVolume :=
-  measurePreserving_prod_add volume volume
-
 theorem upperShear_preimage : upperShear ⁻¹' upperWedge = Ioi (0 : ℝ) ×ˢ Ioi (0 : ℝ) := by
   ext p
   simp [upperWedge, upperShear_apply]
@@ -45,8 +42,9 @@ theorem upperShear_map_quadrant :
     (planeVolume.restrict (Ioi (0 : ℝ) ×ˢ Ioi (0 : ℝ))).map upperShear =
       planeVolume.restrict upperWedge := by
   rw [← upperShear_preimage,
-    ← Measure.restrict_map upperShear.measurable upperWedge_open.measurableSet,
-    upperShear_preserving.map_eq]
+    ← Measure.restrict_map upperShear.measurable upperWedge_open.measurableSet]
+  exact congrArg (fun μ : Measure (ℝ × ℝ) => μ.restrict upperWedge)
+    (measurePreserving_prod_add (volume : Measure ℝ) volume).map_eq
 
 theorem shear_product_density (f g : ℝ → ℝ≥0∞) (hf : Measurable f) (hg : Measurable g) :
     (((volume.restrict (Ioi (0 : ℝ))).withDensity f).prod

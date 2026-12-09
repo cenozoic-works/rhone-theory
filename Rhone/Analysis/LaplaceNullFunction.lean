@@ -129,10 +129,6 @@ theorem integral_exp_neg_div_div_sq {a : ℝ} (ha : 0 < a) :
   rw [integral_complex_ofReal] at h'
   exact_mod_cast h'
 
-theorem integrableOn_cexp_mul_Ioi {a : ℂ} (ha : a.re < 0) :
-    IntegrableOn (fun v : ℝ => cexp (a * v)) (Ioi 0) :=
-  integrableOn_exp_mul_complex_Ioi ha 0
-
 theorem integral_cexp_mul_Ioi {a : ℂ} (ha : a.re < 0) :
     ∫ v in Ioi (0 : ℝ), cexp (a * v) = -1 / a := by
   rw [integral_exp_mul_complex_Ioi ha 0]
@@ -150,7 +146,8 @@ theorem integrable_and_integral_of_two_sided {f : ℝ → ℂ} {a b : ℂ} (ha :
     (integrableOn_exp_mul_complex_Iic ha 0).congr_fun (fun v hv => (hfa v hv).symm)
       measurableSet_Iic
   have h2 : IntegrableOn f (Ioi 0) :=
-    (integrableOn_cexp_mul_Ioi hb).congr_fun (fun v hv => (hfb v hv).symm) measurableSet_Ioi
+    (integrableOn_exp_mul_complex_Ioi hb 0).congr_fun (fun v hv => (hfb v hv).symm)
+      measurableSet_Ioi
   refine ⟨?_, ?_⟩
   · have := h1.union h2
     rwa [Iic_union_Ioi, integrableOn_univ] at this

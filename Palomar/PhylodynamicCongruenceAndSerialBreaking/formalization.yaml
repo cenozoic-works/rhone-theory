@@ -1,0 +1,168 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Congruence classes of birth–death diversification models, the birth–death–sampling closed forms, and identifiability under serial sampling at a known rate"
+  description: "This entry formalizes, at the level of the defining differential equations, the Louca–Pennell congruence of time-dependent birth–death models on extant timetrees and its breaking by serial sampling at a known rate. For any positive differentiable speciation rate λ₁ with λ₁(0) = λ₀(0), it constructs a death rate μ₁ and solutions E₁, q₁ of the birth–death equations with the same pulled diversification rate, the same pulled speciation rate, and the same extant crown and stem timetree likelihood as a given model (λ₀, μ₀); positive solutions of the pulled-speciation Bernoulli equation are determined by their value at the present; and an explicit pure-birth model and an accelerating birth–death model are shown to be congruent. With sampling through time at a rate ψ > 0 shared by two models, equality of the pulled diversification and pulled speciation rates, or of the pulled speciation rate and either the sampled-ancestor rate or the serial-tip rate, forces equal speciation and extinction rates, and the congruent pairs above are separated. For constant rates, the entry proves that Stadler's closed forms of p₀(t) and q(t) solve the birth–death–sampling equations, bounds and limits for p₀, and a one-parameter rescaling of (λ, μ, ψ, ρ) that leaves q and λ(1 − p₀) unchanged. The timetree likelihood is a defined product formula; its derivation from the branching process, and the identifiability of the pulled rates from sampled trees, are not formalized."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["q-bio.PE", "math.CA"]
+  msc2020: ["92D15", "92B10", "34A05", "62F99"]
+
+sources:
+  - title: "Extant timetrees are consistent with a myriad of diversification histories"
+    authors: ["Stilianos Louca", "Matthew W. Pennell"]
+    id: "doi:10.1038/s41586-020-2176-1"
+    location: "Nature 580 (2020), pp. 502-505: main text and Methods (pulled diversification rate, pulled speciation rate, congruence classes)"
+    relationship: formalizes
+    note: "The original source of the congruence classes of birth–death models on extant timetrees: the likelihood of an extant timetree depends on the rates only through the pulled speciation rate λp = λ(1 − E), equivalently through the pulled diversification rate rp = λ − μ + (1/λ) dλ/dτ and λp(0), so every model with the same λp has the same likelihood. louca_pennell_congruence_nonidentifiable formalizes the construction of a congruent model for an arbitrary positive differentiable λ₁ with λ₁(0) = λ₀(0); hasDerivAt_pulledSpeciation and hasDerivAt_extantBranchFactor give the differential equations behind it; pulledSpeciation_unique_of_eq_pulledDiversification gives the uniqueness of λp given rp and λp(0); louca_pennell_yule_vs_accelerating_bd_witness is an explicit congruent pair in the spirit of the paper's examples. In Lean, E is the probability that a lineage is represented in the sample (one minus the paper's extinction probability), and the timetree likelihood is taken in the form recalled in the fidelity section rather than derived. The Lean proofs were written in this project."
+  - title: "Fundamental Identifiability Limits in Molecular Epidemiology"
+    authors: ["Stilianos Louca", "Angela McLaughlin", "Ailene MacPherson", "Jeffrey B. Joy", "Matthew W. Pennell"]
+    id: "doi:10.1093/molbev/msab149"
+    location: "Molecular Biology and Evolution 38 (2021), pp. 4010-4024: Results (congruence classes of birth–death–sampling scenarios; if λ or ψ is known beforehand the remaining rates become identifiable) and Supplementary S.1.5"
+    relationship: formalizes
+    note: "Extends congruence classes to birth–death–sampling models and observes that a congruence class contains at most one scenario with a given sampling rate ψ, so a known ψ restores identifiability; it also recalls that constant λ, μ, and ψ cannot be estimated jointly. fbd_pulledSpeciation_breaks_congruence and fbd_serial_sampling_breaks_louca_pennell formalize, at the level of the differential equations, the statement that two models sharing a positive ψ and the same pulled rates have the same λ and μ; hasDerivAt_fbd_pulledSpeciation is the pulled-speciation equation with the source term ψλ that makes this possible. The paper's result that congruent scenarios give identical likelihoods for sampled trees is not formalized here."
+  - title: "Sampling-through-time in birth–death trees"
+    authors: ["Tanja Stadler"]
+    id: "doi:10.1016/j.jtbi.2010.09.010"
+    location: "Journal of Theoretical Biology 267 (2010), pp. 396-404: sec. 2, the closed forms of p₀(t) and of the branch function q(t) for constant λ, μ, ψ and present-day sampling probability ρ"
+    relationship: formalizes
+    note: "Source of the constant-rate birth–death–sampling model and of the closed forms of p₀(t), the probability that a lineage at age t has no sampled descendant, and of the branch function used in the tree density. hasDerivAt_stadlerP0 and hasDerivAt_stadlerQ verify that the closed forms solve the Riccati equation dp₀/dt = μ − (λ + μ + ψ)p₀ + λp₀² and the linear equation dq/dt = −(λ + μ + ψ − 2λp₀)q; bdsRoots_bounds, bdsRootMinus_pure_bd, stadlerP0_mem_Icc, and stadlerP0_tendsto_rootMinus give the location of the fixed points, the range of p₀, and its limit. Lean writes the closed form through the two fixed points r± of the Riccati right-hand side rather than through the paper's constants c₁, c₂; both are solutions of the same initial-value problem with p₀(0) = 1 − ρ. The normalization q(0) = 1 is used. The theorem numbering of the paper was not checked against the published text; the locator names the section only."
+  - title: "Bayesian Inference of Sampled Ancestor Trees for Epidemiology and Fossil Calibration"
+    authors: ["Alexandra Gavryushkina", "David Welch", "Tanja Stadler", "Alexei J. Drummond"]
+    id: "doi:10.1371/journal.pcbi.1003919"
+    location: "PLoS Computational Biology 10 (2014), e1003919: Methods (tree densities (1)-(3)) and Supporting Information (the constant-rate density depends on λ − μ − ψ, λψ, and ψ(1 − r) only)"
+    relationship: background
+    note: "Background for stadler_constant_rate_biological_congruence: for constant rates the birth–death–sampling tree density depends on the parameters only through a few combinations, so they are not jointly identifiable. The Lean theorem proves that the rescaling (cλ, μ + (c − 1)λ + (1 − 1/c)ψ, ψ/c, ρ/c), c ≥ 1, keeps the rates admissible and leaves q(t) and λ(1 − p₀(t)) unchanged; the invariance of a full tree density is not formalized. The paper also states that under the fossilized birth–death process with present-day sampling all four parameters are identifiable, which is consistent with the serial-sampling statements of this entry."
+  - title: "The fossilized birth–death process for coherent calibration of divergence-time estimates"
+    authors: ["Tracy A. Heath", "John P. Huelsenbeck", "Tanja Stadler"]
+    id: "doi:10.1073/pnas.1319091111"
+    location: "Proceedings of the National Academy of Sciences 111 (2014), E2957-E2966"
+    relationship: background
+    note: "Introduces the fossilized birth–death process, in which lineages are sampled through time at rate ψ and remain in the process, so that sampled ancestors occur. The serial-sampling statements of this entry use the functions ψE (rate of sampled ancestors) and ψ(1 − E) (rate of serially sampled tips) of this model; the model itself is not formalized."
+  - title: "The Fossilized Birth–Death Model Is Identifiable"
+    authors: ["Kate Truman", "Timothy G. Vaughan", "Alex Gavryushkin", "Alexandra Gavryushkina"]
+    id: "doi:10.1093/sysbio/syae058"
+    location: "Systematic Biology 74 (2025), pp. 112-123: Theorem 4 (reconstructed trees, fixed origin, ψ > 0 almost everywhere)"
+    relationship: background
+    note: "Proves identifiability of the time-dependent fossilized birth–death model from reconstructed trees, without assuming ψ known. The present entry proves only the weaker, purely differential-algebraic statement that two models with the same known ψ > 0 and the same pulled rates coincide; it does not formalize the tree law or Truman et al.'s theorem."
+  - title: "Reconciling molecular phylogenies with the fossil record"
+    authors: ["Hélène Morlon", "Todd L. Parsons", "Joshua B. Plotkin"]
+    id: "doi:10.1073/pnas.1102543108"
+    location: "Proceedings of the National Academy of Sciences 108 (2011), pp. 16327-16332"
+    relationship: background
+    note: "Likelihood of a reconstructed phylogeny under time-dependent speciation and extinction rates with incomplete present-day sampling, expressed through the solutions E and q of the birth–death equations; this is the form of the extant timetree likelihood that extantCrownTimetreeLik and extantStemTimetreeLik take as a definition. Its derivation is not formalized."
+
+related_formalizations:
+  - id: "https://github.com/vltanh/lean4-adr11"
+    relationship: "other"
+    note: "Lean 4 formalization registered as PALOMAR-2026-10-04-000005 (identifiability of the rooted species tree from unrooted gene trees under the multispecies coalescent). A different model (coalescent gene trees within a species tree); no statement in common with this entry."
+  - id: "https://github.com/formal-phylogenetics/lean4-astral"
+    relationship: "other"
+    note: "Lean 4 formalization registered as PALOMAR-2026-12-06-000055 (ASTRAL and its statistical consistency under the multispecies coalescent). A different model; no statement in common with this entry."
+
+status:
+  scope: "Objects. Time t is age before the present (t = 0 at present). For constant λ > 0, μ ≥ 0, ψ, and ρ, c₁ = √((λ − μ − ψ)² + 4λψ) and r± = ((λ + μ + ψ) ± c₁)/(2λ) are the fixed points of the Riccati right-hand side μ − (λ + μ + ψ)p + λp²; with A = (1 − ρ) − r₋ and B = r₊ − (1 − ρ), the closed forms are p₀(t) = (r₋B + r₊A e^(−c₁t))/(B + A e^(−c₁t)) and q(t) = ((r₊ − r₋)/(B + A e^(−c₁t)))² e^(−c₁t). For time-dependent rates, E(t) is the probability that a lineage alive at age t is represented in the present-day sample (E' = (λ − μ)E − λE², E(0) = ρ), q solves q' = (λ − μ − 2λE)q with q(0) = 1, the pulled speciation rate is λp = λE, the pulled diversification rate is rp = λ − μ + λ'/λ, the branch factor is Φ = ρq/E, the crown likelihood of a timetree with root age t_R and further node ages τ₁, ..., τ_m is Φ(t_R)² ∏ λp(τᵢ)Φ(τᵢ), and the stem likelihood is Φ(t_R) ∏ λp(τᵢ)Φ(τᵢ). The congruent model of (λ₀, μ₀) with speciation rate λ₁ has μ₁ = λ₁ − rp₀ + λ₁'/λ₁, E₁ = (λ₀/λ₁)E₀, q₁ = (λ₀/λ₁)q₀. With sampling through time at rate ψ, 1 − E solves the Riccati equation of p₀ with time-dependent rates, the sampled-ancestor rate is ψE, and the serial-tip rate is ψ(1 − E). Theorem bdsRoots_bounds: for λ > 0, μ ≥ 0, ψ > 0, 0 ≤ r₋ < 1 < r₊. Theorem bdsRootMinus_pure_bd: for ψ = 0, λ > 0, μ ≥ 0, r₋ = min(1, μ/λ). Theorem stadlerP0_mem_Icc: for λ > 0, μ ≥ 0, ψ > 0, ρ in [0, 1], and t ≥ 0, p₀(t) lies in [0, 1]. Theorem hasDerivAt_stadlerP0: under the same hypotheses p₀ has derivative μ − (λ + μ + ψ)p₀(t) + λp₀(t)² at every t ≥ 0. Theorem hasDerivAt_stadlerQ: q has derivative −(λ + μ + ψ − 2λp₀(t))q(t) at every t ≥ 0. Theorem stadlerP0_tendsto_rootMinus: p₀(t) tends to r₋ as t → ∞. Theorem stadler_constant_rate_biological_congruence: for c ≥ 1, the parameters λ' = cλ, μ' = μ + (c − 1)λ + (1 − 1/c)ψ, ψ' = ψ/c, ρ' = ρ/c satisfy λ' > 0, μ' ≥ 0, ψ' > 0, 0 ≤ ρ' ≤ 1, give the same q at every t, and give λ'(1 − p₀') = λ(1 − p₀) at every t ≥ 0. Theorem hasDerivAt_pulledSpeciation: at a time t with λ(t) ≠ 0 where λ and E have the stated derivatives, λp has derivative rp λp − λp². Theorem hasDerivAt_extantBranchFactor: at a time t with E(t) ≠ 0 where E and q have the stated derivatives, Φ has derivative −λpΦ. Theorem louca_pennell_congruence_nonidentifiable: if λ₀ > 0 is differentiable on ℝ and E₀, q₀ solve their equations on ℝ with E₀(0) = ρ and q₀(0) = 1, then for every differentiable λ₁ > 0 with λ₁(0) = λ₀(0) the congruent model (λ₁, μ₁, E₁, q₁) has the same rp, satisfies E₁(0) = ρ, q₁(0) = 1 and the birth–death equations, has the same λp and Φ at every time, and gives the same crown and stem likelihood to every timetree. Theorem pulledSpeciation_unique_of_eq_pulledDiversification: if rp has an antiderivative on ℝ and two positive functions both solve l' = rp l − l² on ℝ and agree at 0, they agree everywhere. Theorem louca_pennell_yule_vs_accelerating_bd_witness: for 0 < ρ ≤ 1, the pure-birth model λ₀ = 1, μ₀ = 0, with its explicit E₀ and q₀, and the model λ₁(t) = 1 + t, μ₁(t) = t + 1/(1 + t) ≥ 1 are congruent on t ≥ 0: μ₁ is the congruent extinction rate, both triples solve the birth–death equations with the right initial values, rp and λp agree, and all crown and stem likelihoods with nonnegative node ages agree. Theorem hasDerivAt_fbd_pulledSpeciation: with sampling at rate ψ, at a time t with λ(t) ≠ 0, λp = λE has derivative (rp − ψ)λp − λp² + ψλ. Theorem fbd_pulledSpeciation_breaks_congruence: if two models share ψ with ψ(t) > 0 for t ≥ 0, have positive differentiable speciation rates, and have equal rp and equal λp on [0, ∞), then their speciation and extinction rates agree on [0, ∞). Theorem fbd_serial_sampling_recovers_rates: at a time t with ψ(t) ≠ 0 and E(t) ≠ 0, E, λ, and μ are recovered pointwise from ψ, ψ', λp, the sampled-ancestor rate rSA and its derivative, and the serial-tip rate rTip, by E = rSA/ψ, λ = ψλp/rSA, and μ = (ψ + λp)rTip/rSA − rSA'/rSA + ψ'/ψ. Theorem fbd_serial_sampling_breaks_louca_pennell: if two models share a positive differentiable ψ, have E > 0, the same λp, and either the same sampled-ancestor rate or the same serial-tip rate on [0, ∞), then their E, λ, and μ agree on [0, ∞). Theorem louca_pennell_congruent_separated_by_serial_sampling: let λ₀ and λ₁ be positive and differentiable on [0, ∞) with λ₁(0) = λ₀(0) and λ₁ ≠ λ₀ at some t ≥ 0, let μ₁ be the congruent extinction rate, and let ρ > 0; then the crown and stem likelihoods built from (λ₀, E₀, q₀) and from the congruent (λ₁, E₁, q₁) agree for nonnegative node ages (for any E₀ and q₀), while, if both models are sampled through time at the same rate ψ > 0 and p₀ solves the corresponding Riccati equation from 1 − ρ in each model, the two pulled speciation rates λ(1 − p₀) differ at some t ≥ 0; if moreover μ₁(0) ≠ μ₀(0), the initial derivatives of p₀ differ by (μ₁(0) − μ₀(0))ρ, and on some interval (0, δ) the p₀ functions, the sampled-ancestor rates, and the serial-tip rates all differ. Theorem louca_pennell_yule_vs_accelerating_bd_separated_by_fbd: for the explicit pair above and a constant ψ > 0, the extant likelihoods agree, the initial derivatives of p₀ differ by ρ, on some interval (0, δ) the accelerating model has larger p₀, a smaller sampled-ancestor rate, and a larger serial-tip rate, and the pulled speciation rates differ at some t ≥ 0. Not covered: the birth–death process as a stochastic process and the derivation of the timetree likelihood or of the sampled-tree density; the statement that congruent models give the same law of extant timetrees, and that the pulled rates, the sampled-ancestor rate, and the serial-tip rate are identifiable from sampled trees; the existence of solutions of the time-dependent equations (they are hypotheses); nonnegativity of the congruent extinction rate in general; piecewise-constant (skyline) models; and the identifiability theorem of Truman et al. (2025)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "The extant timetree likelihood is a definition, Φ(t_R)² ∏ λp(τᵢ)Φ(τᵢ) (crown) or Φ(t_R) ∏ λp(τᵢ)Φ(τᵢ) (stem) with Φ = ρq/E, which equals (ρq/E)(t_R)² ∏ ρλ(τᵢ)q(τᵢ) for the crown; it is not derived from the branching process, and combinatorial factors that do not depend on the model are omitted. E denotes the probability of being represented in the sample, one minus the extinction probability of the sources, and time is age before the present. In the congruence and uniqueness theorems the rates and the solutions are functions on all of ℝ with derivatives at every real time, and positivity of λ is assumed on ℝ; the congruent extinction rate μ₁ is not required to be nonnegative, as in the sources. The existence of solutions of the time-dependent equations is assumed, not proved. The serial-sampling theorems are statements about the differential equations: they assume the two models share the same known sampling rate ψ and the same pulled rates (or sampled-ancestor or serial-tip rates) and conclude that λ and μ agree; they do not show that these functions are determined by the law of sampled trees, and they use pulled rates defined without the sampling term. The constant-rate closed forms are written through the fixed points r± of the Riccati right-hand side instead of the constants c₁, c₂ of the source, with q normalized by q(0) = 1, and the derivative statements are proved for t ≥ 0. The constant-rate rescaling theorem proves invariance of q and λ(1 − p₀) and admissibility of the rescaled rates for c ≥ 1, not the invariance of a full tree density."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.PhylodynamicCongruenceAndSerialBreaking"
+  statements:
+    - source: "Stadler 2010, sec. 2"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.bdsRoots_bounds"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "proved"
+    - source: "Stadler 2010, sec. 2 (case ψ = 0)"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.bdsRootMinus_pure_bd"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "proved"
+    - source: "Stadler 2010, sec. 2"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.stadlerP0_mem_Icc"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "proved"
+    - source: "Stadler 2010, sec. 2, closed form of p₀"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_stadlerP0"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "adapted"
+    - source: "Stadler 2010, sec. 2, closed form of the branch function"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_stadlerQ"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "adapted"
+    - source: "Stadler 2010, sec. 2"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.stadlerP0_tendsto_rootMinus"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "proved"
+    - source: "Gavryushkina et al. 2014, Supporting Information; Louca et al. 2021, Results"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.stadler_constant_rate_biological_congruence"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "adapted"
+    - source: "Louca and Pennell 2020, Methods"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_pulledSpeciation"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "proved"
+    - source: "Louca and Pennell 2020, Methods"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_extantBranchFactor"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "proved"
+    - source: "Louca and Pennell 2020, congruence classes"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.louca_pennell_congruence_nonidentifiable"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "adapted"
+    - source: "Louca and Pennell 2020, Methods"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.pulledSpeciation_unique_of_eq_pulledDiversification"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "proved"
+    - source: "Louca and Pennell 2020, congruence classes"
+      lean: "Rhone.Statistics.Phylogenetics.Phylodynamics.louca_pennell_yule_vs_accelerating_bd_witness"
+      module: "Rhone.Statistics.Phylogenetics.Phylodynamics"
+      status: "proved"
+    - source: "Louca et al. 2021, Results; Stadler 2010"
+      lean: "Rhone.Statistics.Identifiability.SamplingDesign.hasDerivAt_fbd_pulledSpeciation"
+      module: "Rhone.Statistics.Identifiability.SamplingDesign"
+      status: "proved"
+    - source: "Louca et al. 2021, Results and Supplementary S.1.5"
+      lean: "Rhone.Statistics.Identifiability.SamplingDesign.fbd_pulledSpeciation_breaks_congruence"
+      module: "Rhone.Statistics.Identifiability.SamplingDesign"
+      status: "adapted"
+    - source: "Heath et al. 2014; Louca et al. 2021, Results"
+      lean: "Rhone.Statistics.Identifiability.SamplingDesign.fbd_serial_sampling_recovers_rates"
+      module: "Rhone.Statistics.Identifiability.SamplingDesign"
+      status: "adapted"
+    - source: "Heath et al. 2014; Louca et al. 2021, Results"
+      lean: "Rhone.Statistics.Identifiability.SamplingDesign.fbd_serial_sampling_breaks_louca_pennell"
+      module: "Rhone.Statistics.Identifiability.SamplingDesign"
+      status: "adapted"
+    - source: "Louca and Pennell 2020; Louca et al. 2021"
+      lean: "Rhone.Statistics.Identifiability.SamplingDesign.louca_pennell_congruent_separated_by_serial_sampling"
+      module: "Rhone.Statistics.Identifiability.SamplingDesign"
+      status: "adapted"
+    - source: "Louca and Pennell 2020; Louca et al. 2021"
+      lean: "Rhone.Statistics.Identifiability.SamplingDesign.louca_pennell_yule_vs_accelerating_bd_separated_by_fbd"
+      module: "Rhone.Statistics.Identifiability.SamplingDesign"
+      status: "proved"

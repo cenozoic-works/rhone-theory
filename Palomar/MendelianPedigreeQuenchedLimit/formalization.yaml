@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Genealogies within a random diploid pedigree: quenched convergence to Kingman's coalescent in probability"
+  description: "This entry formalizes the limit of sample genealogies conditioned on the pedigree in a diploid Wright–Fisher population of N individuals, in which every gene copy picks its parent uniformly and independently and Mendelian segregation is a fair coin. For a sample of k gene copies, the law of the ancestral partition process given the pedigree (the quenched law), with time measured in units of 2N generations, converges to Kingman's coalescent as N tends to infinity, in probability with respect to the random pedigree, for the finite-dimensional distributions. The law averaged over pedigrees (the annealed law) is identified with the ancestral process of the haploid Wright–Fisher model with 2N genes: the averaged one-generation chain of sample positions is lumpable onto that ancestral partition chain."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE"]
+  msc2020: ["60J90", "92D15", "60F17", "60K37"]
+
+sources:
+  - title: "Quenched limits of coalescents in fixed pedigrees"
+    authors: ["Andrey Tyukin"]
+    location: "Master's thesis, Johannes Gutenberg-Universität Mainz, 2015"
+    relationship: background
+    note: "Credited by Diamantidis, Fan, Birkner, and Wakeley (2024) and by Alberti, Birkner, Fan, and Wakeley (2025) as the first proof that, for diploid population models whose annealed limit is Kingman's coalescent, the genealogy conditioned on the pedigree also converges to Kingman's coalescent. tendsto_mendelQuenchedKingman_fdd_in_probability is a statement of this kind, for finite-dimensional distributions, for the model of this entry. The thesis could not be consulted for this file, so no locator is given and the exact correspondence of the models and modes of convergence was not checked. The Lean proofs were written in this project."
+  - title: "Bursts of coalescence within population pedigrees whenever big families occur"
+    authors: ["Dimitrios Diamantidis", "Wai-Tong Louis Fan", "Matthias Birkner", "John Wakeley"]
+    id: "doi:10.1093/genetics/iyae030"
+    location: "Genetics 227(1):iyae030, 2024: Theorem 1 with eq. (16) and its proof, eqs. (22)-(37)"
+    relationship: adapts
+    note: "Theorem 1 gives the limit of the pedigree-conditioned survival function of a sample of two genes (eq. (16)) in a diploid Wright–Fisher population with occasional big families; without big families it is the Kingman limit for a pair, which the paper credits to Tyukin (2015). Its proof, eqs. (22)-(37), bounds the mean squared deviation of the quenched quantity from its limit by following two conditionally independent loci through the same pedigree. The library proof of tendsto_mendelQuenchedKingman_fdd_in_probability adapts this second-moment method to the ancestral partition of a sample of k genes at finitely many times, bounding the variance over pedigrees of the quenched probabilities by a constant over N. Big families are not modelled here."
+  - title: "A conditional coalescent for diploid exchangeable population models given the pedigree"
+    authors: ["Frederic Alberti", "Matthias Birkner", "Wai-Tong Louis Fan", "John Wakeley"]
+    id: "arXiv:2505.15481"
+    location: "Theorem 2.13 and Remark 2.14 (arXiv v2)"
+    relationship: background
+    note: "Context only. Proves, for the diploid exchangeable (Cannings) models of Birkner et al. (2018), convergence of the finite-dimensional distributions of the pedigree-conditioned ancestral process to an inhomogeneous (Ψ, c)-coalescent, which is random when generations with large individual progeny occur; when they do not, the limit is Kingman's coalescent. The model of this entry is one diploid Wright–Fisher model of that kind without such generations. No step of any proof comes from it."
+  - title: "Gene Genealogies Within a Fixed Pedigree, and the Robustness of Kingman's Coalescent"
+    authors: ["John Wakeley", "Léandra King", "Bobbi S. Low", "Sohini Ramachandran"]
+    id: "doi:10.1534/genetics.111.135574"
+    location: "Genetics 190(4):1433-1445, 2012"
+    relationship: background
+    note: "Context only: a study, largely by simulation, of gene genealogies within a fixed population pedigree, finding that Kingman's coalescent remains accurate except for the effect of the most recent generations."
+  - title: "The coalescent"
+    authors: ["J. F. C. Kingman"]
+    id: "doi:10.1016/0304-4149(82)90011-4"
+    relationship: background
+    note: "Supplies the limit object: the partition-valued Kingman coalescent started from singletons, in which each pair of blocks merges at rate 1. Kingman shows that the genealogy of the haploid Wright–Fisher model converges to it; mendelAnnealedSampleChain_lumps_wf connects that haploid genealogy to the pedigree averages of the diploid model."
+status:
+  scope: "Objects. I is a finite nonempty set of N diploid individuals, and a gene slot is a pair (i, j) with j in {0, 1}. A pedigree layer assigns to every gene slot a parent individual in the previous generation; mendelPedigreeLaw I is the law of a sequence of independent uniformly distributed layers, so every gene slot picks its parent uniformly and independently (the two parents of an individual are independent, and selfing has probability 1/N). Given a pedigree G, a sample is an injective map x from a finite set A of k labels to gene slots. Going back one generation, a gene in slot (i, j) moves to the parent G(i, j) and to slot 0 or 1 of that parent by an independent fair coin, and genes in the same slot move together. The quenched path law mendelSamplePathLaw G 0 x is the law of this process over the coins with G fixed, and the ancestral partition at generation g groups the labels whose genes share a slot. mendelAnnealedSampleChain I A is the Markov chain of sample positions averaged over one uniform pedigree layer and the coins. For the in-probability theorem the population size is N = m + k + 1 for an index m (MendelKingmanPop A m), so that 2N ≥ k, and time t corresponds to generation ⌊2N t⌋. The limit is the finite-dimensional law of Kingman's partition coalescent on A started from singletons, each pair of blocks merging at rate 1. Theorem mendelAnnealedSampleChain_lumps_wf: if k ≤ 2N, the averaged chain of sample positions is lumpable through the ancestral partition onto the ancestral partition chain of the haploid Wright–Fisher model with 2N genes. Theorem tendsto_mendelQuenchedKingman_fdd_in_probability: for times 0 ≤ t_1 ≤ ... ≤ t_l, partitions y_1, ..., y_l of A, injective samples x_m, and ε > 0, the probability over pedigrees that the quenched probability of seeing y_i at generation ⌊2N t_i⌋ for every i differs by at least ε from the corresponding Kingman probability tends to 0. Not covered: convergence of the quenched law of the whole path in a Skorokhod space, the explicit variance bound over pedigrees, and almost-sure quenched convergence along sequences of pedigrees with summable 1/N_n (the library proves these, but they are not part of this entry); populations with big families or other generations with large progeny and the resulting multiple-merger (Ψ, c) limits; separate sexes, exclusion of selfing, and other diploid exchangeable models; sample sizes growing with N; and linked loci and recombination."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Model: one diploid Wright–Fisher model is treated, in which the two gene slots of each individual choose their parents independently and uniformly, so that selfing occurs; DFBW 2024 and Alberti et al. 2025 treat wider classes, including big families. Time: the population size in the in-probability theorem is indexed as N = m + k + 1, which guarantees room for the sample, and time t is read at generation ⌊2N t⌋. Mode of convergence: convergence in probability is stated for finite-dimensional distributions, through deviations of the quenched probabilities of finitely many partition events from the Kingman probabilities, not through a metric on laws or on a path space. Annealed comparison: mendelAnnealedSampleChain_lumps_wf identifies the pedigree-averaged one-generation chain with the haploid Wright–Fisher ancestral chain with 2N genes through Markov chain lumpability."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Coalescent.PedigreeConditioning"
+  statements:
+    - source: "Kingman 1982 (annealed model equals the haploid Wright–Fisher genealogy with 2N genes)"
+      lean: "Rhone.Coalescent.PedigreeConditioning.mendelAnnealedSampleChain_lumps_wf"
+      module: "Rhone.Coalescent.Pedigree.WrightFisher"
+      status: "proved"
+    - source: "Tyukin 2015; Alberti, Birkner, Fan, and Wakeley 2025, Theorem 2.13 (case without large progeny)"
+      lean: "Rhone.Coalescent.PedigreeConditioning.tendsto_mendelQuenchedKingman_fdd_in_probability"
+      module: "Rhone.Coalescent.Pedigree.QuenchedKingman"
+      status: "proved"

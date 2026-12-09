@@ -6,7 +6,7 @@ Authors: Cenozoic Works
 module
 
 public import Rhone.Coalescent.FullARGTwoSampleChain
-public import Rhone.Coalescent.SmcSupport.ARGActionMixture
+public import Rhone.Coalescent.ARGSampler.ARGActionMixture
 
 /-!
 # One-step expectation of the two-locus reward under the unrestricted event kernel

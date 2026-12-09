@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The House-of-Cards mutation–selection model: condensation phase transition, finite-population quasi-stationary limits, and Gaussian rare-mutation limits"
+  description: "This entry formalizes the House-of-Cards model of mutation–selection balance with Gaussian stabilizing selection, in four parts. First, for finitely many mutant effect classes and an optimum class, it gives the explicit equilibrium and Turelli's variance sandwich 2 S u ≤ V ≤ (2 S + E[a²]) u. It shows that a stationary law with positive mass at the optimum exists exactly when the equilibrium optimum mass is positive, and it gives the limits of that mass for rare mutation, including a trichotomy for geometric effect tails. It also gives the spectral form of the threshold and geometric convergence of the iterates. Second, for a finite population of N individuals, each redrawn independently from the House-of-Cards update of the current type frequencies, it proves limits as N grows for stationary and quasi-stationary laws, including a Poisson quasi-stationary limit for the number of optimum individuals and two-sided envelopes of order n^(-1/2) for the survival rate in the critical case. Third, for continuous Gaussian mutational effects, it proves existence and uniqueness of the normalizing constant, stationarity and mean zero of the equilibrium law, and the limit V / (2 S u) → 1 under rare mutation of small effect. Fourth, it gives explicit error bounds for marginal selection on a diploid trait under Gaussian viability and the exact diagonal covariance of the diploid Gaussian-increment life cycle."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["q-bio.PE", "math.PR", "math.DS"]
+  msc2020: ["92D10", "60J10", "60J80", "37N25"]
+
+sources:
+  - title: "A simple model for the balance between selection and mutation"
+    authors: ["J. F. C. Kingman"]
+    id: "doi:10.2307/3213231"
+    location: "pp. 1-12 (Journal of Applied Probability 15(1), 1978); no equation-level locator is claimed"
+    relationship: adapts
+    note: "Introduces the House-of-Cards selection–mutation operator and shows that its stationary law can have an atom at the optimum fitness class when the mutation rate is small enough. The Lean statements adapt this to a finite set of effect classes plus one optimum class: equilibrium_stationary (explicit fixed point), exists_stationary_optimum_pos_iff (a stationary law with positive optimum mass exists iff the explicit optimum mass is positive), and tendsto_optimumMass_of_scaled_inverseEffectSecondMoment and the three geometric-tail theorems (limits of that mass). Kingman's continuum-of-effects setting is not formalized."
+  - title: "Heritable genetic variation via mutation-selection balance: Lerch's zeta meets the abdominal bristle"
+    authors: ["Michael Turelli"]
+    id: "doi:10.1016/0040-5809(84)90017-0"
+    location: "pp. 138-193 (Theoretical Population Biology 25(2), 1984); no equation-level locator is claimed"
+    relationship: adapts
+    note: "Source of the House-of-Cards variance approximation V ≈ 2 S u for Gaussian stabilizing selection and of the Gaussian equilibrium density. stationary_second_moment_bounds proves the two-sided finite-effect sandwich; the gaussian_hoc_* theorems give the stationary Gaussian-effects law and the limit V / (2 S u) → 1 under rare mutation of small effect. The proofs are original to this library."
+  - title: "Mutation load and mutation-selection-balance in quantitative genetic traits"
+    authors: ["Reinhard Bürger", "Josef Hofbauer"]
+    id: "doi:10.1007/BF00163878"
+    location: "pp. 193-218 (Journal of Mathematical Biology 32(3), 1994); no equation-level locator is claimed"
+    relationship: adapts
+    note: "Spectral analysis of the House-of-Cards operator. effectFace_rate_ge_optimum_iff (the Perron eigenvalue of the effect-face matrix satisfies 1 - u ≤ r iff the optimum mass is not positive), exists_full_iterate_l1_bound_of_optimum_pos (geometric convergence of the iterates to the equilibrium when the optimum mass is positive), mutationSelection_iterate_eq_optimumEffectPower, and exists_optimumEffect_normalized_power_l1_le are finite-dimensional statements in this spirit."
+  - title: "The selection mutation equation"
+    authors: ["Josef Hofbauer"]
+    id: "doi:10.1007/BF00276557"
+    location: "pp. 41-53 (Journal of Mathematical Biology 23(1), 1985)"
+    relationship: background
+    note: "Background for the selection–mutation equation and for the occurrence of a point mass at the optimum. No Lean statement is a transcription of a result there."
+  - title: "Adaptive landscapes, genetic distance and the evolution of quantitative characters"
+    authors: ["N. H. Barton", "M. Turelli"]
+    id: "doi:10.1017/S0016672300026951"
+    location: "pp. 157-173 (Genetical Research 49(2), 1987)"
+    relationship: background
+    note: "Background for the House-of-Cards equilibrium and the variance approximation under stabilizing selection."
+  - title: "The maintenance of genetic variability by mutation in a polygenic character with linked loci"
+    authors: ["Russell Lande"]
+    id: "doi:10.1017/S0016672300016037"
+    location: "pp. 221-235 (Genetical Research 26(3), 1975)"
+    relationship: background
+    note: "Background for Gaussian stabilizing selection and mutation–selection variance balance with many loci; the diploid statements are of this type."
+  - title: "A stochastic model concerning the maintenance of genetic variability in quantitative characters"
+    authors: ["Motoo Kimura"]
+    id: "doi:10.1073/pnas.54.3.731"
+    location: "pp. 731-736 (Proceedings of the National Academy of Sciences 54(3), 1965)"
+    relationship: background
+    note: "Background for the continuum-of-alleles model with Gaussian mutational increments used for the diploid life cycle."
+  - title: "Mathematical Population Genetics I: Theoretical Introduction"
+    authors: ["Warren J. Ewens"]
+    id: "doi:10.1007/978-0-387-21822-9"
+    location: "2nd edition, Springer, New York (2004)"
+    relationship: background
+    note: "Background for finite-population Wright–Fisher chains, absorption, and quasi-stationary laws. The finite-population results here (the census_* theorems) are not stated in this book."
+
+status:
+  scope: "Objects. A is a finite set of mutant effect classes with effects a_i ≠ 0; the optimum class has effect 0 and fitness 1, and class i has fitness exp(-a_i² / (2 S)) with S > 0. A type distribution is a real vector on the optimum class together with A. One generation is selection (reweighting by fitness and normalizing) followed by House-of-Cards mutation: with probability u an individual's type is redrawn from a fixed law ν on A, otherwise it is kept. The optimum mass is optimumMass = 1 - u × sum over i of ν_i / (1 - exp(-a_i² / (2 S))), and the explicit equilibrium puts optimumMass on the optimum class and u ν_i / (1 - exp(-a_i² / (2 S))) on class i. Theorems on the discrete model. equilibrium_stationary: for ν summing to 1, S > 0, all a_i ≠ 0, and u < 1, the equilibrium vector is a fixed point of the update. stationary_second_moment_bounds: for ν ≥ 0 summing to 1 and u ≥ 0, the equilibrium second moment of the effects lies between 2 S u and (2 S + the ν-mean of a²) u. exists_stationary_optimum_pos_iff: for ν ≥ 0 summing to 1 and 0 ≤ u < 1, a probability vector with positive optimum mass that is fixed by the update exists if and only if optimumMass > 0. tendsto_optimumMass_of_scaled_inverseEffectSecondMoment: along a sequence of models with u_n → 0 and u_n times the ν-mean of 1 / a² converging to L, optimumMass converges to 1 - 2 S L. tendsto_optimumMass_geometric_subcritical, _critical, and _supercritical: with effects b^j and redraw weights proportional to θ^j on j = 0, ..., n, and u_n → 0, optimumMass → 1 if θ < b²; for θ = b² < 1 with b < 1 and u_n (n + 1) → ℓ, it converges to 1 - 2 S ℓ (1 - b²); and for b² < θ < 1 with u_n (θ / b²)^(n+1) → ℓ, it converges to 1 - 2 S ℓ (1 - θ) / (θ / b² - 1). effectFace_rate_ge_optimum_iff: for 0 < u < 1, ν > 0, and a positive eigenvector p with eigenvalue r of the matrix of selection and mutation restricted to the effect classes, 1 - u ≤ r if and only if optimumMass ≤ 0. exists_full_iterate_l1_bound_of_optimum_pos: if optimumMass > 0, for each ε > 0 there are B ≥ 0 and θ in [0, 1) such that every initial distribution with optimum mass at least ε is within B θ^t of the equilibrium in ℓ¹ after t generations. mutationSelection_iterate_eq_optimumEffectPower: the t-th iterate of the update equals the normalized image under the t-th power of an explicit non-negative matrix on the optimum class together with A. exists_optimumEffect_normalized_power_l1_le: for a matrix G with entries at least d > 0, row sums at most 1, and positive eigenlaw (r, p) with r ≤ 1, the normalized images of initial distributions under powers of the corresponding optimum-effect matrix are within H (1 - d)^t + C / t of the extended eigenvector in ℓ¹. Theorems on the finite population. A roster of N individuals is an assignment of a type to each individual; the census chain draws each individual of the next roster independently from the update applied to the current type frequencies. The live rosters are those containing at least one optimum individual, and the killed matrix is the chain restricted to live rosters. tendsto_census_stationary_frequency: for 0 < u ≤ 1, S > 0, ν > 0, and any family of stationary distributions of the census chain at sizes N = n + 1, there is a fixed point p of the effect-class update on the probability simplex of A such that the expected ℓ¹ distance between the effect-class frequencies and p tends to 0. existsUnique_census_quasiStationary: for 0 < u < 1 and ν > 0, the killed matrix has a unique pair of a positive eigenvalue and a positive probability eigenvector. tendsto_census_quasiStationary_frequency: if optimumMass > 0, the expected ℓ¹ distance between the type frequencies under the quasi-stationary law at size n + 1 and the equilibrium tends to 0. tendsto_census_quasiStationary_effect_frequency: if optimumMass ≤ 0, there is a Perron eigenpair (ρ, p) of the effect-face matrix such that the same expected distance to p, extended by 0 on the optimum class, tends to 0. census_subcritical_survival_envelope_and_limit: if the effect-face Perron eigenvalue r satisfies r > 1 - u, the survival eigenvalues ρ_n of the killed matrices lie between ((1 - u) / r) / (1 + D / (n + 1)) and (1 - u) / r for some D ≥ 0, and tend to (1 - u) / r. census_subcritical_quasiStationary_poissonQSD_limit: under the same hypothesis, the law of the number of optimum individuals under the quasi-stationary law converges to the unique Poisson-count quasi-stationary law with parameter m = (1 - u) / r, together with convergence of every moment. exists_critical_census_quasiStationary_envelopes: if optimumMass = 0, there are U, V ≥ 0 with 0 ≤ 1 - ρ_n ≤ U / sqrt(n + 1) and second moment of the optimum count at most V (n + 1). exists_critical_census_quasiStationary_survival_lower_envelope: if optimumMass = 0 and 0 < u < 1, there is c > 0 with 1 - ρ_n ≥ c / sqrt(n + 1). Theorems on Gaussian effects. With S > 0, 0 < u < 1, and a Gaussian reference law of variance T > 0, gaussian_hoc_normalizer_exists_unique: there is exactly one k in (1 - u, 1) for which the density u / (1 - k exp(-z² / (2 S))) with respect to the Gaussian law has total mass 1. gaussian_hoc_stationary_law: for that k, the resulting law is a probability measure that is fixed by the continuous House-of-Cards update. gaussian_hoc_mean_zero: for 0 < k < 1 the mean of that law is 0. gaussian_hoc_joint_rare_mutation_small_effect_limit: along sequences with T_n / S → 0 and u_n S / T_n → 0, the variance of the stationary law divided by 2 S u_n tends to 1. Theorems on the diploid trait. The trait of a diploid is the sum of the two gamete traits (each a sum of locus effects), viability is exp(-z² / (2 S)), and gametes are produced by Mendelian segregation. diploidGaussianViability_marginal_error: for a probability law μ on gamete effect vectors with integrable |trait| and trait², the marginal viability of a gamete with trait z differs from exp(-z² / (2 S)) by at most (|z| E|b| + E[b²] / 2) / S. diploidGaussianViability_relative_cost_error: for a symmetric μ with finite second moments and 0 < z² ≤ 2 S, the ratio of the marginal relative cost to 1 - exp(-z² / (2 S)) is within 2 E[b²] / (S × the marginal viability of the zero gamete) of 1. diploidGaussianLifecycleUpdate_diagonal_covariance: for each locus, the variance of that locus's effect after one life cycle (Mendelian selection followed by Gaussian-increment mutation with probability u_i and variance T_i) equals its variance after selection plus u_i T_i. Not covered: infinitely many effect classes beyond the geometric sequences stated (the continuum of Kingman's setting), non-Gaussian mutation, the Wright–Fisher diffusion limit, selection with linkage disequilibrium, and existence of the quasi-stationary law for the census chain beyond the uniqueness and limit statements above."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "All discrete statements are for finitely many effect classes; the sequences of models in the limit theorems use classes indexed by Fin (n + 1) or by an arbitrary finite type for each n. The optimum mass is a real number and can be negative; the equilibrium vector is then a fixed point of the update but not a probability vector, which is why the existence theorem is stated for stationary laws with positive optimum mass. The census chain is defined on ordered rosters (assignments of a type to each of N labelled individuals) with independent redrawing, and the optimum class is lost when no roster member carries it; no source states the quasi-stationary statements, so none is a transcription. Eigenlaws are Perron pairs of strictly positive matrices (positive eigenvalue, positive probability eigenvector). The Gaussian statements use the real-valued density u / (1 - k exp(-z² / (2 S))) against a centred Gaussian reference law with variance T, and the update is written with extended non-negative real measures; the stationary law is a measure equation, not a statement about a density alone. Variances are computed as second moments about zero, which equals the variance because the mean is 0. The diploid statements assume Mendelian segregation of the gamete law and give explicit error bounds rather than asymptotic equalities."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.MarkovChain.HouseOfCards"
+  statements:
+    - source: "Kingman 1978 (stationary law with an atom at the optimum)"
+      lean: "Rhone.MarkovChain.HouseOfCards.equilibrium_stationary"
+      module: "Rhone.MarkovChain.HouseOfCards"
+      status: "adapted"
+    - source: "Turelli 1984; Barton and Turelli 1987 (House-of-Cards variance sandwich)"
+      lean: "Rhone.MarkovChain.HouseOfCards.stationary_second_moment_bounds"
+      module: "Rhone.MarkovChain.HouseOfCardsMoments"
+      status: "adapted"
+    - source: "Kingman 1978; Bürger and Hofbauer 1994 (condensation as the mutation rate falls)"
+      lean: "Rhone.MarkovChain.HouseOfCards.tendsto_optimumMass_of_scaled_inverseEffectSecondMoment"
+      module: "Rhone.MarkovChain.HouseOfCards.OptimumTail"
+      status: "adapted"
+    - source: "Kingman 1978 (stationary law with an atom at the optimum)"
+      lean: "Rhone.MarkovChain.HouseOfCards.exists_stationary_optimum_pos_iff"
+      module: "Rhone.MarkovChain.HouseOfCards.OptimumTail"
+      status: "adapted"
+    - source: "Kingman 1978; Bürger and Hofbauer 1994 (condensation as the mutation rate falls)"
+      lean: "Rhone.MarkovChain.HouseOfCards.tendsto_optimumMass_geometric_subcritical"
+      module: "Rhone.MarkovChain.HouseOfCards.GeometricTail"
+      status: "adapted"
+    - source: "Kingman 1978; Bürger and Hofbauer 1994 (condensation as the mutation rate falls)"
+      lean: "Rhone.MarkovChain.HouseOfCards.tendsto_optimumMass_geometric_critical"
+      module: "Rhone.MarkovChain.HouseOfCards.GeometricTail"
+      status: "adapted"
+    - source: "Kingman 1978; Bürger and Hofbauer 1994 (condensation as the mutation rate falls)"
+      lean: "Rhone.MarkovChain.HouseOfCards.tendsto_optimumMass_geometric_supercritical"
+      module: "Rhone.MarkovChain.HouseOfCards.GeometricTail"
+      status: "adapted"
+    - source: "Bürger and Hofbauer 1994; Hofbauer 1985 (spectral threshold and convergence of the iterates)"
+      lean: "Rhone.MarkovChain.HouseOfCards.effectFace_rate_ge_optimum_iff"
+      module: "Rhone.MarkovChain.HouseOfCards.EffectFaceThreshold"
+      status: "adapted"
+    - source: "Bürger and Hofbauer 1994; Hofbauer 1985 (spectral threshold and convergence of the iterates)"
+      lean: "Rhone.MarkovChain.HouseOfCards.exists_full_iterate_l1_bound_of_optimum_pos"
+      module: "Rhone.MarkovChain.HouseOfCards.PositiveAtomIteration"
+      status: "adapted"
+    - source: "Bürger and Hofbauer 1994; Hofbauer 1985 (spectral threshold and convergence of the iterates)"
+      lean: "Rhone.MarkovChain.HouseOfCards.mutationSelection_iterate_eq_optimumEffectPower"
+      module: "Rhone.MarkovChain.HouseOfCards.FullTransport"
+      status: "adapted"
+    - source: "Bürger and Hofbauer 1994; Hofbauer 1985 (spectral threshold and convergence of the iterates)"
+      lean: "Rhone.MarkovChain.exists_optimumEffect_normalized_power_l1_le"
+      module: "Rhone.MarkovChain.HouseOfCards.OptimumEffectUniformAttraction"
+      status: "adapted"
+    - source: "No published source found: finite-population quasi-stationary statements proved in this library"
+      lean: "Rhone.Palomar.HouseOfCardsPhaseTransition.tendsto_census_stationary_frequency"
+      module: "Palomar.HouseOfCardsPhaseTransition.Solution"
+      status: "proved"
+    - source: "No published source found: finite-population quasi-stationary statements proved in this library"
+      lean: "Rhone.Palomar.HouseOfCardsPhaseTransition.existsUnique_census_quasiStationary"
+      module: "Palomar.HouseOfCardsPhaseTransition.Solution"
+      status: "proved"
+    - source: "No published source found: finite-population quasi-stationary statements proved in this library"
+      lean: "Rhone.Palomar.HouseOfCardsPhaseTransition.tendsto_census_quasiStationary_frequency"
+      module: "Palomar.HouseOfCardsPhaseTransition.Solution"
+      status: "proved"
+    - source: "No published source found: finite-population quasi-stationary statements proved in this library"
+      lean: "Rhone.Palomar.HouseOfCardsPhaseTransition.tendsto_census_quasiStationary_effect_frequency"
+      module: "Palomar.HouseOfCardsPhaseTransition.Solution"
+      status: "proved"
+    - source: "No published source found: finite-population quasi-stationary statements proved in this library"
+      lean: "Rhone.Palomar.HouseOfCardsPhaseTransition.census_subcritical_survival_envelope_and_limit"
+      module: "Palomar.HouseOfCardsPhaseTransition.Solution"
+      status: "proved"
+    - source: "No published source found: finite-population quasi-stationary statements proved in this library"
+      lean: "Rhone.Palomar.HouseOfCardsPhaseTransition.census_subcritical_quasiStationary_poissonQSD_limit"
+      module: "Palomar.HouseOfCardsPhaseTransition.Solution"
+      status: "proved"
+    - source: "No published source found: finite-population quasi-stationary statements proved in this library"
+      lean: "Rhone.Palomar.HouseOfCardsPhaseTransition.exists_critical_census_quasiStationary_envelopes"
+      module: "Palomar.HouseOfCardsPhaseTransition.Solution"
+      status: "proved"
+    - source: "No published source found: finite-population quasi-stationary statements proved in this library"
+      lean: "Rhone.Palomar.HouseOfCardsPhaseTransition.exists_critical_census_quasiStationary_survival_lower_envelope"
+      module: "Palomar.HouseOfCardsPhaseTransition.Solution"
+      status: "proved"
+    - source: "Kingman 1978; Turelli 1984 (Gaussian House-of-Cards law)"
+      lean: "Rhone.MarkovChain.GaussianHouseOfCards.gaussian_hoc_normalizer_exists_unique"
+      module: "Rhone.MarkovChain.GaussianHouseOfCards.Existence"
+      status: "adapted"
+    - source: "Kingman 1978; Turelli 1984 (Gaussian House-of-Cards law)"
+      lean: "Rhone.MarkovChain.GaussianHouseOfCards.gaussian_hoc_stationary_law"
+      module: "Rhone.MarkovChain.GaussianHouseOfCards"
+      status: "adapted"
+    - source: "Kingman 1978; Turelli 1984 (Gaussian House-of-Cards law)"
+      lean: "Rhone.MarkovChain.GaussianHouseOfCards.gaussian_hoc_mean_zero"
+      module: "Rhone.MarkovChain.GaussianHouseOfCards.Centering"
+      status: "adapted"
+    - source: "Kingman 1978; Turelli 1984 (Gaussian House-of-Cards law)"
+      lean: "Rhone.MarkovChain.GaussianHouseOfCards.gaussian_hoc_joint_rare_mutation_small_effect_limit"
+      module: "Rhone.MarkovChain.GaussianHouseOfCards.Limit"
+      status: "adapted"
+    - source: "Lande 1975; Turelli 1984; Barton and Turelli 1987 (diploid marginal selection, Gaussian increments)"
+      lean: "Rhone.MarkovChain.DiploidMarginalSelection.diploidGaussianViability_marginal_error"
+      module: "Rhone.MarkovChain.DiploidGaussian.MarginalError"
+      status: "adapted"
+    - source: "Lande 1975; Turelli 1984; Barton and Turelli 1987 (diploid marginal selection, Gaussian increments)"
+      lean: "Rhone.MarkovChain.DiploidMarginalSelection.diploidGaussianViability_relative_cost_error"
+      module: "Rhone.MarkovChain.DiploidGaussian.TraitCost"
+      status: "adapted"
+    - source: "Lande 1975; Turelli 1984; Barton and Turelli 1987 (diploid marginal selection, Gaussian increments)"
+      lean: "Rhone.MarkovChain.DiploidMarginalSelection.diploidGaussianLifecycleUpdate_diagonal_covariance"
+      module: "Rhone.MarkovChain.DiploidGaussian.CovarianceBalances"
+      status: "adapted"

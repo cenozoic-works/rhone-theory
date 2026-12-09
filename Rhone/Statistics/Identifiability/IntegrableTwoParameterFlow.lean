@@ -39,7 +39,8 @@ theorem ac_finite_pi {κ E : Type*} [Fintype κ] [NormedAddCommGroup E] [NormedS
       (fun t => ∑ i, (ContinuousLinearMap.single ℝ (fun _ : κ => E) i) (f t i)) a b := by
     apply ac_finset_sum_normed Finset.univ
     intro i _
-    exact ac_comp_lipschitz (hf i) (ContinuousLinearMap.single ℝ (fun _ : κ => E) i).lipschitzWith
+    exact LipschitzWith.comp_absolutelyContinuousOnInterval
+      (ContinuousLinearMap.single ℝ (fun _ : κ => E) i).lipschitzWith (hf i)
   simpa only [ContinuousLinearMap.single_apply, Finset.univ_sum_single] using h
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]

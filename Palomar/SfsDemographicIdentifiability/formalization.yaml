@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "What the expected site frequency spectrum determines about population-size history: non-identifiability, identifiability of piecewise-constant histories, and the set of realizable first-coalescence vectors"
+  description: "This entry formalizes the neutral theory of identifying a population-size history from the expected site frequency spectrum (SFS) of the Kingman coalescent time-changed by the size history, with Poisson mutations on its branches. Non-identifiability: there is an explicit bounded continuous function, not identically zero, whose Laplace transform vanishes at every rate k(k − 1)/2; from it, for every ε > 0 there is a continuous size history within ε of 1 that differs from 1 on an interval and has the same expected SFS as the constant size, θ/i, for every sample size n, class i, and mutation parameter θ. For any piecewise-constant history with K change points and any n ≤ K + 1 there are histories with K change points, sizes within any relative tolerance, that differ from it on an interval but have the same expected SFS at every sample size up to n. Identifiability: two piecewise-constant histories with K and L change points are equal if their clock Laplace transforms ∫₀^∞ exp(−r Λ(t)) dt agree at K + L + 1 distinct positive rates r, where Λ is the cumulative coalescent intensity, or if their expected SFS agree at a sample size n ≥ K + L + 2 for the same θ ≠ 0. Realizable set: a vector (A, A y_1, …, A y_m) is the vector of clock Laplace transforms of some piecewise-constant history at the rates 1, 3, 6, …, C(m + 2, 2) exactly when A > 0 and y lies in the interior of the convex hull of the curve x ↦ (x^(C(i+2, 2) − 1))_(i = 1..m), 0 ≤ x ≤ 1."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["q-bio.PE", "math.PR", "math.ST"]
+  msc2020: ["92D10", "60J90", "62F10", "44A10", "52A20"]
+
+sources:
+  - title: "Can one learn history from the allelic spectrum?"
+    authors: ["Simon Myers", "Charles Fefferman", "Nick Patterson"]
+    id: "doi:10.1016/j.tpb.2008.01.001"
+    location: "Theoretical Population Biology 73(3), 2008, pp. 342-348: the counterexample to identifiability; its construction is restated in Bhaskar and Song (2014), sec. 2.6"
+    relationship: formalizes
+    note: "Shows that the expected SFS at all sample sizes does not determine the population-size history, by building a perturbation of the constant size whose Laplace transform, in coalescent time, vanishes at every rate C(m, 2). exists_size_ne_one_sfs_eq_constant_all_sizes formalizes this result. The Lean witness is a different explicit function, laplaceNullFunction, the real part of β e^(−β²/t) times e^(−t/8) / t^(3/2) with β = √2 (2 + iπ/2); its four stated properties are the analytic input. The Lean construction is this project's; it is not a transcription of the paper's."
+  - title: "Descartes' rule of signs and the identifiability of population demographic models from genomic variation data"
+    authors: ["Anand Bhaskar", "Yun S. Song"]
+    id: "doi:10.1214/14-AOS1264"
+    location: "Lemma 1, Theorem 4, Theorem 5, and Corollary 7 (Annals of Statistics 42(6), 2014, pp. 2469-2493; arXiv:1309.5056)"
+    relationship: formalizes
+    note: "Corollary 7: a piecewise-constant history with K pieces is determined by the expected SFS of a sample of size n ≥ 2K, via the expected first-coalescence times (Lemma 1) and a generalized Descartes rule of signs (Theorem 4). piecewiseSize_eq_of_epoch_mean_sfs formalizes this for two histories with K + 1 and L + 1 pieces and n ≥ K + L + 2, which is Corollary 7 when K = L; piecewiseSize_eq_of_epoch_clock_samples is the corresponding statement for clock Laplace transforms at arbitrary distinct positive rates. The paper's remark that n ≥ 2K is tight is not formalized here; exists_piecewiseSize_ne_same_sfs only covers n ≤ K + 1."
+  - title: "Geometry of the sample frequency spectrum and the perils of demographic inference"
+    authors: ["Zvi Rosen", "Anand Bhaskar", "Sebastien Roch", "Yun S. Song"]
+    id: "doi:10.1534/genetics.118.300733"
+    location: "arXiv:1712.05035v1, Proposition 3.3 (n = 4) and Section 4; Genetics 210(2), 2018, pp. 665-682"
+    relationship: adapts
+    note: "Proposition 3.3 shows that for sample size 4 the normalized first-coalescence vectors of piecewise-constant histories with at least three epochs form the interior of the convex hull of the curve (1, t², t⁵)/(1 + t² + t⁵), 0 < t < 1. exists_positive_epochs_kingman_moments_iff states the analogous characterization for every number m of coordinates, with the exponents C(i + 2, 2) − 1 and with any finite number of epochs; at m = 2 it is the n = 4 case. Section 4 of the paper studies general n through Carathéodory's theorem but does not state this characterization in this form."
+  - title: "New explicit expressions for relative frequencies of single-nucleotide polymorphisms with application to statistical inference on population growth"
+    authors: ["Andrzej Polanski", "Marek Kimmel"]
+    id: "doi:10.1093/genetics/165.1.427"
+    location: "Genetics 165(1), 2003, p. 428, eq. (1)"
+    relationship: background
+    note: "The expected SFS of a variable-size coalescent as a linear combination of expected first-coalescence times, which the library uses to pass between the SFS and the clock Laplace transforms. That reduction is a library lemma and not a compared theorem of this entry."
+  - title: "atlas-lean"
+    authors: ["facebookresearch"]
+    type: other
+    id: "https://github.com/facebookresearch/atlas-lean/tree/8fa1788d0d1a5673304e9b51348c29b91c2a435a"
+    location: "Domains/Biology/PopulationGenetics/Coalescent/VariableSFS.lean: sizeFn_eq_of_firstCoalMean_eq, exists_ne_firstCoalMean_eq_of_lt, eq_of_variableSFS_eq (file first committed 2026-11-20); Domains/Biology/PopulationGenetics/Coalescent/VariableSFSExistsNeAeFirstCoalMeanEq.lean: exists_ne_ae_firstCoalMean_eq (first committed 2026-11-25); Domains/Biology/PopulationGenetics/Coalescent/PiecewiseSpectra.lean: coalSet_three, normalize_coalSet (first committed 2026-12-03)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "Bhaskar–Song identifiability (Corollary 7) for histories with K pieces from the expected first-coalescence times c_2, …, c_n with n ≥ 2K, and its tightness; the Myers–Fefferman–Patterson non-identifiability for the first-coalescence times of two bounded measurable histories; and parts of the n = 4 geometry of Rosen et al. Overlapping with piecewiseSize_eq_of_epoch_clock_samples, exists_size_ne_one_sfs_eq_constant_all_sizes, and the m = 2 case of exists_positive_epochs_kingman_moments_iff. There the statements concern first-coalescence times rather than the expected SFS of a marked coalescent law. An independent formalization."
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+  - id: "https://github.com/leanprover-community/mathlib4/blob/c55e6e786f49471c72fbddbec5415808896aec1e/Mathlib/Algebra/Polynomial/RuleOfSigns.lean"
+    relationship: "other"
+    note: "Mathlib; Descartes' rule of signs for real polynomials, the classical form of the sign-change bound behind the Bhaskar–Song argument. The identifiability proofs here use their own bound for exponential sums."
+
+status:
+  scope: "Objects. A size history is a function ν with ν(t) > 0 for t ≥ 0, 1/ν locally integrable on [0, ∞), and Λ(t) = ∫₀ᵗ 1/ν → ∞ (IsSizeFunction). variableSizeMarkedLaw n ν θ is the Kingman coalescent of n labelled samples, time-changed through Λ, with independent Poisson numbers of mutations of mean (θ/2) × length on its branch segments; markedKingmanSfs n i counts the mutations carried by exactly i samples. A piecewise-constant history with K change points 0 = c_0 < c_1 < … < c_K and positive sizes a_0, …, a_K (IsEpochSchedule K c a) has size a_e between c_e and c_(e+1) (piecewiseSize). clockLaplace ν r = ∫₀^∞ exp(−r Λ(t)) dt, which at r = C(k, 2) is the expected time to the first coalescence among k lineages. Theorems. (1)–(4) continuous_laplaceNullFunction, bounded_laplaceNullFunction, laplaceNullFunction_two_ne_zero, integral_exp_mul_laplaceNullFunction: the explicit function f = laplaceNullFunction (0 for t ≤ 0) is continuous, bounded, f(2) ≠ 0, and ∫₀^∞ exp(−k(k − 1)τ/2) f(τ) dτ = 0 for every k ≥ 1. (5) exists_size_ne_one_sfs_eq_constant_all_sizes: for every ε > 0 there is a continuous size history ν with |ν − 1| ≤ ε everywhere, ν ≠ 1 on some interval (s, t) with 0 ≤ s < t, and expected SFS equal to θ/i for all n, all 1 ≤ i < n, and all θ ≥ 0. (6) exists_piecewiseSize_ne_same_sfs: for every piecewise-constant history with K change points, every n ≤ K + 1, and every ε > 0, there is a piecewise-constant history with K change points whose sizes are within relative error ε of the given ones, which differs from the given history on some interval, and whose expected SFS (as extended nonnegative integrals) equals the given one for every sample size m ≤ n, every class, and every θ. (7) piecewiseSize_eq_of_epoch_clock_samples: if two piecewise-constant histories with K and L change points have equal clockLaplace at every point of a set of at least K + L + 1 positive reals, they are equal as functions. (8) piecewiseSize_eq_of_epoch_mean_sfs: if their expected SFS at a sample size n ≥ K + L + 2 agree in every class for one θ ≠ 0, they are equal as functions. (9) exists_positive_epochs_kingman_moments_iff: for real A and y ∈ ℝ^m, there is a piecewise-constant history (with any number of change points) with clockLaplace at rate 1 equal to A and clockLaplace at rate C(i + 3, 2) equal to A y_i for i = 0, …, m − 1 if and only if A > 0 and y is in the interior of the convex hull of {(x^(C(i+3, 2) − 1))_i : 0 ≤ x ≤ 1}. Not covered: the sharp sample size for non-identifiability of piecewise-constant histories (the theorems leave a gap between n ≤ K + 1 and n ≥ K + L + 2); identifiability for other parametric families (piecewise-exponential histories) treated by Bhaskar and Song; finite numbers of segregating sites, sampling noise, and estimators; population structure, selection, and recombination."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Time and mutation scale: each pair of lineages coalesces at rate 1/ν(t), and mutations fall at rate θ/2 per unit branch length; the sources use equivalent scalings. The non-identifiability witness of theorem (5) is built from laplaceNullFunction, which is not the function used by Myers, Fefferman, and Patterson, and theorem (5) compares a history with the constant size rather than two arbitrary histories. Theorem (6) proves non-identifiability only for n ≤ K + 1, which is weaker than the tightness of n ≥ 2K remarked by Bhaskar and Song. Theorems (7) and (8) allow different numbers of change points (K and L) and, in (7), arbitrary distinct positive rates instead of coalescent rates. Theorem (9) is stated for clock Laplace transforms (expected first-coalescence times), not for the normalized SFS used by Rosen et al., and with the coordinates normalized by the value at rate 1. Expected SFS are Bochner integrals in (5) and (8) and extended nonnegative integrals in (6). Histories are compared as functions on all of ℝ; piecewiseSize is constant (equal to the first size) on t ≤ 0."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.SfsDemographicIdentifiability"
+  statements:
+    - source: "Myers, Fefferman, and Patterson 2008 (analytic input to the counterexample; explicit function of this project)"
+      lean: "Rhone.Analysis.continuous_laplaceNullFunction"
+      module: "Rhone.Analysis.LaplaceNullFunction"
+      status: "adapted"
+    - source: "Myers, Fefferman, and Patterson 2008 (analytic input to the counterexample; explicit function of this project)"
+      lean: "Rhone.Analysis.bounded_laplaceNullFunction"
+      module: "Rhone.Analysis.LaplaceNullFunction"
+      status: "adapted"
+    - source: "Myers, Fefferman, and Patterson 2008 (analytic input to the counterexample; explicit function of this project)"
+      lean: "Rhone.Analysis.laplaceNullFunction_two_ne_zero"
+      module: "Rhone.Analysis.LaplaceNullFunction"
+      status: "adapted"
+    - source: "Myers, Fefferman, and Patterson 2008 (Laplace transform vanishing at every rate C(m, 2))"
+      lean: "Rhone.Analysis.integral_exp_mul_laplaceNullFunction"
+      module: "Rhone.Analysis.LaplaceNullFunction"
+      status: "adapted"
+    - source: "Myers, Fefferman, and Patterson 2008 (non-identifiability from the SFS at all sample sizes)"
+      lean: "Rhone.Statistics.exists_size_ne_one_sfs_eq_constant_all_sizes"
+      module: "Rhone.Statistics.SfsNonIdentifiabilityAllSizes"
+      status: "proved"
+    - source: "No published source found in this form (local non-identifiability of piecewise-constant histories for n ≤ K + 1)"
+      lean: "Rhone.Statistics.exists_piecewiseSize_ne_same_sfs"
+      module: "Rhone.Statistics.SfsNonIdentifiability"
+      status: "proved"
+    - source: "Bhaskar and Song 2014, Theorem 5 and Corollary 7 (generalized to arbitrary positive rates)"
+      lean: "Rhone.Statistics.Identifiability.piecewiseSize_eq_of_epoch_clock_samples"
+      module: "Rhone.Statistics.Identifiability.NeutralEpochs.BoundedEpochIdentifiability"
+      status: "adapted"
+    - source: "Bhaskar and Song 2014, Corollary 7"
+      lean: "Rhone.Statistics.Identifiability.piecewiseSize_eq_of_epoch_mean_sfs"
+      module: "Rhone.Statistics.Identifiability.NeutralEpochs.BoundedEpochIdentifiability"
+      status: "proved"
+    - source: "Rosen, Bhaskar, Roch, and Song 2018, Proposition 3.3 (n = 4), generalized to m coordinates"
+      lean: "Rhone.Statistics.Identifiability.exists_positive_epochs_kingman_moments_iff"
+      module: "Rhone.Statistics.Identifiability.NeutralEpochs.FiniteMomentGeometry"
+      status: "adapted"

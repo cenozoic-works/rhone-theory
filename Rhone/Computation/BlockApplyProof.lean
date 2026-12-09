@@ -18,10 +18,6 @@ import Mathlib.Tactic.Ring
 
 namespace Rhone.Computation
 
-private theorem push_map_foldl (l : List Nat) (f : Nat → Rat) (out : Array Rat) :
-    l.foldl (fun acc t => acc.push (f t)) out = out ++ (l.map f).toArray :=
-  List.foldl_push_eq_append
-
 private theorem row_fold_sum (l : List Nat) (f : Nat → Rat) (acc : Rat) :
     l.foldl (fun a u => a + f u) acc = acc + (l.map f).sum := by
   induction l generalizing acc with
@@ -46,6 +42,7 @@ theorem applyBlockInverse_eq_foldl (p : Params) (i j : Nat) (ps qs : Array Rat)
   simp [applyBlockInverse, Std.Legacy.Range.forIn_eq_forIn_range', Std.Legacy.Range.size,
     List.range_eq_range']
 
+/-- Source: lean_core_arrays_470d5ce14007, 3293–3295. -/
 theorem applyBlockInverse_eq_toArray (p : Params) (i j : Nat) (ps qs : Array Rat)
     (invDet : Rat) (rhs : Array Rat) :
     applyBlockInverse p i j ps qs invDet rhs =
@@ -54,7 +51,7 @@ theorem applyBlockInverse_eq_toArray (p : Params) (i j : Nat) (ps qs : Array Rat
           blockInverseEntry p i j ps qs invDet t u * rhs.getD u 0).toArray := by
   rw [applyBlockInverse_eq_foldl]
   simp_rw [row_fold_sum, zero_add, list_sum_map_range]
-  rw [push_map_foldl]
+  rw [List.foldl_push_eq_append]
   simp
 
 theorem applyBlockInverse_size (p : Params) (i j : Nat) (ps qs : Array Rat)

@@ -40,7 +40,7 @@ theorem canonicalToLaurent_injective : Function.Injective canonicalToLaurent :=
 
 theorem E_squarefree (i j : ℕ) (hi : 1 ≤ i) (hj : 1 ≤ j) :
     Squarefree (E CanonicalField[X] i j (C canonicalThetaA) (C canonicalThetaB) X) := by
-  let : CharZero RatioField := Rhone.Analysis.Rescale.charZero_qb
+  let : CharZero RatioField := by infer_instance
   exact Rhone.Analysis.Rescale.E_squarefree canonicalThetaA canonicalThetaB ratio
     canonicalToLaurent canonicalToLaurent_thetaA canonicalToLaurent_thetaB
     Rhone.Analysis.Rescale.qb_transcendental i j hi hj
@@ -49,7 +49,7 @@ theorem E_coprime (i j p q : ℕ) (hi : 1 ≤ i) (hj : 1 ≤ j)
     (hp : 1 ≤ p) (hq : 1 ≤ q) (hne : (i, j) ≠ (p, q)) :
     IsCoprime (E CanonicalField[X] i j (C canonicalThetaA) (C canonicalThetaB) X)
       (E CanonicalField[X] p q (C canonicalThetaA) (C canonicalThetaB) X) := by
-  let : CharZero RatioField := Rhone.Analysis.Rescale.charZero_qb
+  let : CharZero RatioField := by infer_instance
   exact Rhone.Analysis.Rescale.E_coprime_of_ne canonicalThetaA canonicalThetaB ratio
     canonicalToLaurent canonicalToLaurent_thetaA canonicalToLaurent_thetaB
     Rhone.Analysis.Rescale.qb_transcendental i j p q hi hj hp hq hne

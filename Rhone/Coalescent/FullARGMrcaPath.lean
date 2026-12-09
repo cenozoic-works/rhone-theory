@@ -6,6 +6,7 @@ Authors: Cenozoic Works
 module
 
 public import Rhone.Coalescent.FullARGTwoSamplePath
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
 # The time to the most recent common ancestor at a probe, on sampler paths
@@ -198,6 +199,157 @@ theorem carrierCount_le_card_ancestorLabelSet {N : ℕ} {ω : EventPath}
         (fun a ha b hb c hc d hd => hl k a b c d (h.valid k) (hcar a ha) (hcar b hb)
           (hcar c hc) (hcar d hd))
       omega
+
+theorem card_ancestorLabelSet_eq_carrierCount {N : ℕ} {ω : EventPath}
+    (h : ChronologicalAncestryPath N ω) (q : GenomicProbe)
+    (hq : ∀ k, twoSampleTransition q (ω k, ω (k + 1)))
+    (hl : ∀ k, labelMergeTransition q (ω k, ω (k + 1))) (k : ℕ) :
+    (ancestorLabelSet N ω q k).card = carrierCount (q.val : ℝ) (ω k).1 := by
+  classical
+  apply le_antisymm _ (carrierCount_le_card_ancestorLabelSet h q hq hl k)
+  have hc (a : ℕ) (ha : a ∈ ancestorLabelSet N ω q k) :
+      ancestorCarried (ω k).1 (q.val : ℝ) a := by
+    obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp ha
+    exact h.ancestorCarried q i k
+  unfold carrierCount materialCount
+  refine Finset.card_le_card_of_injective
+    (f := fun a => ⟨(hc a.1 a.2).choose,
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _,(hc a.1 a.2).choose_spec.2⟩⟩) ?_
+  intro a b hab
+  apply Subtype.ext
+  have he : (hc a.1 a.2).choose = (hc b.1 b.2).choose := congrArg Subtype.val hab
+  calc
+    a.1 = ((ω k).1.2.2.2 (hc a.1 a.2).choose).1 := (hc a.1 a.2).choose_spec.1.symm
+    _ = ((ω k).1.2.2.2 (hc b.1 b.2).choose).1 := congrArg (fun i => ((ω k).1.2.2.2 i).1) he
+    _ = b.1 := (hc b.1 b.2).choose_spec.1
+
+theorem genealogyObservation_le_iff_labels_at_epoch (N : ℕ) (ω : EventPath)
+    (ht : Monotone (fun k => (ω k).1.1)) (q : GenomicProbe) (i j : Fin N)
+    (k : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (hlo : (ω k).1.1 ≤ t) (hhi : t < (ω (k + 1)).1.1) :
+    genealogyObservation N ω q i j ≤ ENNReal.ofReal t ↔
+      ancestorLabel N ω q i k = ancestorLabel N ω q j k := by
+  constructor
+  · intro h
+    by_contra hne
+    have hl : ENNReal.ofReal (ω (k + 1)).1.1 ≤ genealogyObservation N ω q i j := by
+      unfold genealogyObservation
+      apply le_iInf
+      intro l
+      split_ifs with he
+      · have hkl : k + 1 ≤ l := by
+          by_contra hn
+          exact hne (ancestorLabel_equal_later N ω q i j l k (by omega) he)
+        exact ENNReal.ofReal_le_ofReal (ht hkl)
+      · exact le_top
+    exact not_le_of_gt
+      ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht0).mpr hhi) (hl.trans h)
+  · intro h
+    unfold genealogyObservation
+    exact iInf_le_of_le k (by simpa only [h, ↓reduceIte] using ENNReal.ofReal_le_ofReal hlo)
+
+theorem genealogyObservation_threshold_card_eq_carrierCount {N : ℕ} {ω : EventPath}
+    (h : ChronologicalAncestryPath N ω) (q : GenomicProbe)
+    (hq : ∀ k, twoSampleTransition q (ω k, ω (k + 1)))
+    (hl : ∀ k, labelMergeTransition q (ω k, ω (k + 1)))
+    (k : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (hlo : (ω k).1.1 ≤ t) (hhi : t < (ω (k + 1)).1.1) :
+    ((Finset.univ : Finset (Fin N)).image (fun i =>
+      Finset.univ.filter (fun j => genealogyObservation N ω q i j ≤ ENNReal.ofReal t))).card =
+      carrierCount (q.val : ℝ) (ω k).1 := by
+  classical
+  have ht : Monotone (fun k => (ω k).1.1) := monotone_nat_of_le_succ fun k => (h.2 k).1
+  let lab := fun i : Fin N => ancestorLabel N ω q i k
+  let block := fun a : ℕ => Finset.univ.filter (fun j : Fin N => lab j = a)
+  have he (i : Fin N) :
+      Finset.univ.filter (fun j => genealogyObservation N ω q i j ≤ ENNReal.ofReal t) =
+      block (lab i) := by
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, block]
+    exact (genealogyObservation_le_iff_labels_at_epoch N ω ht q i j k ht0 hlo hhi).trans
+      eq_comm
+  simp_rw [he]
+  change ((Finset.univ : Finset (Fin N)).image (block ∘ lab)).card = _
+  rw [← Finset.image_image]
+  change ((ancestorLabelSet N ω q k).image block).card = _
+  have hinj : Set.InjOn block (↑(ancestorLabelSet N ω q k) : Set ℕ) := by
+    intro a ha b _ hab
+    obtain ⟨i,_,hi⟩ := Finset.mem_image.mp ha
+    have hi' : i ∈ block a := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩
+    rw [hab] at hi'
+    exact hi.symm.trans (Finset.mem_filter.mp hi').2
+  rw [Finset.card_image_of_injOn hinj, card_ancestorLabelSet_eq_carrierCount h q hq hl]
+
+theorem eventProcess_genealogyObservation_threshold_card_ae (N : ℕ) (R : ℝ)
+    (q : GenomicProbe) :
+    ∀ᵐ ω ∂(eventProcess false R).pathLaw (initialState N, (0, .inl ())),
+      ∀ (k : ℕ) (t : ℝ), 0 ≤ t → (ω k).1.1 ≤ t → t < (ω (k + 1)).1.1 →
+        ((Finset.univ : Finset (Fin N)).image (fun i =>
+          Finset.univ.filter (fun j => genealogyObservation N ω q i j ≤ ENNReal.ofReal t))).card =
+          carrierCount (q.val : ℝ) (ω k).1 := by
+  filter_upwards [eventProcess_chronologicalAncestryPath N false R,
+    eventProcess_twoSampleTransition R (initialState N, (0, .inl ())) q,
+    eventProcess_labelMergeTransition R (initialState N, (0, .inl ())) q] with ω h hq hl
+  intro k t ht0 hlo hhi
+  exact genealogyObservation_threshold_card_eq_carrierCount h q hq hl k ht0 hlo hhi
+
+noncomputable def observedPreMRCAExposureRate {N : ℕ}
+    (d : Fin N → Fin N → ℝ≥0∞) (t : ℝ) : ℝ≥0∞ := by
+  classical
+  let m := ((Finset.univ : Finset (Fin N)).image (fun i =>
+    Finset.univ.filter (fun j => d i j ≤ ENNReal.ofReal t))).card
+  exact if 2 ≤ m then m else 0
+
+noncomputable def preMRCAExposure (m : ℕ) : ℝ≥0∞ := if 2 ≤ m then m else 0
+
+noncomputable def observedPreMRCAExposure {N : ℕ}
+    (d : Fin N → Fin N → ℝ≥0∞) : ℝ≥0∞ :=
+  ∫⁻ t in Set.Ici 0, observedPreMRCAExposureRate d t
+
+theorem observedPreMRCAExposureRate_eq_zero {N : ℕ} {d : Fin N → Fin N → ℝ≥0∞} {t : ℝ}
+    (h : ∀ i j, d i j ≤ ENNReal.ofReal t) : observedPreMRCAExposureRate d t = 0 := by
+  classical
+  have he (i : Fin N) :
+      Finset.univ.filter (fun j => d i j ≤ ENNReal.ofReal t) = Finset.univ :=
+    Finset.filter_true_of_mem (fun j _ => h i j)
+  unfold observedPreMRCAExposureRate
+  have hcard : ((Finset.univ : Finset (Fin N)).image (fun i =>
+      Finset.univ.filter (fun j => d i j ≤ ENNReal.ofReal t))).card ≤ 1 := by
+    apply Finset.card_le_one_iff.mpr
+    intro a b ha hb
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp ha
+    obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hb
+    rw [he, he]
+  exact ite_eq_right (by omega)
+
+open Finset in
+theorem genealogyObservation_exposure_prefix {N : ℕ} {ω : EventPath}
+    (h : ChronologicalAncestryPath N ω) (q : GenomicProbe)
+    (hq : ∀ k, twoSampleTransition q (ω k, ω (k + 1)))
+    (hl : ∀ k, labelMergeTransition q (ω k, ω (k + 1))) (K : ℕ) :
+    (∫⁻ t in Set.Ico 0 (ω K).1.1, observedPreMRCAExposureRate (genealogyObservation N ω q) t) =
+      ∑ k ∈ range K, preMRCAExposure (carrierCount (q.val : ℝ) (ω k).1) *
+        ENNReal.ofReal ((ω (k + 1)).1.1 - (ω k).1.1) := by
+  have hmono : Monotone (fun k => (ω k).1.1) := monotone_nat_of_le_succ fun k => (h.2 k).1
+  have hz : (ω 0).1.1 = 0 := by rw [h.1]; rfl
+  have hnonneg (k : ℕ) : 0 ≤ (ω k).1.1 := hz ▸ hmono (Nat.zero_le k)
+  induction K with
+  | zero => simp [hz]
+  | succ K ih =>
+    have hle := hmono (Nat.le_succ K)
+    rw [← Set.Ico_union_Ico_eq_Ico (hnonneg K) hle,
+      lintegral_union measurableSet_Ico, ih, sum_range_succ]
+    · congr 1
+      have he : (∫⁻ t in Set.Ico (ω K).1.1 (ω (K + 1)).1.1,
+          observedPreMRCAExposureRate (genealogyObservation N ω q) t) =
+          ∫⁻ _ in Set.Ico (ω K).1.1 (ω (K + 1)).1.1,
+            preMRCAExposure (carrierCount (q.val : ℝ) (ω K).1) := by
+        apply setLIntegral_congr_fun measurableSet_Ico
+        intro t ht
+        unfold observedPreMRCAExposureRate preMRCAExposure
+        rw [genealogyObservation_threshold_card_eq_carrierCount h q hq hl K
+          ((hnonneg K).trans ht.1) ht.1 ht.2]
+      rw [he, lintegral_const, Measure.restrict_apply MeasurableSet.univ,
+        Set.univ_inter, Real.volume_Ico]
+    · exact Set.disjoint_left.mpr (fun _ ha hb => (not_lt_of_ge hb.1) ha.2)
 
 theorem ancestorLabel_eq_of_carrierCount_le_one {N : ℕ} {ω : EventPath}
     (h : ChronologicalAncestryPath N ω) (q : GenomicProbe) (k : ℕ)

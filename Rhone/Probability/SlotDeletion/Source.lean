@@ -87,10 +87,6 @@ theorem gamma_count (i t : ℕ) (h : t ≤ i) :
     rw [h0]
     simp
 
-theorem card_pair_eq {ι : Type*} [DecidableEq ι] {a b : ι} (h : a ≠ b) :
-    (insert a {b} : Finset ι).card = 2 :=
-  Finset.card_pair h
-
 section R
 
 variable {F : Type*} [Field F]
@@ -178,7 +174,7 @@ theorem matchingRecursionSource_eq_phiRecursionSource (hπA : πA 0 + πA 1 = 1)
       liveM_of_free (by
         intro x hx
         rw [Finset.mem_singleton.mp hx]; exact hmf) (by simp)
-    rw [Q_killA_eval hθA hθB hρ hq hπA hπB hM (card_pair_eq (Ne.symm hmk)) (by rw [hlive2]),
+    rw [Q_killA_eval hθA hθB hρ hq hπA hπB hM (Finset.card_pair (Ne.symm hmk)) (by rw [hlive2]),
       Q_killA_eval hθA hθB hρ hq hπA hπB hM (Finset.card_singleton _) (by rw [hlive1])]
   have r2 : ∀ k ∈ freeA M, ∀ p ∈ M,
       kap πA * Q q M (killAt (fvec πA) (insert p.1 {k})) (fun _ => fvec πB)
@@ -195,7 +191,7 @@ theorem matchingRecursionSource_eq_phiRecursionSource (hπA : πA 0 + πA 1 = 1)
       · rw [Finset.mem_singleton.mp hx]; exact freeA_of_erase hk
     have hlive1 : liveM M ({k} : Finset SA) (∅ : Finset SB) = M :=
       liveM_of_free (by intro x hx; rw [Finset.mem_singleton.mp hx]; exact hk) (by simp)
-    rw [Q_killA_eval hθA hθB hρ hq hπA hπB hM (card_pair_eq hne)
+    rw [Q_killA_eval hθA hθB hρ hq hπA hπB hM (Finset.card_pair hne)
         (by rw [hlive2, Finset.card_erase_of_mem hp]),
       Q_killA_eval hθA hθB hρ hq hπA hπB hM (Finset.card_singleton _) (by rw [hlive1])]
   have r3 : ∀ l ∈ freeB M, ∀ n ∈ (freeB M).erase l,
@@ -213,7 +209,7 @@ theorem matchingRecursionSource_eq_phiRecursionSource (hπA : πA 0 + πA 1 = 1)
         · rw [Finset.mem_singleton.mp hy]; exact hnf)
     have hlive1 : liveM M (∅ : Finset SA) ({n} : Finset SB) = M :=
       liveM_of_free (by simp) (by intro y hy; rw [Finset.mem_singleton.mp hy]; exact hnf)
-    rw [Q_killB_eval hθA hθB hρ hq hπA hπB hM (card_pair_eq (Ne.symm hnl)) (by rw [hlive2]),
+    rw [Q_killB_eval hθA hθB hρ hq hπA hπB hM (Finset.card_pair (Ne.symm hnl)) (by rw [hlive2]),
       Q_killB_eval hθA hθB hρ hq hπA hπB hM (Finset.card_singleton _) (by rw [hlive1])]
   have r4 : ∀ l ∈ freeB M, ∀ p ∈ M,
       kap πB * Q q M (fun _ => fvec πA) (killAt (fvec πB) (insert p.2 {l}))
@@ -230,7 +226,7 @@ theorem matchingRecursionSource_eq_phiRecursionSource (hπA : πA 0 + πA 1 = 1)
       · rw [Finset.mem_singleton.mp hy]; exact freeB_of_erase hl
     have hlive1 : liveM M (∅ : Finset SA) ({l} : Finset SB) = M :=
       liveM_of_free (by simp) (by intro y hy; rw [Finset.mem_singleton.mp hy]; exact hl)
-    rw [Q_killB_eval hθA hθB hρ hq hπA hπB hM (card_pair_eq hne)
+    rw [Q_killB_eval hθA hθB hρ hq hπA hπB hM (Finset.card_pair hne)
         (by rw [hlive2, Finset.card_erase_of_mem hp]),
       Q_killB_eval hθA hθB hρ hq hπA hπB hM (Finset.card_singleton _) (by rw [hlive1])]
   have r5 : ∀ p ∈ M, ∀ r ∈ M.erase p,
@@ -287,13 +283,13 @@ theorem matchingRecursionSource_eq_phiRecursionSource (hπA : πA 0 + πA 1 = 1)
       exact liveM_of_free (fun x hx => by
           rw [Finset.mem_singleton.mp hx]; exact fst_freeA_erase hM hrM)
         (fun y hy => by rw [Finset.mem_singleton.mp hy]; exact snd_freeB_erase hM hrM)
-    rw [Q_kill_eval hθA hθB hρ hq hπA hπB hM (card_pair_eq hne1) (card_pair_eq hne2)
+    rw [Q_kill_eval hθA hθB hρ hq hπA hπB hM (Finset.card_pair hne1) (Finset.card_pair hne2)
         (by rw [hstep _ _ (Or.inl (Finset.mem_insert_self _ _))
           (Or.inl (by simp)) hlA hlB, hcard2]),
-      Q_kill_eval hθA hθB hρ hq hπA hπB hM (card_pair_eq hne1) (Finset.card_singleton _)
+      Q_kill_eval hθA hθB hρ hq hπA hπB hM (Finset.card_pair hne1) (Finset.card_singleton _)
         (by rw [hstep _ _ (Or.inl (Finset.mem_insert_self _ _))
           (Or.inl (by simp)) hlA hsB, hcard2]),
-      Q_kill_eval hθA hθB hρ hq hπA hπB hM (Finset.card_singleton _) (card_pair_eq hne2)
+      Q_kill_eval hθA hθB hρ hq hπA hπB hM (Finset.card_singleton _) (Finset.card_pair hne2)
         (by rw [hstep _ _ (Or.inr (Finset.mem_insert_self _ _))
           (Or.inl (by simp)) hsA hlB, hcard2]),
       Q_kill_eval hθA hθB hρ hq hπA hπB hM (Finset.card_singleton _) (Finset.card_singleton _)

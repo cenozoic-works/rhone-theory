@@ -61,17 +61,13 @@ section Card
 
 variable {T : Finset (Fin n)} {k : Fin n} {p : Fin n → Prop} [DecidablePred p]
 
-theorem filter_erase_comm (T : Finset (Fin n)) (k : Fin n) (p : Fin n → Prop)
-    [DecidablePred p] : (T.erase k).filter p = (T.filter p).erase k :=
-  Finset.filter_erase (p := p) k T
-
 theorem card_filter_erase (hk : k ∈ T) (hp : p k) :
     ((T.erase k).filter p).card + 1 = (T.filter p).card := by
-  rw [filter_erase_comm, Finset.card_erase_add_one (Finset.mem_filter.mpr ⟨hk, hp⟩)]
+  rw [Finset.filter_erase, Finset.card_erase_add_one (Finset.mem_filter.mpr ⟨hk, hp⟩)]
 
 theorem card_filter_erase_of_not (hp : ¬ p k) :
     ((T.erase k).filter p).card = (T.filter p).card := by
-  rw [filter_erase_comm, Finset.erase_eq_of_notMem fun hc => hp (Finset.mem_filter.mp hc).2]
+  rw [Finset.filter_erase, Finset.erase_eq_of_notMem fun hc => hp (Finset.mem_filter.mp hc).2]
 
 theorem card_filter_insert (hk : k ∉ T) (hp : p k) :
     ((insert k T).filter p).card = (T.filter p).card + 1 := by

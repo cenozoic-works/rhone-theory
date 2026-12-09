@@ -81,22 +81,18 @@ private theorem freq_mem {N i : ℕ} (hi : i ≤ N) : 0 ≤ (i : ℝ) / N ∧ (i
   · simp
   · rw [div_le_one (by exact_mod_cast hN)]; exact_mod_cast hi
 
-theorem sum_fin_eq_range {N : ℕ} (f : ℕ → ℝ) :
-    ∑ j : Fin (N + 1), f j = ∑ j ∈ range (N + 1), f j :=
-  Fin.sum_univ_eq_sum_range f (N + 1)
-
 theorem wf_isStochastic (N : ℕ) : (wf N).IsStochastic := by
   refine ⟨fun i j => ?_, fun i => ?_⟩
   · have := freq_mem (Nat.lt_succ_iff.mp i.2)
     exact binomRow_nonneg this.1 this.2 _
   · simp only [wf_apply, wfRow]
-    rw [sum_fin_eq_range (fun j => binomRow N ((i : ℝ) / N) j), sum_binomRow]
+    rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i : ℝ) / N) j) _), sum_binomRow]
 
 theorem wf_expect_id (N : ℕ) (i : Fin (N + 1)) :
     (wf N).expect (fun j => (j : ℝ)) i = i := by
   have hN : (N : ℝ) = 0 ∨ (N : ℝ) ≠ 0 := by tauto
   simp only [CountKernel.expect, wf_apply, wfRow]
-  rw [sum_fin_eq_range (fun j => binomRow N ((i : ℝ) / N) j * j), sum_binomRow_mul]
+  rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i : ℝ) / N) j * j) _), sum_binomRow_mul]
   rcases Nat.eq_zero_or_pos N with h0 | h0
   · have : (i : ℕ) = 0 := by omega
     simp [h0, this]
@@ -106,7 +102,8 @@ theorem wf_expect_sq (N : ℕ) (i : Fin (N + 1)) :
     (wf N).expect (fun j => (j : ℝ) * j) i =
       N * ((i : ℝ) / N) * (1 - (i : ℝ) / N) + (i : ℝ) ^ 2 := by
   simp only [CountKernel.expect, wf_apply, wfRow]
-  rw [sum_fin_eq_range (fun j => binomRow N ((i : ℝ) / N) j * (j * j)), sum_binomRow_mul_mul]
+  rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i : ℝ) / N) j * (j * j)) _),
+      sum_binomRow_mul_mul]
   rcases Nat.eq_zero_or_pos N with h0 | h0
   · have : (i : ℕ) = 0 := by omega
     simp [h0, this]

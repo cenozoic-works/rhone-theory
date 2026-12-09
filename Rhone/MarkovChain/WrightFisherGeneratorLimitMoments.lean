@@ -190,7 +190,8 @@ theorem freq_mem_Icc {N : ℕ} (hN : 1 ≤ N) (i : Fin (N + 1)) :
 theorem wf_expect_freq_sub {N : ℕ} (hN : 1 ≤ N) (i : Fin (N + 1)) :
     (wf N).expect (fun j => (j : ℝ) / N - (i : ℝ) / N) i = 0 := by
   simp only [CountKernel.expect, wf_apply, wfRow]
-  rw [sum_fin_eq_range (fun j => binomRow N ((i : ℝ) / N) j * ((j : ℝ) / N - (i : ℝ) / N))]
+  rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i : ℝ) / N) j * ((j : ℝ) / N - (i : ℝ)
+      / N)) _)]
   have h := sum_binomRow_freq_sub_pow hN ((i : ℝ) / N) 1
   simp only [pow_one] at h
   rw [h, sum_binomRow_central, zero_div]
@@ -200,8 +201,8 @@ theorem wf_expect_freq_sub_sq {N : ℕ} (hN : 1 ≤ N) (i : Fin (N + 1)) :
       (i : ℝ) / N * (1 - (i : ℝ) / N) / N := by
   have hN0 : (N : ℝ) ≠ 0 := by positivity
   simp only [CountKernel.expect, wf_apply, wfRow]
-  rw [sum_fin_eq_range
-    (fun j => binomRow N ((i : ℝ) / N) j * ((j : ℝ) / N - (i : ℝ) / N) ^ 2),
+  rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i : ℝ) / N) j * ((j : ℝ) / N - (i : ℝ)
+      / N) ^ 2) _),
     sum_binomRow_freq_sub_pow hN, sum_binomRow_central_sq]
   field_simp
 
@@ -210,8 +211,8 @@ theorem wf_expect_freq_sub_cube {N : ℕ} (hN : 1 ≤ N) (i : Fin (N + 1)) :
       (i : ℝ) / N * (1 - (i : ℝ) / N) * (1 - 2 * ((i : ℝ) / N)) / (N : ℝ) ^ 2 := by
   have hN0 : (N : ℝ) ≠ 0 := by positivity
   simp only [CountKernel.expect, wf_apply, wfRow]
-  rw [sum_fin_eq_range
-    (fun j => binomRow N ((i : ℝ) / N) j * ((j : ℝ) / N - (i : ℝ) / N) ^ 3),
+  rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i : ℝ) / N) j * ((j : ℝ) / N - (i : ℝ)
+      / N) ^ 3) _),
     sum_binomRow_freq_sub_pow hN, sum_binomRow_central_cube]
   field_simp
 
@@ -221,24 +222,24 @@ theorem wf_expect_freq_sub_pow_four {N : ℕ} (hN : 1 ≤ N) (i : Fin (N + 1)) :
         * (1 + 3 * ((N : ℝ) - 2) * ((i : ℝ) / N) * (1 - (i : ℝ) / N)) / (N : ℝ) ^ 3 := by
   have hN0 : (N : ℝ) ≠ 0 := by positivity
   simp only [CountKernel.expect, wf_apply, wfRow]
-  rw [sum_fin_eq_range
-    (fun j => binomRow N ((i : ℝ) / N) j * ((j : ℝ) / N - (i : ℝ) / N) ^ 4),
+  rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i : ℝ) / N) j * ((j : ℝ) / N - (i : ℝ)
+      / N) ^ 4) _),
     sum_binomRow_freq_sub_pow hN, sum_binomRow_central_pow_four]
   field_simp
 
 theorem wf_expect_freq_sub_pow_four_le {N : ℕ} (hN : 1 ≤ N) (i : Fin (N + 1)) :
     (wf N).expect (fun j => ((j : ℝ) / N - (i : ℝ) / N) ^ 4) i ≤ 3 / (16 * (N : ℝ) ^ 2) := by
   simp only [CountKernel.expect, wf_apply, wfRow]
-  rw [sum_fin_eq_range
-    (fun j => binomRow N ((i : ℝ) / N) j * ((j : ℝ) / N - (i : ℝ) / N) ^ 4)]
+  rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i : ℝ) / N) j * ((j : ℝ) / N - (i : ℝ)
+      / N) ^ 4) _)]
   exact sum_binomRow_freq_sub_pow_four_le hN (freq_mem_Icc hN i).1 (freq_mem_Icc hN i).2
 
 theorem wf_expect_abs_freq_sub_cube_le {N : ℕ} (hN : 1 ≤ N) (i : Fin (N + 1)) :
     (wf N).expect (fun j => |(j : ℝ) / N - (i : ℝ) / N| ^ 3) i ≤
       7 / (32 * (N * √(N : ℝ))) := by
   simp only [CountKernel.expect, wf_apply, wfRow]
-  rw [sum_fin_eq_range
-    (fun j => binomRow N ((i : ℝ) / N) j * |(j : ℝ) / N - (i : ℝ) / N| ^ 3)]
+  rw [(Fin.sum_univ_eq_sum_range (fun j => binomRow N ((i : ℝ) / N) j * |(j : ℝ) / N - (i : ℝ)
+      / N| ^ 3) _)]
   exact sum_binomRow_abs_freq_sub_cube_le hN (freq_mem_Icc hN i).1 (freq_mem_Icc hN i).2
 
 end Rhone.MarkovChain

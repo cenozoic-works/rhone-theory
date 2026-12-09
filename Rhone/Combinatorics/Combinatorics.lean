@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.Combinatorics.Enumerative.Stirling
-public import Mathlib.NumberTheory.Harmonic.Defs
+public import Mathlib.NumberTheory.Harmonic.Int
 public import Mathlib.RingTheory.Polynomial.Pochhammer
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Tactic.FieldSimp
@@ -100,11 +100,6 @@ theorem harmonic_eq_sum_Icc_inv (n : ℕ) : harmonic n = ∑ i ∈ Icc 1 n, (1 :
     rw [harmonic_succ, ih, Finset.sum_Icc_succ_top (by omega)]
     push_cast
     simp [one_div]
-
-theorem zero_lt_harmonic {n : ℕ} (hn : n ≠ 0) : 0 < harmonic n := by
-  unfold harmonic
-  exact Finset.sum_pos (fun i _ => inv_pos.2 (by exact_mod_cast Nat.succ_pos i))
-    (Finset.nonempty_range_iff.2 hn)
 
 theorem sum_Icc_sub (c : ℚ) (m : ℕ) :
     ∑ i ∈ Icc 1 m, (c - i) = m * c - m * (m + 1) / 2 := by

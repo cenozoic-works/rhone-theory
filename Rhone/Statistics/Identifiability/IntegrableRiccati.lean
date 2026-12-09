@@ -26,7 +26,7 @@ theorem ac_inv_of_positive_lower_bound {f : ℝ → ℝ} {a b c : ℝ}
   have hdiff : ContDiffOn ℝ 1 (fun x : ℝ => x⁻¹) (Icc c C) :=
     contDiffOn_id.inv (fun x hx => ne_of_gt (hc.trans_le hx.1))
   obtain ⟨K, hK⟩ := hdiff.exists_lipschitzOnWith (by decide) (convex_Icc _ _) isCompact_Icc
-  apply ac_comp_lipschitzOn f (fun x : ℝ => x⁻¹) (Icc c C) hf hK
+  apply hK.comp_absolutelyContinuousOnInterval ?_ hf
   intro t ht
   exact ⟨hlower t ht, (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hC t ht)⟩
 
@@ -35,9 +35,9 @@ theorem ac_safe_quotient {f g : ℝ → ℝ} {a b : ℝ}
     (hg : AbsolutelyContinuousOnInterval g a b) :
     AbsolutelyContinuousOnInterval (fun t => f t / max (g t) (1 / 2)) a b := by
   have hm : AbsolutelyContinuousOnInterval (fun t => max (g t) (1 / 2)) a b := by
-    exact ac_comp_lipschitzOn g (fun x : ℝ => max x (1 / 2)) univ hg
-      ((LipschitzWith.id.max (LipschitzWith.const (1 / 2))).lipschitzOnWith)
-      (fun _ _ => mem_univ _)
+    exact LipschitzOnWith.comp_absolutelyContinuousOnInterval
+      (LipschitzWith.id.max (LipschitzWith.const (1 / 2))).lipschitzOnWith
+      (fun t _ => mem_univ (g t)) hg
   simpa only [div_eq_mul_inv, Pi.mul_apply] using
     hf.fun_mul (ac_inv_of_positive_lower_bound hm (by norm_num : (0 : ℝ) < 1 / 2)
       (fun t _ => le_max_right (g t) (1 / 2)))

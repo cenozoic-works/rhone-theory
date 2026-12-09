@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.InfiniteEwens.Challenge",
+  "solution_module": "Palomar.InfiniteEwens.Solution",
+  "theorem_names": [
+    "Rhone.Coalescent.ewensPartitionLaw_unique",
+    "Rhone.Coalescent.ewensPartitionLaw_sampling",
+    "Rhone.Coalescent.infiniteEwensLaw_existsUnique"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -5,7 +5,8 @@ Authors: Cenozoic Works
 -/
 module
 
-public import ADR11.Coalescent.Factorization
+public import Rhone.External.ADR11.Coalescent.Factorization
+public import Rhone.External.ADR11.Trees.Hierarchy
 public import Rhone.Coalescent.KingmanForestPartitionMerges
 
 /-!
@@ -15,9 +16,9 @@ Uses `lean4-adr11` by The-Anh Vu-Le. -/
 
 @[expose] public section
 
-namespace Rhone.Coalescent.External.ADR11
+namespace Rhone.Coalescent.KingmanForest
 
-open Finset _root_.ADR11
+open Finset Rhone.ADR11
 
 variable {L : Type*} [Fintype L] [DecidableEq L]
 
@@ -41,8 +42,8 @@ theorem sum_jumpMatrix_roots_eq_partitionJump {F : Finset (Finset L)} (hF : IsFo
     simp_rw [jumpMatrix_apply_of_isForest hk]
     rw [← sum_filter, sum_const, nsmul_eq_mul]
     have hf : (univ.filter (fun G : Finset (Finset L) => roots G = σ.parts)).filter
-        (fun G => G ∈ _root_.ADR11.merges F) =
-        (_root_.ADR11.merges F).filter (fun G => roots G = σ.parts) := by
+        (fun G => G ∈ Rhone.ADR11.merges F) =
+        (Rhone.ADR11.merges F).filter (fun G => roots G = σ.parts) := by
       ext G
       simp [and_comm]
     rw [hf, card_merges_filter_roots hF hπ]
@@ -55,4 +56,4 @@ theorem sum_jumpMatrix_roots_eq_partitionJump {F : Finset (Finset L)} (hF : IsFo
       rw [← hπ, coalRate_cast_eq_choose]
       by_cases hσ : σ ∈ Rhone.Coalescent.merges π <;> simp [hσ, one_div]
 
-end Rhone.Coalescent.External.ADR11
+end Rhone.Coalescent.KingmanForest

@@ -35,9 +35,4 @@ def quadraticBound (R : Rat) (m : Nat) : Rat := R ^ 2 * quadraticCoefficient m
 
 def clippedQuadraticBound (R : Rat) (m : Nat) : Rat := min 1 (quadraticBound R m)
 
-def reportValues (N : Nat) (R : Rat) : Array Rat :=
-  let m := N - 1
-  #[doubleBound R m, quadraticCoefficient m, quadraticBound R m,
-    clippedQuadraticBound R m]
-
 end Rhone.Computation.SmcPrimeTv

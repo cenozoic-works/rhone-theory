@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.TwoTimeWFSelectionCompleteness.Challenge",
+  "solution_module": "Palomar.TwoTimeWFSelectionCompleteness.Solution",
+  "theorem_names": [
+    "Rhone.Statistics.SelectionInference.TwoTimeTests.twoTime_mispolarization_robust_interior",
+    "Rhone.Statistics.SelectionInference.TwoTimeTests.twoTime_mispolarization_bias_top",
+    "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.wf_twoTimeTest_zero_neutral",
+    "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.wf_twoTimeTest_neg_selected",
+    "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.wf_twoTimeTest_pos_neg_selected",
+    "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.twoTime_linear_tests_complete_all_n2",
+    "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.folded_twoTime_no_test_le_three",
+    "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.folded_twoTime_explicit_test_n1_four",
+    "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.twoTimeTest2_inbred_shift_neutral"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

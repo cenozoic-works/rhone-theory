@@ -5,7 +5,6 @@ Authors: Cenozoic Works
 -/
 module
 
-public import Rhone.Combinatorics.External.ADR11Counts
 public import Rhone.Combinatorics.KingmanHistories
 public import Rhone.Combinatorics.KingmanShapes
 public import Rhone.Combinatorics.KingmanHistoryTopology
@@ -30,8 +29,9 @@ public import Rhone.Combinatorics.Combinatorics
 public import Rhone.Combinatorics.CycleIndex
 public import Rhone.Combinatorics.PartitionInsertion
 public import Rhone.Combinatorics.FinitePairSums
-public import Rhone.Combinatorics.StirlingSecond
 public import Rhone.Combinatorics.StirlingSetPartitions
 public import Rhone.Combinatorics.Pedigree
+public import Rhone.Combinatorics.ThreeSlotParentProfile
+public import Rhone.Combinatorics.CanningsHaplotypeCouplings
 
 /-! # Combinatorics: partitions, counting, tree and history enumeration -/

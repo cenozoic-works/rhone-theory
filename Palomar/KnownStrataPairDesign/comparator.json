@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.KnownStrataPairDesign.Challenge",
+  "challenge_module": "Palomar.KnownStrataPairDesign.Challenge",
   "solution_module": "Palomar.KnownStrataPairDesign.Solution",
   "theorem_names": [
     "Rhone.Palomar.KnownStrataPairDesign.pair_generator_eq_projected",

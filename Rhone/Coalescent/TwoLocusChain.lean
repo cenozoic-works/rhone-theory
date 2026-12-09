@@ -8,7 +8,7 @@ public import Rhone.Coalescent.TwoLocusGenealogy.Kernel
 public import Rhone.MarkovChain.Trajectory
 public import Rhone.MarkovChain.RateChain
 
-/-! # The two-locus ancestral chain as an instance of the Core chain definitions -/
+/-! # The two-locus ancestral chain as an instance of the chain definitions -/
 
 @[expose] public section
 namespace Rhone.Coalescent

@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Palomar.EvolutionaryStatMechAndSchnakenberg.Challenge",
+  "solution_module": "Palomar.EvolutionaryStatMechAndSchnakenberg.Solution",
+  "theorem_names": [
+    "Rhone.Statistics.EvolutionaryStatMech.moranFixProb_ratio",
+    "Rhone.Statistics.EvolutionaryStatMech.kimuraFixProb_ratio",
+    "Rhone.Statistics.EvolutionaryStatMech.sellaHirsh_detailed_balance",
+    "Rhone.Statistics.EvolutionaryStatMech.sellaHirsh_stationary",
+    "Rhone.Statistics.EvolutionaryStatMech.freeFitness_boltzmann",
+    "Rhone.Statistics.EvolutionaryStatMech.freeFitness_gap_eq_kl_div",
+    "Rhone.Statistics.EvolutionaryStatMech.sellaHirsh_freeFitness_unique_maximizer",
+    "Rhone.Statistics.EvolutionaryStatMech.schnakenbergRate_nonneg",
+    "Rhone.Statistics.EvolutionaryStatMech.schnakenbergRate_pos_of_flux_ne",
+    "Rhone.Statistics.EvolutionaryStatMech.hasDerivAt_freeFitness_eq_schnakenberg",
+    "Rhone.Statistics.EvolutionaryStatMech.hasDerivAt_freeFitness_nonneg",
+    "Rhone.Statistics.EvolutionaryStatMech.hasDerivAt_freeFitness_pos_of_irreducible",
+    "Rhone.Statistics.EvolutionaryStatMech.path_detailed_fluctuation",
+    "Rhone.Statistics.EvolutionaryStatMech.mustonenLassig_fluctuation_theorem",
+    "Rhone.Statistics.EvolutionaryStatMech.mustonenLassig_second_law",
+    "Rhone.Statistics.EvolutionaryStatMech.mustonenLassig_strict_pos_of_irreversible",
+    "Rhone.Statistics.EvolutionaryStatMech.meanTotalEvoEntropyProd_eq_pathKL",
+    "Rhone.Statistics.EvolutionaryStatMech.meanTotalEvoEntropyProd_eq_delta_entropy_add_flux",
+    "Rhone.Statistics.EvolutionaryStatMech.mustonenLassig_entropy_plus_flux_nonneg"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

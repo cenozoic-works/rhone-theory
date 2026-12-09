@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Palomar.HouseOfCardsPhaseTransition.Challenge",
+  "solution_module": "Palomar.HouseOfCardsPhaseTransition.Solution",
+  "theorem_names": [
+    "Rhone.MarkovChain.HouseOfCards.equilibrium_stationary",
+    "Rhone.MarkovChain.HouseOfCards.stationary_second_moment_bounds",
+    "Rhone.MarkovChain.HouseOfCards.tendsto_optimumMass_of_scaled_inverseEffectSecondMoment",
+    "Rhone.MarkovChain.HouseOfCards.exists_stationary_optimum_pos_iff",
+    "Rhone.MarkovChain.HouseOfCards.tendsto_optimumMass_geometric_subcritical",
+    "Rhone.MarkovChain.HouseOfCards.tendsto_optimumMass_geometric_critical",
+    "Rhone.MarkovChain.HouseOfCards.tendsto_optimumMass_geometric_supercritical",
+    "Rhone.MarkovChain.HouseOfCards.effectFace_rate_ge_optimum_iff",
+    "Rhone.MarkovChain.HouseOfCards.exists_full_iterate_l1_bound_of_optimum_pos",
+    "Rhone.MarkovChain.HouseOfCards.mutationSelection_iterate_eq_optimumEffectPower",
+    "Rhone.MarkovChain.exists_optimumEffect_normalized_power_l1_le",
+    "Rhone.Palomar.HouseOfCardsPhaseTransition.tendsto_census_stationary_frequency",
+    "Rhone.Palomar.HouseOfCardsPhaseTransition.existsUnique_census_quasiStationary",
+    "Rhone.Palomar.HouseOfCardsPhaseTransition.tendsto_census_quasiStationary_frequency",
+    "Rhone.Palomar.HouseOfCardsPhaseTransition.tendsto_census_quasiStationary_effect_frequency",
+    "Rhone.Palomar.HouseOfCardsPhaseTransition.census_subcritical_survival_envelope_and_limit",
+    "Rhone.Palomar.HouseOfCardsPhaseTransition.census_subcritical_quasiStationary_poissonQSD_limit",
+    "Rhone.Palomar.HouseOfCardsPhaseTransition.exists_critical_census_quasiStationary_envelopes",
+    "Rhone.Palomar.HouseOfCardsPhaseTransition.exists_critical_census_quasiStationary_survival_lower_envelope",
+    "Rhone.MarkovChain.GaussianHouseOfCards.gaussian_hoc_normalizer_exists_unique",
+    "Rhone.MarkovChain.GaussianHouseOfCards.gaussian_hoc_stationary_law",
+    "Rhone.MarkovChain.GaussianHouseOfCards.gaussian_hoc_mean_zero",
+    "Rhone.MarkovChain.GaussianHouseOfCards.gaussian_hoc_joint_rare_mutation_small_effect_limit",
+    "Rhone.MarkovChain.DiploidMarginalSelection.diploidGaussianViability_marginal_error",
+    "Rhone.MarkovChain.DiploidMarginalSelection.diploidGaussianViability_relative_cost_error",
+    "Rhone.MarkovChain.DiploidMarginalSelection.diploidGaussianLifecycleUpdate_diagonal_covariance"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

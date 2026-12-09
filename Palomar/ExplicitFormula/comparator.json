@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.ExplicitFormula.Challenge",
+  "challenge_module": "Palomar.ExplicitFormula.Challenge",
   "solution_module": "Palomar.ExplicitFormula.Solution",
   "theorem_names": [
     "Rhone.Palomar.ExplicitFormula.q_eq_qExplicit",

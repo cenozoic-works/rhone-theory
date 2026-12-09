@@ -17,12 +17,6 @@ open Set Filter MeasureTheory
 open scoped BigOperators Topology NNReal
 namespace Rhone.Statistics.Identifiability
 
-theorem ac_comp_lipschitz {E F : Type*} [PseudoMetricSpace E] [PseudoMetricSpace F]
-    {f : ℝ → E} {g : E → F} {a b : ℝ} {K : ℝ≥0}
-    (hf : AbsolutelyContinuousOnInterval f a b) (hg : LipschitzWith K g) :
-    AbsolutelyContinuousOnInterval (fun t => g (f t)) a b :=
-  hg.comp_absolutelyContinuousOnInterval hf
-
 theorem ac_finset_sum {ι : Type*} (s : Finset ι) {f : ι → ℝ → ℝ} {a b : ℝ}
     (hf : ∀ i ∈ s, AbsolutelyContinuousOnInterval (f i) a b) :
     AbsolutelyContinuousOnInterval (fun t => ∑ i ∈ s, f i t) a b := by
@@ -39,7 +33,7 @@ theorem ac_sq_min_zero {f : ℝ → ℝ} {a b : ℝ}
     (hf : AbsolutelyContinuousOnInterval f a b) :
     AbsolutelyContinuousOnInterval (fun t => (min (f t) 0)^2) a b := by
   have hm : AbsolutelyContinuousOnInterval (fun t => min (f t) 0) a b :=
-    ac_comp_lipschitz (g := fun x : ℝ => min x 0) hf (LipschitzWith.id.min_const 0)
+    (LipschitzWith.id.min_const 0).comp_absolutelyContinuousOnInterval hf
   simpa only [pow_two] using hm.fun_mul hm
 
 variable {ι : Type*} [Fintype ι]
@@ -47,8 +41,8 @@ variable {ι : Type*} [Fintype ι]
 theorem ac_coordinate {v : ℝ → ι → ℝ} {a b : ℝ}
     (hv : AbsolutelyContinuousOnInterval v a b) (i : ι) :
     AbsolutelyContinuousOnInterval (fun t => v t i) a b :=
-  ac_comp_lipschitz (g := fun x : ι → ℝ => x i) hv (ContinuousLinearMap.proj (R := ℝ) (φ := fun _
-    : ι => ℝ) i).lipschitzWith
+  LipschitzWith.comp_absolutelyContinuousOnInterval
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => ℝ) i).lipschitzWith hv
 
 theorem metzler_energy_coefficient_locallyIntegrable {Q : ℝ → ι → ι → ℝ}
     (hQ : ∀ i j, LocallyIntegrable (fun t => Q t i j) volume) :

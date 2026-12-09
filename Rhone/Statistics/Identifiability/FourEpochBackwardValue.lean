@@ -70,9 +70,8 @@ noncomputable def matrixEntry (i j : State) : Matrix State State ℝ →L[ℝ] �
 theorem exp_remaining_entry_ac {lam r k : ℝ} (hlam : 0 ≤ lam) (hr : 0 ≤ r) (hk : 0 ≤ k)
     (a b s t : ℝ) (i j : State) : AbsolutelyContinuousOnInterval
       (fun x => NormedSpace.exp (remaining a b x • B lam r k) i j) s t := by
-  exact ac_comp_lipschitz (E := Matrix State State ℝ) (F := ℝ)
-    (f := fun x => NormedSpace.exp (remaining a b x • B lam r k))
-    (g := matrixEntry i j) (exp_remaining_ac hlam hr hk a b s t) (matrixEntry i j).lipschitzWith
+  exact (matrixEntry i j).lipschitzWith.comp_absolutelyContinuousOnInterval
+    (exp_remaining_ac hlam hr hk a b s t)
 
 theorem ac_mulVec {A : ℝ → Matrix State State ℝ} {v : ℝ → State → ℝ} {a b : ℝ}
     (hA : ∀ i j, AbsolutelyContinuousOnInterval (fun t => A t i j) a b)

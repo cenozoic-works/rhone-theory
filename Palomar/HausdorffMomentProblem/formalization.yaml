@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Hausdorff moment theorem on the unit interval"
+  description: "This entry formalizes the sufficiency and uniqueness parts of Hausdorff's moment theorem: every completely monotone real sequence, that is, every sequence m with (−1)^j Δ^j m(n) ≥ 0 for all j and n, where Δ is the forward difference, is the sequence of power moments of exactly one finite Borel measure on ℝ concentrated on [0, 1]. It also proves that two finite Borel measures concentrated on [0, 1] with the same power moments are equal, and that a finite measure on [0, ∞] × [0, ∞] is determined by its joint exponential moments ∫ e^(−ms) e^(−nt) for natural numbers m and n. The necessity direction (the moments of a measure on [0, 1] are completely monotone) is not part of this entry."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CA", "math.FA", "math.PR"]
+  msc2020: ["44A60", "28A25", "60E10"]
+
+sources:
+  - title: "Summationsmethoden und Momentfolgen. I"
+    authors: ["Felix Hausdorff"]
+    id: "doi:10.1007/BF01378337"
+    location: "Mathematische Zeitschrift 9 (1921), pp. 74–109: the characterization of moment sequences on [0, 1] by complete monotonicity"
+    relationship: formalizes
+    note: "The original source of the theorem that a real sequence is the moment sequence of a nonnegative measure on [0, 1] if and only if it is completely monotone, and that the measure is then unique. hausdorff_moment_existsUnique formalizes the direction from complete monotonicity to a unique representing measure, with the measure written as a finite Borel measure on ℝ rather than through a monotone function and a Stieltjes integral; eq_of_moments_eq is the uniqueness statement for arbitrary finite measures on [0, 1]. The converse direction is not formalized. The theorem number within the paper was not rechecked against the printed text and is not given. The Lean proof uses Bernstein polynomials, the Weierstrass approximation theorem, and the Riesz–Markov–Kakutani theorem, and is not a transcription of Hausdorff's proof."
+  - title: "formal-papers (PaperLib)"
+    authors: ["Google DeepMind"]
+    type: other
+    id: "https://github.com/google-deepmind/formal-papers/tree/e40841e338ca701766205118b02a9f4339ceef94"
+    location: "PaperLib/Analysis/CompletelyMonotone/HausdorffMoment.lean: TauCeti.hausdorff_moment, TauCeti.hausdorff_moment_existsUnique, TauCeti.RepresentsHausdorffMoment.unique (file first committed 2026-12-04)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "An independent formalization of Hausdorff's moment theorem in both directions, for finite Borel measures on unitInterval, with uniqueness. It contains hausdorff_moment_existsUnique and eq_of_moments_eq of this entry up to the change from measures on ℝ concentrated on [0, 1] to measures on unitInterval."
+  - title: "TauCeti"
+    authors: ["TauCeti contributors"]
+    type: other
+    id: "https://github.com/TauCetiProject/TauCeti/tree/f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+    location: "TauCeti/Probability/Moments/CompactDeterminacy.lean: MeasureTheory.Measure.ext_of_forall_integral_pow_eq_of_support, MeasureTheory.Measure.ext_of_forall_integral_monomial_eq_of_support (file first committed 2026-07-27)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "Two finite Borel measures on ℝ concentrated on a common compact set with the same power moments are equal, and the multivariate analogue. This contains eq_of_moments_eq of this entry (the case K = [0, 1]). Independent formalization."
+  - title: "csd-lean4"
+    authors: ["zblore"]
+    type: other
+    id: "https://github.com/zblore/csd-lean4/tree/26e76d1d2304afca46f1cb1b3c61d150eefa8e7b"
+    location: "CsdLean4/Mathlib/MeasureTheory/MomentDeterminacy.lean: ext_of_forall_integral_pow_eq (file first committed 2026-08-23)"
+    license: "Apache-2.0"
+    relationship: other
+    note: "Two finite Borel measures on a compact interval [a, b], as measures on the subtype, with the same power moments are equal: the uniqueness statement eq_of_moments_eq in another form. Independent formalization."
+  - title: "Mathlib"
+    authors: ["The Mathlib Community"]
+    type: other
+    id: "https://github.com/leanprover-community/mathlib4/tree/c55e6e786f49471c72fbddbec5415808896aec1e"
+    location: "Mathlib/Algebra/Group/ForwardDiff.lean; Mathlib/RingTheory/Polynomial/Bernstein.lean; Mathlib/Topology/ContinuousMap/Weierstrass.lean; Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean"
+    license: "Apache-2.0"
+    relationship: background
+    note: "Supplies iterated forward differences, Bernstein polynomials, the Weierstrass approximation theorem, and the Riesz–Markov–Kakutani representation theorem used in the proof. Mathlib has no Hausdorff moment theorem at this commit."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+  - id: "https://github.com/zblore/csd-lean4"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+
+status:
+  scope: "Objects. Δ is Mathlib's forward difference with step 1, Δm(n) = m(n + 1) − m(n), and Δ^j is its j-th iterate. A finite Borel measure μ on ℝ is concentrated on [0, 1] when μ([0, 1]ᶜ) = 0; its n-th moment is the Bochner integral of x^n. expNeg(t) = e^(−t) for t in [0, ∞], with expNeg(∞) = 0, defined through the extended reals. Theorem hausdorff_moment_existsUnique: for every m : ℕ → ℝ with 0 ≤ (−1)^j Δ^j m(n) for all natural numbers j and n, there is exactly one measure μ on ℝ that is finite, concentrated on [0, 1], and satisfies m(n) = ∫ x^n dμ for every n. Theorem eq_of_moments_eq: two finite Borel measures on ℝ concentrated on [0, 1] whose n-th moments agree for every n are equal. Theorem eq_of_lintegral_expNeg_pow_eq: if μ and ν are Borel measures on [0, ∞] × [0, ∞], μ is finite, and the lower Lebesgue integrals of expNeg(s)^m expNeg(t)^n under μ and ν agree for all natural numbers m and n, then μ = ν; finiteness of ν follows from the case m = n = 0. Not covered: the necessity direction of Hausdorff's theorem (moments of a finite measure on [0, 1] are completely monotone); the representation of sequences of bounded variation by signed measures (Part II of Hausdorff's paper); the Hamburger and Stieltjes moment problems; Hausdorff moment problems on [0, 1]^d; and the Bernstein–Widder theorem for completely monotone functions."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Hausdorff writes the representing measure as a nondecreasing function and the moments as Stieltjes integrals; here it is a finite Borel measure on ℝ with no mass outside [0, 1], and the moments are Bochner integrals. Complete monotonicity is expressed with iterated forward differences multiplied by (−1)^j, which is equivalent to the usual alternating binomial sums. Uniqueness in hausdorff_moment_existsUnique is among finite measures on ℝ concentrated on [0, 1]; without the support condition the Bochner moments would not determine the measure, because they are 0 for non-integrable integrands. Only the direction from complete monotonicity to a representing measure is stated. The two-dimensional exponential-moment statement is an application of moment determinacy on the square, stated with lower Lebesgue integrals on [0, ∞] × [0, ∞] and the convention e^(−∞) = 0; it is not from Hausdorff's paper."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Analysis.HausdorffMoment"
+  statements:
+    - source: "Hausdorff 1921, Part I (sufficiency and uniqueness)"
+      lean: "Rhone.Analysis.HausdorffMoment.hausdorff_moment_existsUnique"
+      module: "Rhone.Analysis.HausdorffMoment"
+      status: "proved"
+    - source: "Hausdorff 1921, Part I (uniqueness)"
+      lean: "Rhone.Analysis.HausdorffMoment.eq_of_moments_eq"
+      module: "Rhone.Analysis.HausdorffMoment"
+      status: "proved"
+    - source: "Two-dimensional exponential-moment determinacy (no single published source)"
+      lean: "Rhone.Probability.ExpNegMoment.eq_of_lintegral_expNeg_pow_eq"
+      module: "Rhone.Probability.ExpNegMomentUnique"
+      status: "proved"

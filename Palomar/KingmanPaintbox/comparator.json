@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Palomar.KingmanPaintbox.Challenge",
+  "solution_module": "Palomar.KingmanPaintbox.Solution",
+  "theorem_names": [
+    "Rhone.Coalescent.ExchangeablePartition.kingman_ranked_paintbox_existsUnique_of_finite"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

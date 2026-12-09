@@ -37,20 +37,18 @@ noncomputable def thBuπ : GenericField.L SymbolicFrequencies.Kpi :=
 noncomputable def rhoUπ : GenericField.L SymbolicFrequencies.Kpi := algebraMap
     (GenericField.Fuv SymbolicFrequencies.Kpi) (GenericField.L SymbolicFrequencies.Kpi) rhoMπ
 
-theorem C_two_Pπ :
-    (C (2 : GenericField.Fuv SymbolicFrequencies.Kpi) : GenericField.P SymbolicFrequencies.Kpi) =
-    2 := map_ofNat Polynomial.C 2
-
 theorem tAUπ_eq : tAUπ = 2 *
     (C (2 : GenericField.Fuv SymbolicFrequencies.Kpi)⁻¹ *
     (X + C (GenericField.vv SymbolicFrequencies.Kpi))) := by
-  rw [tAUπ, ← C_two_Pπ, ← mul_assoc, ← map_mul]
+  rw [tAUπ, ← (map_ofNat (Polynomial.C : GenericField.Fuv SymbolicFrequencies.Kpi →+*
+      GenericField.P SymbolicFrequencies.Kpi) 2), ← mul_assoc, ← map_mul]
   norm_num
 
 theorem tBUπ_eq : tBUπ = 2 *
     (C (2 : GenericField.Fuv SymbolicFrequencies.Kpi)⁻¹ *
     (X - C (GenericField.vv SymbolicFrequencies.Kpi))) := by
-  rw [tBUπ, ← C_two_Pπ, ← mul_assoc, ← map_mul]
+  rw [tBUπ, ← (map_ofNat (Polynomial.C : GenericField.Fuv SymbolicFrequencies.Kpi →+*
+      GenericField.P SymbolicFrequencies.Kpi) 2), ← mul_assoc, ← map_mul]
   norm_num
 
 @[simp] theorem algebraMap_tAUπ :

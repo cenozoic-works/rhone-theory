@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Travelling waves of the Fisher–KPP equation: existence at every speed c ≥ 2√(rD), the speed bound, and the Ablowitz–Zeppetella front"
+  description: "This entry formalizes the travelling-wave theory of the one-dimensional Fisher–KPP equation u_t = D u_xx + r u(1 − u) with D > 0 and r > 0, with classical pointwise derivatives. A function u(x, t) = U(x − ct) solves the equation exactly when U solves the wave equation D U'' + c U' + r U(1 − U) = 0. For every speed c ≥ 2√(Dr) there is a solution U of the wave equation with 0 < U < 1, U' < 0 everywhere, U → 1 at −∞, and U → 0 at +∞, and the corresponding u(x − ct) is a travelling front of the equation. Conversely, every twice-differentiable solution of the wave equation with speed v that is eventually positive and tends to 0 at +∞ satisfies v² ≥ 4Dr, so no such front exists for 0 ≤ c < 2√(rD). Finally, for D = r = 1 the function (1 + exp((x − 5t/√6)/√6))^(−2) found by Ablowitz and Zeppetella is a front of speed 5/√6 with values in (0, 1)."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP", "math.CA", "q-bio.PE"]
+  msc2020: ["35C07", "35K57", "34C37", "92D25"]
+
+sources:
+  - title: "The wave of advance of advantageous genes"
+    authors: ["R. A. Fisher"]
+    id: "doi:10.1111/j.1469-1809.1937.tb02153.x"
+    location: "Annals of Eugenics 7(4):355-369, 1937"
+    relationship: formalizes
+    note: "Introduces the equation u_t = D u_xx + r u(1 − u) for the spread of an advantageous allele in one dimension, reduces travelling waves to the wave equation D U'' + c U' + r U(1 − U) = 0, and identifies 2√(rD) as the least speed of a wave of advance. traveling_wave_pde_iff_ode formalizes the reduction; squared_speed_bound and no_positive_tail_below_critical_speed formalize the speed threshold; exists_fisherKpp_travelingWave and exists_fisherKpp_pde_travelingWave formalize the existence of monotone fronts at every speed at or above the threshold. Fisher's argument is largely heuristic; the Lean proofs were written in this project and do not follow it."
+  - title: "Étude de l'équation de la diffusion avec croissance de la quantité de matière et son application à un problème biologique"
+    authors: ["A. N. Kolmogorov", "I. G. Petrovsky", "N. S. Piskunov"]
+    location: "Bulletin de l'Université d'État à Moscou, Série Internationale, Section A, Mathématiques et Mécanique 1(6):1-25, 1937"
+    relationship: formalizes
+    note: "Treats the same equation for a general nonlinearity of KPP type and gives the first rigorous phase-plane analysis of its monotone travelling fronts and of the minimal speed 2√(f'(0)D). The existence and speed-bound theorems of this entry are the case f(u) = r u(1 − u). The main theorem of the paper, convergence of solutions with step initial data to the front of minimal speed, is not formalized here."
+  - title: "Nonlinear diffusion in population genetics, combustion, and nerve pulse propagation"
+    authors: ["D. G. Aronson", "H. F. Weinberger"]
+    id: "doi:10.1007/BFb0070595"
+    location: "Partial Differential Equations and Related Topics, Lecture Notes in Mathematics 446, Springer, 1975, pp. 5-49"
+    relationship: background
+    note: "Context only. A standard modern account of travelling waves of reaction-diffusion equations of this type: for a nonlinearity of Fisher–KPP type a monotone front of speed c exists exactly when c is at least the minimal speed. The two halves of that statement, for f(u) = r u(1 − u), are exists_fisherKpp_travelingWave and squared_speed_bound; the general nonlinearity and the stability results of the paper are not formalized."
+  - title: "Explicit solutions of Fisher's equation for a special wave speed"
+    authors: ["Mark J. Ablowitz", "Anthony Zeppetella"]
+    id: "doi:10.1007/BF02462380"
+    location: "Bulletin of Mathematical Biology 41(6):835-840, 1979"
+    relationship: formalizes
+    note: "Finds the closed-form front U(z) = (1 + C exp(z/√6))^(−2) of the normalized equation (D = r = 1) at the speed 5/√6. ablowitzZeppetellaWave_pde_solution formalizes it for C = 1: the function solves the equation, takes values in (0, 1), and has the limits 1 at −∞ and 0 at +∞ at every time."
+  - title: "Some Mathematical Models from Population Genetics"
+    authors: ["Alison Etheridge"]
+    id: "doi:10.1007/978-3-642-16632-7"
+    location: "Lecture Notes in Mathematics 2012, Springer, 2011, Chapter 6 (Spatial Structure), pp. 89-107"
+    relationship: background
+    note: "Context only: a textbook account of the Fisher–KPP equation and its travelling waves in population genetics. No step of any proof comes from it."
+  - title: "atlas-lean"
+    authors: ["facebookresearch"]
+    type: other
+    id: "https://github.com/facebookresearch/atlas-lean/tree/8fa1788d0d1a5673304e9b51348c29b91c2a435a"
+    location: "Domains/Biology/Dynamics/FisherKPP.lean: not_eventually_pos_of_sq_lt, not_isFront_of_sq_lt, isFront_azWave, hasDerivAt_wave_t, hasDerivAt_wave_x, hasDerivAt_wave_xx; Domains/Biology/Dynamics/FisherKPPExistence.lean: exists_isFront_of_le, exists_isFront_two_mul_sqrt; Domains/Biology/Dynamics/FisherKPPClassification.lean: not_isFront_of_lt, frontSpeeds_eq_Ici, isLeast_frontSpeeds (files first committed 2026-11-20)"
+    relationship: other
+    note: "A Lean 4 repository at the cited commit, listed so that a reader can see an overlapping formalization; nothing from it is imported or used here. It proves the nonexistence of fronts with c² < 4rD (overlapping with squared_speed_bound and no_positive_tail_below_critical_speed), the existence of a strictly decreasing front for every c ≥ 2√(rD) (overlapping with exists_fisherKpp_travelingWave), the Ablowitz–Zeppetella front for every D, r > 0 and C > 0 (more general than ablowitzZeppetellaWave_pde_solution), the derivatives of the travelling wave u(x − ct) (one direction of traveling_wave_pde_iff_ode), and the exclusion of fronts of nonpositive speed. The level of overlap is high. Its LICENSE file contains the Apache License 2.0 text preceded by an additional usage notice. Independent formalization. No order of priority is stated in either direction."
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean"
+    relationship: "independent"
+    note: "Independent formalization (Lean 4); the overlap is described under sources."
+  - id: "PALOMAR-2026-10-23-000005"
+    relationship: "other"
+    note: "Stability of planar fronts in reaction-diffusion systems (jvanwinden/PlanarFrontStability, Lean 4). It assumes a spectrally stable front and studies perturbations of it; it does not construct fronts of the Fisher–KPP equation. Nothing from it is used here."
+
+status:
+  scope: "Objects. D, r, and c are real numbers. A function u of (x, t) solves the Fisher–KPP equation with parameters D and r (IsFisherKppPdeSol D r u) if, at every point (x, t), u is differentiable in t, differentiable in x, its x-derivative is differentiable in x, and ∂u/∂t = D ∂²u/∂x² + r u(1 − u), with Mathlib's pointwise derivative deriv. A function U of one variable solves the wave equation with speed c (IsFisherKppWaveOde D r c U) if, at every point, U and U' are differentiable and D U'' + c U' + r U(1 − U) = 0. criticalSpeed D r = 2√(rD). The Ablowitz–Zeppetella profile is (1 + exp(ξ/√6))^(−2) and the Ablowitz–Zeppetella wave is that profile evaluated at x − (5/√6)t. Theorem squared_speed_bound: for D > 0, s > 0, and any real v, if p has derivative p' and p' has derivative p'' at every point, D p'' + v p' + s p(1 − p) = 0 everywhere, p is eventually positive at +∞, and p → 0 at +∞, then 4Ds ≤ v². Theorem traveling_wave_pde_iff_ode: for all real D, r, c and every U, the function (x, t) ↦ U(x − ct) solves the Fisher–KPP equation with parameters D and r if and only if U solves the wave equation with speed c. Theorem no_positive_tail_below_critical_speed: for D > 0, r > 0, and 0 ≤ c < 2√(rD), no solution of the wave equation with speed c is eventually positive at +∞ and tends to 0 there. Theorem ablowitzZeppetellaWave_pde_solution: the Ablowitz–Zeppetella wave solves the Fisher–KPP equation with D = r = 1, takes values in the open interval (0, 1) everywhere, and at every time tends to 1 as x → −∞ and to 0 as x → +∞. Theorem exists_fisherKpp_travelingWave: for D > 0, r > 0, and c ≥ 2√(Dr), there is a solution U of the wave equation with speed c such that 0 < U < 1 and U' < 0 everywhere, U → 1 at −∞, and U → 0 at +∞. Theorem exists_fisherKpp_pde_travelingWave: under the same hypotheses there is a U such that (x, t) ↦ U(x − ct) solves the Fisher–KPP equation, takes values in (0, 1), is strictly decreasing in x at every time, and at every time tends to 1 as x → −∞ and to 0 as x → +∞. Not covered: uniqueness of the front up to translation; the asymptotic behaviour of the fronts at ±∞ beyond their limits; convergence of solutions of the Cauchy problem with step or compactly supported initial data to the minimal-speed front (the main theorem of Kolmogorov, Petrovsky, and Piskunov) and Bramson's logarithmic correction; stability of the fronts; nonlinearities other than r u(1 − u); waves of negative speed; higher dimensions; and stochastic versions of the equation."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Solutions are classical and pointwise: the equation is required at every point with Mathlib's deriv, together with differentiability of u separately in t and in x and of its x-derivative in x; joint differentiability, continuity of the derivatives, and weak or mild solutions are not used. The speed bound squared_speed_bound is stated for a profile that is only eventually positive and tends to 0 at +∞, with no bound by 1 and no monotonicity, and gives v² ≥ 4Ds for every real v, so for negative v it gives only |v| ≥ 2√(Ds); no_positive_tail_below_critical_speed is its specialization to 0 ≤ c < 2√(rD). The existence theorems give one front for each speed, without uniqueness up to translation. The Ablowitz–Zeppetella front is stated only for D = r = 1 and the constant C = 1 of the source; the source family for other C is its translates. The nonlinearity is the logistic term r u(1 − u) only, whereas Kolmogorov, Petrovsky, and Piskunov treat a general nonlinearity of KPP type."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Dynamics"
+  statements:
+    - source: "Fisher 1937; Kolmogorov, Petrovsky, and Piskunov 1937"
+      lean: "Rhone.Dynamics.FisherKPPWave.squared_speed_bound"
+      module: "Rhone.Dynamics.Clines.FisherKPPWave"
+      status: "proved"
+    - source: "Fisher 1937"
+      lean: "Rhone.Dynamics.FisherKppWaveTheory.traveling_wave_pde_iff_ode"
+      module: "Rhone.Dynamics.Clines.FisherKppWaveTheory"
+      status: "proved"
+    - source: "Fisher 1937; Kolmogorov, Petrovsky, and Piskunov 1937"
+      lean: "Rhone.Dynamics.FisherKppWaveTheory.no_positive_tail_below_critical_speed"
+      module: "Rhone.Dynamics.Clines.FisherKppWaveTheory"
+      status: "proved"
+    - source: "Ablowitz and Zeppetella 1979"
+      lean: "Rhone.Dynamics.FisherKppWaveTheory.ablowitzZeppetellaWave_pde_solution"
+      module: "Rhone.Dynamics.Clines.FisherKppWaveTheory"
+      status: "proved"
+    - source: "Fisher 1937; Kolmogorov, Petrovsky, and Piskunov 1937; Aronson and Weinberger 1975"
+      lean: "Rhone.Dynamics.FisherKppExistence.exists_fisherKpp_travelingWave"
+      module: "Rhone.Dynamics.Clines.FisherKppExistence"
+      status: "proved"
+    - source: "Fisher 1937; Kolmogorov, Petrovsky, and Piskunov 1937; Aronson and Weinberger 1975"
+      lean: "Rhone.Dynamics.FisherKppExistence.exists_fisherKpp_pde_travelingWave"
+      module: "Rhone.Dynamics.Clines.FisherKppExistence"
+      status: "proved"

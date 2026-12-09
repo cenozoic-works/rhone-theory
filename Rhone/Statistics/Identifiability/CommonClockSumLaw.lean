@@ -27,12 +27,14 @@ theorem triangularDensityLaw_map_sum (j : ℝ × ℝ → ℝ) (hj : Measurable j
     (triangularDensityLaw j).map (fun p => p.1 + p.2) =
       volume.withDensity (fun z => ∫⁻ s in Ioo 0 (z / 2),
         ENNReal.ofReal (j (s, z - s))) := by
+  have hmap : planeVolume.map upperShear = planeVolume :=
+    (measurePreserving_prod_add (volume : Measure ℝ) volume).map_eq
   have he : (fun p : ℝ × ℝ => p.1 + p.2) = Prod.snd ∘ upperShear := rfl
   rw [he, ← Measure.map_map measurable_snd upperShear.measurable,
     triangularDensityLaw, ← withDensity_indicator upperWedge_open.measurableSet,
     equiv_map_withDensity _ upperShear _
       (hj.ennreal_ofReal.indicator upperWedge_open.measurableSet),
-    upperShear_preserving.map_eq]
+    hmap]
   change ((volume.prod volume).withDensity
     ((upperWedge.indicator (fun p => ENNReal.ofReal (j p))) ∘ upperShear.symm)).map Prod.snd = _
   rw [product_density_map_snd

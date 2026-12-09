@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Palomar.WrightFisherDiffusionTheory.Challenge",
+  "solution_module": "Palomar.WrightFisherDiffusionTheory.Solution",
+  "theorem_names": [
+    "Rhone.Diffusion.IsWrightFisherSelectionMutationDiffusionLaw.lower_boundary_accessible",
+    "Rhone.Diffusion.IsWrightFisherSelectionMutationDiffusionLaw.lower_positive_no_return_ae",
+    "Rhone.Diffusion.beta_polynomial_poincare",
+    "Rhone.Diffusion.beta_polynomial_poincare_optimal",
+    "Rhone.Diffusion.beta_polynomial_generator_spectral_gap",
+    "Rhone.Diffusion.wrightFisherMutation_stationaryReversiblePathLaw_exists",
+    "Rhone.Diffusion.wrightFisherMutation_continuous_cylinder_uniform_mixing",
+    "Rhone.Diffusion.IsWrightFisherSelectionMutationInitialLaw.mutation_stationary_continuous_time_averages",
+    "Rhone.Diffusion.IsWrightFisherSelectionMutationDiffusionLaw.cond_first_one_eq_neg_selection",
+    "Rhone.Diffusion.IsWrightFisherSelectionMutationDiffusionLaw.variance_firstBoundaryTime_eq_green",
+    "Rhone.Diffusion.rescaled_wrightMeasureSel_uniform_measurable_gamma_atTop"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

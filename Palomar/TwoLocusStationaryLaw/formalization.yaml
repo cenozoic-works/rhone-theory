@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The two-locus Wright–Fisher diffusion generator: a stationary law exists, and is unique without selection"
+  description: "This entry proves existence, and uniqueness in the neutral case, of the stationary law of the generator of the two-locus Wright–Fisher diffusion with K_A and K_B alleles, parent-independent mutation, recombination, and genic selection on one allele at the first locus. The state is the simplex of gamete frequencies x_ij. Stationarity is in generator form: a probability measure ν on the simplex is stationary when the integral of L_σ f against ν is 0 for every real polynomial f in the gamete frequencies. For nonnegative mutation and recombination rates and target vectors that are probability vectors, a stationary law exists for every real selection coefficient σ. Without selection (σ = 0), with both mutation rates positive and target vectors summing to 1, any two stationary laws are equal. Stationarity as invariance under the semigroup of a constructed process is not part of the entry."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "q-bio.PE"]
+  msc2020: ["60J60", "60J70", "92D10"]
+
+sources:
+  - title: "The neutral two-locus model as a measure-valued diffusion"
+    authors: ["S. N. Ethier", "R. C. Griffiths"]
+    type: "article"
+    id: "doi:10.2307/1427561"
+    location: "Advances in Applied Probability 22(4):773–786, 1990; abstract only (full text not read)"
+    relationship: adapts
+    note: "The abstract states that the neutral two-locus model, reformulated as a measure-valued diffusion, has, under conditions stated in the article, a unique stationary distribution and is weakly ergodic. stationaryLaw_unique_of_zero formalizes an adapted version of the uniqueness statement: finitely many alleles at each locus, parent-independent mutation with both rates positive towards target vectors summing to 1, recombination at any rate ρ ≥ 0, and stationarity in generator form (∫ L_0 f dν = 0 for every polynomial f) rather than as invariance under the law of a process. The Lean proof is independent of the paper's: the sampling moments of a stationary law satisfy the two-locus sampling recursion, whose solution is unique, and moments determine a law on the compact simplex. Only the abstract was read: whether the article's conditions and mutation model contain this finite-allele case was not checked against the full text. Not formalized: the measure-valued formulation, well-posedness of its martingale problem, weak ergodicity, and the other results of the article. exists_isStationaryLaw, which allows selection, is not from this article."
+    author_endorsement: "not-contacted"
+  - title: "On the two-locus sampling distribution"
+    authors: ["S. N. Ethier", "R. C. Griffiths"]
+    type: "article"
+    id: "doi:10.1007/BF00168175"
+    location: "Journal of Mathematical Biology 29:131–159, 1990; publication-level locator"
+    relationship: background
+    note: "The two-locus sampling recursion. In the proof of stationaryLaw_unique_of_zero, the sampling moments of a neutral stationary law satisfy this recursion, whose solution is unique (proved in the registered entry PALOMAR-2026-10-29-000027 of this repository), and moments determine a law on the compact simplex."
+    author_endorsement: "not-contacted"
+  - title: "Duality between the two-locus Wright–Fisher diffusion model and the ancestral process with recombination"
+    authors: ["Shuhei Mano"]
+    type: "article"
+    id: "doi:10.1239/jap/1363784437"
+    location: "Journal of Applied Probability 50(1):256–271, 2013; abstract only"
+    relationship: background
+    note: "Survey of the moments of the two-locus Wright–Fisher diffusion and of their duality with the ancestral recombination graph: the link between stationary moments and the sampling recursion used in the uniqueness proof. No statement is transcribed from it."
+    author_endorsement: "not-contacted"
+  - title: "Markov Processes: Characterization and Convergence"
+    authors: ["Stewart N. Ethier", "Thomas G. Kurtz"]
+    type: "book"
+    id: "doi:10.1002/9780470316658"
+    location: "Wiley, 1986; chapter 4, section 9 (stationary distributions); chapter-level locator, not checked against the page text"
+    relationship: background
+    note: "Stationary distributions characterized through the generator, and existence of stationary distributions on compact state spaces for generators satisfying the positive maximum principle. exists_isStationaryLaw is proved in this project directly: no polynomial L_σ f is negative everywhere on the simplex, so the Hahn–Banach separation theorem gives a positive linear functional on continuous functions vanishing on the image of L_σ, and the Riesz–Markov–Kakutani theorem represents it by a probability measure."
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: "Objects. For K_A, K_B ≥ 1, the gamete simplex is the set of x = (x_ij) with x_ij ≥ 0 and Σ x_ij = 1, with marginals p_i = Σ_j x_ij and r_j = Σ_i x_ij. The generator L_σ acts on real polynomials in the x_ij, at twice the usual time scale: L_σ f = Σ_(g, h) x_g([g = h] − x_h) ∂_g ∂_h f + Σ_g μ_g ∂_g f + σ Σ_(ij) x_ij([i = i0] − p_(i0)) ∂_(ij) f, where μ_(ij) = θ_A(π_A(i) r_j − x_ij) + θ_B(π_B(j) p_i − x_ij) + ρ(p_i r_j − x_ij) has parent-independent mutation at rates θ_A, θ_B towards the target vectors π_A, π_B and recombination at rate ρ, and the last term is genic selection of strength σ for allele i0 at the first locus. A stationary law (IsStationaryLaw) is a probability measure ν on the simplex with ∫ L_σ f dν = 0 for every polynomial f. Theorem exists_isStationaryLaw: if θ_A, θ_B, ρ ≥ 0 and π_A, π_B have nonnegative entries summing to 1, then for every i0 and every real σ a stationary law exists. Theorem stationaryLaw_unique_of_zero: if σ = 0, θ_A > 0, θ_B > 0, ρ ≥ 0, and π_A, π_B sum to 1, then any two stationary laws are equal. Not covered: well-posedness of the martingale problem of the two-locus generator, hence stationarity as invariance under the law of a process and convergence to stationarity; uniqueness for σ ≠ 0; uniqueness when a mutation rate is 0 (where it fails in general); selection on more than one allele or epistatic selection; the explicit moments of the stationary law as compared statements."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Stationarity is the generator form, ∫ L_σ f dν = 0 for every polynomial f, not invariance under a process semigroup; by Echeverría's theorem these agree when the martingale problem is well posed, which this entry does not prove. The generator is written at twice the usual time scale (second-order coefficient x_g([g = h] − x_h) rather than half of it); it is twice the usual generator with rates θ_A/2, θ_B/2, ρ/2, and σ/2, and multiplying a generator by a positive constant does not change its stationary laws. Mutation is parent-independent with target vectors π_A, π_B; selection is genic on one allele of the first locus. stationaryLaw_unique_of_zero does not assume that the entries of the target vectors are nonnegative. Laws are measures on the simplex as a subtype of the gamete-frequency space, with the subspace σ-algebra."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.TwoLocusStationaryLaw"
+  statements:
+    - source: "Ethier and Kurtz 1986, ch. 4 sec. 9 (existence of a stationary law, generator form)"
+      lean: "Rhone.Palomar.TwoLocusStationaryLaw.exists_isStationaryLaw"
+      module: "Palomar.TwoLocusStationaryLaw.Solution"
+      status: "proved"
+    - source: "Ethier and Griffiths 1990, Adv. Appl. Probab. (uniqueness of the neutral stationary law)"
+      lean: "Rhone.Palomar.TwoLocusStationaryLaw.stationaryLaw_unique_of_zero"
+      module: "Palomar.TwoLocusStationaryLaw.Solution"
+      status: "proved"

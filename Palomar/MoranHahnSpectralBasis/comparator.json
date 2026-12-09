@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Palomar.MoranHahnSpectralBasis.Challenge",
+  "solution_module": "Palomar.MoranHahnSpectralBasis.Solution",
+  "theorem_names": [
+    "Rhone.MarkovChain.moranMutationRow_has_hahn_basis",
+    "Rhone.MarkovChain.moranHahnVector_orthogonal",
+    "Rhone.MarkovChain.moranHahnPIMCoeff_eq_product",
+    "Rhone.MarkovChain.moranHahnPIM_natDegree",
+    "Rhone.MarkovChain.moranHahnPIM_eq_symmetric",
+    "Rhone.MarkovChain.moranPIMRow_eq_symmetric",
+    "Rhone.MarkovChain.moranPIMRow_markov",
+    "Rhone.MarkovChain.moranPIMKernelEigenvalue_eq_urn",
+    "Rhone.MarkovChain.moranPIMRow_hahn_eigen",
+    "Rhone.MarkovChain.moranPIMKernelEigenvalue_injective",
+    "Rhone.MarkovChain.moranPIMRow_has_hahn_basis",
+    "Rhone.MarkovChain.moranPIMRow_hasEigenvalue_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

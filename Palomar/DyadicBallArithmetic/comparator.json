@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Palomar.DyadicBallArithmetic.Challenge",
+  "solution_module": "Palomar.DyadicBallArithmetic.Solution",
+  "theorem_names": [
+    "Rhone.Computation.Ball.roundBounds_contains_real",
+    "Rhone.Computation.Ball.add_contains_real",
+    "Rhone.Computation.Ball.sub_contains_real",
+    "Rhone.Computation.Ball.mul_contains_real",
+    "Rhone.Computation.Ball.reciprocal_contains_real",
+    "Rhone.Computation.Ball.div_contains_real",
+    "Rhone.Computation.BallExp.encloseBall_sound",
+    "Rhone.Computation.BallLog.encloseBall_sound",
+    "Rhone.Computation.BallLog.encloseLog1p_sound",
+    "Rhone.Computation.BallSqrt.mem_sqrt",
+    "Rhone.Computation.BallPow.mem_powIntSafe",
+    "Rhone.Computation.BallFixed.encloseExp_sound",
+    "Rhone.Computation.BallFixed.encloseLog_sound",
+    "Rhone.Computation.BallExport.checkRelative_sound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

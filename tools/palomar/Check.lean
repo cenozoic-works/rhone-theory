@@ -9,7 +9,7 @@ public import Lean
 public section
 
 /-!
-Local stand-in for Comparator (https://github.com/leanprover/comparator), which needs Linux.
+A local check in the style of Comparator (https://github.com/leanprover/comparator).
 
 Usage, from the repository root, after `lake build` of both modules:
 
@@ -25,7 +25,7 @@ It reads a Comparator configuration and checks, by comparing the two compiled en
    automatically inside definitions);
 3. the Solution proofs depend on no axiom outside `permitted_axioms`.
 
-This is a development check. The registry's own verification is authoritative.
+The registry's own verification is authoritative.
 -/
 
 open Lean

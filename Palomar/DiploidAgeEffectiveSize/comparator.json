@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.DiploidAgeEffectiveSize.Challenge",
+  "solution_module": "Palomar.DiploidAgeEffectiveSize.Solution",
+  "theorem_names": [
+    "Rhone.MarkovChain.DiploidAgePhases.age_stationary_tail_normalized",
+    "Rhone.MarkovChain.DiploidAgePhases.felsenstein_coefficient",
+    "Rhone.MarkovChain.DiploidAgePhases.generation_effective_limit_of_gcd_one",
+    "Rhone.Palomar.DiploidAgeEffectiveSize.diploid_annual_identity",
+    "Rhone.MarkovChain.DiploidAgePhases.weightedIdentity_inbreedingEffective",
+    "Rhone.MarkovChain.DiploidAgePhases.felsenstein_generation_inbreeding_effective_limit",
+    "Rhone.Palomar.DiploidAgeEffectiveSize.periodic_phase_obstruction"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

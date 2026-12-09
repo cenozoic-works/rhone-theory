@@ -5,5 +5,5 @@ Authors: Cenozoic Works
 -/
 module
 
-public import Rhone.Algebra.TwoGameteBridge.Pinned
+public import Rhone.Algebra.TwoGameteBridge.NoFormula
 public import Rhone.Algebra.TwoGameteBridge.Symbolic

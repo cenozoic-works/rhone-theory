@@ -19,7 +19,7 @@ open MeasureTheory ProbabilityTheory Rhone.Combinatorics MarkovChain Probability
 open scoped NNReal
 
 theorem tajimaA1_real_pos {n : ℕ} (hn : 2 ≤ n) : 0 < (tajimaA1 n : ℝ) := by
-  have hq : (0 : ℚ) < tajimaA1 n := zero_lt_harmonic (by omega)
+  have hq : (0 : ℚ) < tajimaA1 n := harmonic_pos (by omega)
   exact_mod_cast hq
 
 theorem tajimaA2_real_nonneg (n : ℕ) : 0 ≤ (tajimaA2 n : ℝ) := by

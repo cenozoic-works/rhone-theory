@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cenozoic Works
 -/
 module
-public import Rhone.Coalescent.SmcSupport.ARGFiniteHistory
-public import Rhone.Coalescent.FiniteIntervalGenealogy
+public import Rhone.Coalescent.ARGSampler.ARGFiniteHistory
+public import Rhone.Coalescent.FiniteIntervalGenealogy.Genealogy
 /-! # Adapted events and the next-event kernel -/
 @[expose] public section
 namespace Rhone.Coalescent.SmcPrime

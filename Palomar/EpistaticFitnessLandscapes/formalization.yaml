@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Epistasis, local maxima, and ruggedness of fitness landscapes on the hypercube"
+  description: "This entry formalizes four standard results on fitness landscapes on the binary hypercube {0, 1}^L, with fitness a real function of the genotype. (1) The variance of the fitness equals the sum, over orders k from 1 to L, of the squared Walsh-Hadamard coefficients of order k, and the mean covariance between neighbours at Hamming distance one equals the sum over k of (1 − 2k/L) times the order-k variance. (2) If an injective landscape has two distinct strict local maxima, it has reciprocal sign epistasis on some two-locus face, and for L = 2 the two statements are equivalent. (3) The expected number of strict local maxima is 2^L/(L + 1) both when the fitnesses are a uniformly random permutation of a fixed injective list and when they are independent draws from an atomless probability measure on the reals. (4) For an NK-type interaction structure with pairwise uncorrelated contributions of common variance σ², the ensemble variance of the fitness is σ²/L and the ratio of the neighbour covariance to the variance is 1 − (K + 1)/L."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["q-bio.PE", "math.PR", "math.CO"]
+  msc2020: ["92D15", "60C05", "42C10", "05C90"]
+
+sources:
+  - title: "Fourier and Taylor series on fitness landscapes"
+    authors: ["Edward D. Weinberger"]
+    id: "doi:10.1007/BF00216965"
+    location: "Biological Cybernetics 65:321-330 (the paper as a whole; section locators not checked against the full text)"
+    relationship: formalizes
+    note: "Walsh-Hadamard (Fourier) expansion of a landscape on the Boolean hypercube and the splitting of its variance by order of interaction. epistasis_variance_decomposition formalizes the variance splitting and landscape_autocorrelation_walsh the neighbour covariance as a weighted sum of the order variances, in the unnormalized form of covariance rather than correlation. The identities are Parseval's identity and the fact that flipping one coordinate multiplies a Walsh character by −1 exactly when the coordinate lies in its index set; the Lean proofs were written in this project."
+  - title: "Correlated and uncorrelated fitness landscapes and how to tell the difference"
+    authors: ["Edward D. Weinberger"]
+    id: "doi:10.1007/BF00202749"
+    relationship: background
+    note: "Origin of the autocorrelation function of a random walk on a landscape, of which the neighbour covariance in landscape_autocorrelation_walsh is the first-step value. Nothing is formalized from this paper beyond that quantity."
+  - title: "Reciprocal sign epistasis is a necessary condition for multi-peaked fitness landscapes"
+    authors: ["Frank J. Poelwijk", "Sorin Tănase-Nicola", "Daniel J. Kiviet", "Sander J. Tans"]
+    id: "doi:10.1016/j.jtbi.2010.12.015"
+    location: "Journal of Theoretical Biology 272:141-144 (the main result of the paper; section locators not checked against the full text)"
+    relationship: formalizes
+    note: "The theorem that a fitness landscape with more than one peak must contain reciprocal sign epistasis. reciprocal_sign_epistasis_of_two_local_maxima is the statement for injective landscapes on {0, 1}^L with two distinct strict local maxima, where reciprocal sign epistasis is defined as a two-locus face on which both single mutants of a corner are strictly worse than that corner and than the opposite corner. two_locus_multipeak_iff_rse is the converse for two loci. Neutral plateaus are excluded by injectivity and are not treated."
+  - title: "The peaks and geometry of fitness landscapes"
+    authors: ["Kristina Crona", "Devin Greene", "Miriam Barlow"]
+    id: "doi:10.1016/j.jtbi.2012.09.028"
+    relationship: background
+    note: "Later treatment of the relation between the number of peaks and sign epistasis on the hypercube. Listed as related literature; no statement is drawn from it."
+  - title: "A simple model for the balance between selection and mutation"
+    authors: ["J. F. C. Kingman"]
+    id: "doi:10.2307/3213231"
+    location: "Pp. 1-12"
+    relationship: background
+    note: "Source of the House-of-Cards model, in which the fitness of a new mutant is independent of the fitness of its parent. The count of local maxima in house_of_cards_expected_optima_perm and house_of_cards_expected_optima_iid is not taken from this paper; it is credited below."
+  - title: "Towards a general theory of adaptive walks on rugged landscapes"
+    authors: ["Stuart Kauffman", "Simon Levin"]
+    id: "doi:10.1016/S0022-5193(87)80029-2"
+    location: "Journal of Theoretical Biology 128:11-45 (the count of local optima in the uncorrelated landscape; page locator not checked against the full text)"
+    relationship: formalizes
+    note: "The expected number 2^L/(L + 1) of local optima of a random uncorrelated landscape on {0, 1}^L, since each genotype is a strict local maximum exactly when it is the largest of its L + 1 closed neighbours. house_of_cards_expected_optima_perm proves it for a uniformly random permutation of a fixed injective list of fitnesses, and house_of_cards_expected_optima_iid for independent draws from any atomless probability measure on the reals."
+  - title: "The NK model of rugged fitness landscapes and its application to maturation of the immune response"
+    authors: ["Stuart A. Kauffman", "Edward D. Weinberger"]
+    id: "doi:10.1016/S0022-5193(89)80019-0"
+    location: "Journal of Theoretical Biology 141:211-245 (the paper as a whole; section locators not checked against the full text)"
+    relationship: formalizes
+    note: "The NK landscape, in which the fitness of a genotype is the mean of L contributions, each depending on K + 1 sites that include its own. nkVar_eq and nk_autocorrelation formalize the ensemble variance σ²/L and the neighbour correlation 1 − (K + 1)/L for an arbitrary choice of the K + 1 sites of each contribution. The Lean statements assume pairwise zero covariance of the table entries in L², which is weaker than the independence usually assumed."
+
+status:
+  scope: "Objects. Hypercube L is the type of functions from Fin L to Bool, and flip x i changes coordinate i. The Walsh character of an index set S is the product over i in S of −1 where x i is true and 1 where it is false, the Walsh coefficient of f is the average of f times the character, landscapeMean and landscapeVar are the average and the variance of f over the 2^L genotypes, and epistaticVarOrder f k is the sum of the squared coefficients over index sets of size k. neighborCov f is the average over genotypes x and coordinates i of the product of the centred fitnesses of x and flip x i. IsStrictLocalMax f x means that every one-mutant neighbour has strictly lower fitness, HasReciprocalSignEpistasis f means that some genotype x and two distinct coordinates i, j satisfy: f(flip x i) and f(flip x j) are both strictly below f(x) and below f(flip (flip x i) j), and localMaxCount f is the number of strict local maxima. An NK structure assigns to each locus i a set of K + 1 loci containing i, and the NK fitness is the mean over loci of a table value indexed by the restriction of the genotype to that set. nkVar and nkNeighborCov are the averages over genotypes of the variance and of the neighbour covariance of the random NK fitness. Theorems. epistasis_variance_decomposition: landscapeVar f equals the sum of epistaticVarOrder f k for k from 1 to L. landscape_autocorrelation_walsh: neighborCov f equals the sum over k from 1 to L of (1 − 2k/L) epistaticVarOrder f k. reciprocal_sign_epistasis_of_two_local_maxima: for injective f with two distinct strict local maxima, HasReciprocalSignEpistasis f. two_locus_multipeak_iff_rse: for injective f on Hypercube 2, existence of two distinct strict local maxima holds if and only if HasReciprocalSignEpistasis f. house_of_cards_expected_optima_perm: for injective r, the average of localMaxCount (r ∘ σ) over all permutations σ of the genotypes is 2^L/(L + 1). house_of_cards_expected_optima_iid: for any atomless probability measure ν on the reals, the expectation of localMaxCount under the product measure of ν over the genotypes is 2^L/(L + 1). nkVar_eq: if L > 0, the table entries are square-integrable with common variance σ² and are pairwise uncorrelated, then nkVar equals σ²/L. nk_autocorrelation: under the same hypotheses and σ² ≠ 0, nkNeighborCov divided by nkVar equals 1 − (K + 1)/L. Not covered: alphabets with more than two letters; correlations at Hamming distance above one; the distribution, variance, or limit theorems of the number of local maxima; accessibility of adaptive paths and walk lengths; non-injective landscapes (neutral plateaus); and the Taylor-series (as opposed to Walsh) expansion of landscapes."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "Genotypes are binary sequences only. The covariance statement landscape_autocorrelation_walsh gives the unnormalized neighbour covariance; the autocorrelation of the sources is its ratio to the variance, which is stated only for the NK ensemble (nk_autocorrelation). When L = 0, division by L is Lean's convention, and nk statements assume L > 0. Reciprocal sign epistasis is defined through a two-locus face on which both single mutants of one corner are strictly worse than that corner and the opposite corner, which is the standard definition with both orientations of a face identified by relabelling; injectivity of the fitness function excludes neutral plateaus, which are outside the scope of the theorem as stated. A strict local maximum requires all L neighbours to be strictly lower. The i.i.d. House-of-Cards theorem uses a general atomless probability measure on the reals (no density), so ties occur with probability zero; the permutation version assumes distinct fitnesses. In nkVar_eq and nk_autocorrelation, independence of the locus tables is weakened to pairwise zero covariance in L², and the tables may be indexed by any family of neighbourhoods of size K + 1 that contain the locus itself; such a structure exists only when K + 1 ≤ L."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Statistics.FitnessLandscapes.EpistaticLandscapes"
+  statements:
+    - source: "Weinberger 1991"
+      lean: "Rhone.Statistics.EpistaticLandscapes.epistasis_variance_decomposition"
+      module: "Rhone.Statistics.FitnessLandscapes.EpistaticLandscapes"
+      status: "proved"
+    - source: "Weinberger 1991; Weinberger 1990"
+      lean: "Rhone.Statistics.EpistaticLandscapes.landscape_autocorrelation_walsh"
+      module: "Rhone.Statistics.FitnessLandscapes.EpistaticLandscapes"
+      status: "proved"
+    - source: "Poelwijk et al. 2011"
+      lean: "Rhone.Statistics.EpistaticLandscapes.reciprocal_sign_epistasis_of_two_local_maxima"
+      module: "Rhone.Statistics.FitnessLandscapes.EpistaticLandscapes"
+      status: "proved"
+    - source: "Poelwijk et al. 2011"
+      lean: "Rhone.Statistics.EpistaticLandscapes.two_locus_multipeak_iff_rse"
+      module: "Rhone.Statistics.FitnessLandscapes.EpistaticLandscapes"
+      status: "proved"
+    - source: "Kauffman and Levin 1987"
+      lean: "Rhone.Statistics.EpistaticLandscapes.house_of_cards_expected_optima_perm"
+      module: "Rhone.Statistics.FitnessLandscapes.EpistaticLandscapes"
+      status: "proved"
+    - source: "Kauffman and Levin 1987"
+      lean: "Rhone.Statistics.EpistaticLandscapes.house_of_cards_expected_optima_iid"
+      module: "Rhone.Statistics.FitnessLandscapes.EpistaticLandscapes"
+      status: "proved"
+    - source: "Kauffman and Weinberger 1989"
+      lean: "Rhone.Statistics.EpistaticLandscapes.nkVar_eq"
+      module: "Rhone.Statistics.FitnessLandscapes.EpistaticLandscapes"
+      status: "proved"
+    - source: "Kauffman and Weinberger 1989; Weinberger 1991"
+      lean: "Rhone.Statistics.EpistaticLandscapes.nk_autocorrelation"
+      module: "Rhone.Statistics.FitnessLandscapes.EpistaticLandscapes"
+      status: "proved"

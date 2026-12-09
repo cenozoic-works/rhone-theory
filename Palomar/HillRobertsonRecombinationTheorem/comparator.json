@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.HillRobertsonRecombinationTheorem.Challenge",
+  "solution_module": "Palomar.HillRobertsonRecombinationTheorem.Solution",
+  "theorem_names": [
+    "Rhone.Diffusion.exists_hillRobertsonFixation_contDiff_harmonic",
+    "Rhone.Diffusion.hillRobertsonFixation_lt_isolated",
+    "Rhone.Diffusion.IsHillRobertsonDiffusionLaw.boundary_hit_ae",
+    "Rhone.Diffusion.IsHillRobertsonDiffusionLaw.boundary_absorbing_ae",
+    "Rhone.Diffusion.IsHillRobertsonDiffusionLaw.first_one_before_zero_probability",
+    "Rhone.Diffusion.IsHillRobertsonDiffusionLaw.first_one_before_zero_lt_isolated",
+    "Rhone.Palomar.HillRobertsonRecombinationTheorem.haploid_completeLinkage_interference_iff",
+    "Rhone.Palomar.HillRobertsonRecombinationTheorem.diploid_completeLinkage_interference_iff",
+    "Rhone.Palomar.HillRobertsonRecombinationTheorem.diploid_diffusion_focal_error"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 public import Rhone.Coalescent.KingmanRootSplitSteps
+public import Rhone.External.ADR11.Coalescent.Outcome
+public import Rhone.External.ADR11.Trees.Hierarchy
 /-!
 # Root-split probabilities proved from chronological Kingman histories
 

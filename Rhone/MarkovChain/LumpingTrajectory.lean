@@ -163,4 +163,14 @@ theorem Lumps.pathLaw_real_preimage (hL : C.Lumps f D) (x : S) {E : Set (ℕ →
 
 end FinChain
 
+theorem FinChain.Lumps.kernel_real_fibre {S T : Type*} [Fintype S] [Fintype T] [DecidableEq T]
+    [MeasurableSpace S] [DiscreteMeasurableSpace S] {C : FinChain S} {D : FinChain T}
+    {f : S → T} (hL : C.Lumps f D) (x : S) (z : T) :
+    (C.kernel x).real {s | f s = z} = D.P (f x) z := by
+  let F := Finset.univ.filter fun s : S => f s = z
+  have hF : (F : Set S) = {s | f s = z} := by ext s; simp [F]
+  rw [← hF, ← sum_measureReal_singleton F]
+  simp only [C.kernel_real_singleton]
+  exact hL x z
+
 end Rhone.MarkovChain

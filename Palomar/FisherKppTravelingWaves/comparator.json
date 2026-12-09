@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.FisherKppTravelingWaves.Challenge",
+  "solution_module": "Palomar.FisherKppTravelingWaves.Solution",
+  "theorem_names": [
+    "Rhone.Dynamics.FisherKPPWave.squared_speed_bound",
+    "Rhone.Dynamics.FisherKppWaveTheory.traveling_wave_pde_iff_ode",
+    "Rhone.Dynamics.FisherKppWaveTheory.no_positive_tail_below_critical_speed",
+    "Rhone.Dynamics.FisherKppWaveTheory.ablowitzZeppetellaWave_pde_solution",
+    "Rhone.Dynamics.FisherKppExistence.exists_fisherKpp_travelingWave",
+    "Rhone.Dynamics.FisherKppExistence.exists_fisherKpp_pde_travelingWave"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

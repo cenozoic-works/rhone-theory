@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.HausdorffMomentProblem.Challenge",
+  "solution_module": "Palomar.HausdorffMomentProblem.Solution",
+  "theorem_names": [
+    "Rhone.Analysis.HausdorffMoment.hausdorff_moment_existsUnique",
+    "Rhone.Analysis.HausdorffMoment.eq_of_moments_eq",
+    "Rhone.Probability.ExpNegMoment.eq_of_lintegral_expNeg_pow_eq"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

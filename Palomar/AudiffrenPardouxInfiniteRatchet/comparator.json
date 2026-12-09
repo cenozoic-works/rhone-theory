@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.AudiffrenPardouxInfiniteRatchet.Challenge",
+  "solution_module": "Palomar.AudiffrenPardouxInfiniteRatchet.Solution",
+  "theorem_names": [
+    "Rhone.Diffusion.apInfiniteSimplexLaw_exists",
+    "Rhone.Diffusion.AudiffrenPardouxInfiniteLaw.apNeutral_unique_of_init",
+    "Rhone.Palomar.AudiffrenPardouxInfiniteRatchet.exists_apInfiniteSimplex_theorem1_and_theorem2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

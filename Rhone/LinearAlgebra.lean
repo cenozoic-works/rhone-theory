@@ -45,5 +45,6 @@ public import Rhone.LinearAlgebra.Spectral.Euclid
 public import Rhone.LinearAlgebra.Multilinear.Multi
 public import Rhone.LinearAlgebra.GaloisDegreeSeven.Positive
 public import Rhone.LinearAlgebra.SlotDeletion.Denom
+public import Rhone.LinearAlgebra.MatrixPowerLimitSequence
 
 /-! # Linear algebra: matrices, linear recursions, multilinear and bilinear forms -/

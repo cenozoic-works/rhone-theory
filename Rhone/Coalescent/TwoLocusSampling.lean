@@ -10,7 +10,7 @@ public import Rhone.Coalescent.TypedAncestralChain.Sampling
 public import Rhone.MarkovChain.LumpingTrajectory
 public import Rhone.MarkovChain.ClosedHitting
 
-/-! # The two-locus sampling probability with mutation and the Core chain definitions -/
+/-! # The two-locus sampling probability with mutation and the chain definitions -/
 
 @[expose] public section
 namespace Rhone.Coalescent

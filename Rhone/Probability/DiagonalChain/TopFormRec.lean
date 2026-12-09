@@ -36,16 +36,12 @@ def topG (A B : ℤ) : ℕ → ℕ → ℤ
 @[simp] theorem topG_succ_succ (A B : ℤ) (P : ℕ) :
     topG A B (P + 2) = topGstep A B (P + 2) (topG A B (P + 1)) := rfl
 
-theorem sum_Icc_succ (f : ℕ → ℤ) (a b : ℕ) (h : a ≤ b + 1) :
-    ∑ u ∈ Finset.Icc a (b + 1), f u = (∑ u ∈ Finset.Icc a b, f u) + f (b + 1) :=
-  Finset.sum_Icc_succ_top h f
-
 theorem sum_Icc_succ_succ (f : ℕ → ℤ) (b : ℕ) (hb : 1 ≤ b) :
     ∑ u ∈ Finset.Icc 2 (b + 2), f u
       = (∑ u ∈ Finset.Icc 2 b, f u) + f (b + 1) + f (b + 2) := by
   have e : b + 1 + 1 = b + 2 := rfl
-  have h1 := sum_Icc_succ f 2 (b + 1) (by omega)
-  have h2 := sum_Icc_succ f 2 b (by omega)
+  have h1 := Finset.sum_Icc_succ_top (a := 2) (b := b + 1) (by omega) f
+  have h2 := Finset.sum_Icc_succ_top (a := 2) (b := b) (by omega) f
   rw [e] at h1
   rw [h1, h2]
 
@@ -279,7 +275,8 @@ theorem topG_pos_at_k {k : ℕ} (hk : 2 ≤ k) : 0 < topG (qtA k) (qtB k) k 0 :=
   have htop : 0 < topG A B (j + 1) (j + 1) := by
     rw [hA, hB]
     exact topG_top_pos (by omega : 1 ≤ j + 2) (j + 1) (by omega)
-  rw [hstart, sum_Icc_succ f 2 (j + 1) (by omega), Finset.sum_eq_zero hzero, zero_add, hf]
+  rw [hstart, Finset.sum_Icc_succ_top (a := 2) (b := j + 1)
+      (by omega) f, Finset.sum_eq_zero hzero, zero_add, hf]
   simp only
   rw [show j + 1 + 1 = j + 2 from rfl, show j + 2 - 1 = j + 1 from rfl,
     show Finset.Ico (j + 2 + 1) (j + 3) = (∅ : Finset ℕ) from by

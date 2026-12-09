@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.WrightFisherDuality.Challenge",
+  "solution_module": "Palomar.WrightFisherDuality.Solution",
+  "theorem_names": [
+    "Rhone.Palomar.WrightFisherDuality.existsUnique_wfLaw_moment_duality",
+    "Rhone.Palomar.WrightFisherDuality.wfLaw_unique",
+    "Rhone.Palomar.WrightFisherDuality.wfLaw_moment_duality_markov"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

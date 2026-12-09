@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.KingmanTrees.Challenge",
+  "challenge_module": "Palomar.KingmanTrees.Challenge",
   "solution_module": "Palomar.KingmanTrees.Solution",
   "theorem_names": [
     "Rhone.Palomar.KingmanTrees.card_ranked_labelled_history",

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.VanTreesAndCoxLAN.Challenge",
+  "solution_module": "Palomar.VanTreesAndCoxLAN.Solution",
+  "theorem_names": [
+    "Rhone.Palomar.VanTreesAndCoxLAN.vanTrees_joint",
+    "Rhone.Palomar.VanTreesAndCoxLAN.coxCountLaw_eq_withDensity",
+    "Rhone.Palomar.VanTreesAndCoxLAN.integral_coxScore",
+    "Rhone.Palomar.VanTreesAndCoxLAN.integral_coxScore_sq",
+    "Rhone.Palomar.VanTreesAndCoxLAN.coxReplicateLaw_eq_withDensity",
+    "Rhone.Palomar.VanTreesAndCoxLAN.cox_replicates_lan",
+    "Rhone.Palomar.VanTreesAndCoxLAN.cox_replicates_lan_sequential"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

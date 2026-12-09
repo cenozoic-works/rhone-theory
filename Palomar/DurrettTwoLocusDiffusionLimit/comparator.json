@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.DurrettTwoLocusDiffusionLimit.Challenge",
+  "solution_module": "Palomar.DurrettTwoLocusDiffusionLimit.Solution",
+  "theorem_names": [
+    "Rhone.Diffusion.existsUnique_isDurrettFourGameteProcessLaw",
+    "Rhone.Palomar.DurrettTwoLocusDiffusionLimit.ldWFChain_durrett_pathLaw_converges",
+    "Rhone.Palomar.DurrettTwoLocusDiffusionLimit.wf_diploid_recombination_durrett_path_limit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

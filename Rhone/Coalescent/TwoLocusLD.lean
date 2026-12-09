@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Rhone.Coalescent.TwoLocusArgAgreement
-public import Rhone.MarkovChain.WFLDStationaryLimit
+public import Rhone.MarkovChain.LinkageDisequilibrium.StationaryLimit
 
 /-!
 # Stationary LD ratio as the paired-exit probability of the recombination graph

@@ -135,7 +135,7 @@ theorem moran_isStochastic (hr : 0 < r) (N : ℕ) : (moran N r).IsStochastic := 
     simp only [moran_apply]
     have := sum_moranRow_mul (r := r) (fun _ => (1 : ℝ)) hi
     simp only [mul_one] at this
-    rw [sum_fin_eq_range (fun j => moranRow N r i j), this]
+    rw [(Fin.sum_univ_eq_sum_range (fun j => moranRow N r i j) _), this]
     ring
 
 theorem moran_expect (f : ℕ → ℝ) (i : Fin (N + 1)) :
@@ -143,7 +143,7 @@ theorem moran_expect (f : ℕ → ℝ) (i : Fin (N + 1)) :
       f i + moranUp N r i * (f (i + 1) - f i) + moranDown N r i * (f (i - 1) - f i) := by
   have hi : (i : ℕ) ≤ N := Nat.lt_succ_iff.mp i.2
   simp only [CountKernel.expect, moran_apply]
-  rw [sum_fin_eq_range (fun j => moranRow N r i j * f j), sum_moranRow_mul f hi]
+  rw [(Fin.sum_univ_eq_sum_range (fun j => moranRow N r i j * f j) _), sum_moranRow_mul f hi]
   ring
 
 theorem moran_expect_id_neutral (N : ℕ) (i : Fin (N + 1)) :

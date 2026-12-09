@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Linear neutrality tests for allele counts sampled at two times: completeness, signs under selection, and robustness"
+  description: "This entry studies linear statistics of the joint spectrum of allele counts in a sample of size n1 taken at one time and a sample of size n2 taken at a later time, each drawn binomially from the population frequency at its time. For 2 ≤ i ≤ n1 an explicit statistic T_i is defined. Every linear functional of the spectrum that ignores the two monomorphic corner bins and vanishes on a family of neutral spectra (time-2 frequency with conditional mean equal to the time-1 frequency, together with new mutations absent at time 1) is a linear combination of T_2, ..., T_n1, and conversely. For the haploid Wright–Fisher chain over K generations with arbitrary positive population sizes, every T_i is zero under neutrality, strictly negative under positive selection, and strictly positive under negative selection, when K ≥ 1 and the initial law charges an interior count. With unknown ancestral states, no nonzero flip-invariant combination of the T_i exists for n1 ≤ 3, while for n1 = 4 the statistic T_2 − T_3 is flip-invariant, nonzero, and vanishes under neutrality. Mispolarization leaves the interior statistics zero under neutrality and biases the top one by an explicit positive amount, and inbreeding at n1 = 2 shifts T_2 by an explicit amount."
+  authors:
+    - "X. Lee"
+    - "N. Volkov"
+  responsible_maintainers:
+    - "X. Lee"
+    - "N. Volkov"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["q-bio.PE", "math.ST", "math.PR"]
+  msc2020: ["92D10", "62F03", "60J10", "41A10"]
+
+sources:
+  - title: "Linear neutrality tests for allele counts sampled at two times: completeness of the statistics T_i, their signs under Wright–Fisher selection, folded tests, and robustness to mispolarization and inbreeding"
+    type: original-proof
+    relationship: other
+    note: "Novelty unknown; no claim of priority. None of the listed sources states the results of this entry. The established mathematics it builds on is the haploid Wright–Fisher model with selection (Wright 1931), in which neutral drift makes the population frequency a martingale and positive selection gives a positive drift; the use of that martingale property to test neutrality in allele-frequency time series (Feder, Kryazhimskiy, and Plotkin 2014); and the inbreeding coefficient F as the standard parametrization of departure from Hardy–Weinberg proportions (Wright 1921). These are recorded below with relationship background. What this formalization presents relative to the cited sources is the set of statements in status.scope: the statistics T_i of the two-time sample spectrum and the theorem that they span exactly the linear functionals, ignoring the two corner bins, that vanish on the stated neutral family; their vanishing under neutral Wright–Fisher sampling and their strict signs under selection, for every positive size schedule; the absence of a nonzero flip-invariant combination for n1 ≤ 3 and the explicit flip-invariant statistic T_2 − T_3 for n1 = 4; and the exact effects of mispolarization and of inbreeding at n1 = 2."
+  - title: "Evolution in Mendelian populations"
+    authors: ["Sewall Wright"]
+    id: "doi:10.1093/genetics/16.2.97"
+    location: "Genetics 16(2):97-159, 1931"
+    relationship: background
+    note: "The Wright–Fisher model of binomial resampling, used here in its haploid form with selection, where the frequency x is replaced by e^s x/(1 − x + e^s x) before sampling and the population size may change between generations (wfMultiStep). No statement of the paper is formalized; the neutral martingale property and the sign of the drift under selection are standard properties of this model."
+  - title: "Identifying Signatures of Selection in Genetic Time Series"
+    authors: ["Alison F. Feder", "Sergey Kryazhimskiy", "Joshua B. Plotkin"]
+    id: "doi:10.1534/genetics.113.158220"
+    location: "Genetics 196(2):509-522, 2014"
+    relationship: background
+    note: "A test of neutrality for allele-frequency time series (the frequency increment test), built on the fact that under neutral Wright–Fisher drift the expected frequency change is zero. The statistics T_i of this entry use the same martingale property for sample counts at two times; the completeness and folding results are not from this paper."
+  - title: "The Effects of Population Size Histories on Estimates of Selection Coefficients from Time-Series Genetic Data"
+    authors: ["Ethan M. Jewett", "Matthias Steinrücken", "Yun S. Song"]
+    id: "doi:10.1093/molbev/msw173"
+    location: "Molecular Biology and Evolution 33(11):3002-3027, 2016"
+    relationship: background
+    note: "Shows that unmodelled changes in population size bias selection estimates from time-series allele-frequency data. It motivates the variable population sizes allowed in wf_twoTimeTest_zero_neutral and in the selection-sign theorems, which hold for every positive size schedule; no statement of the paper is formalized."
+  - title: "Systems of mating. II. The effects of inbreeding on the genetic composition of a population"
+    authors: ["Sewall Wright"]
+    id: "doi:10.1093/genetics/6.2.124"
+    location: "Genetics 6(2):124-143, 1921"
+    relationship: background
+    note: "Background for the inbreeding coefficient F. twoTimeTest2_inbred_shift_neutral uses genotype frequencies (1 − F) times the Hardy–Weinberg frequencies plus F times the homozygote frequencies 1 − x and x, the standard parametrization of departure from Hardy–Weinberg proportions by F."
+
+status:
+  scope: "Objects. B(n, i, p) = C(n, i) p^i (1 − p)^(n − i). A two-time spectrum with finitely many site classes k, weights w_k, time-1 frequencies x_k, and time-2 frequencies y_k is S(i, j) = Σ_k w_k B(n1, i, x_k) B(n2, j, y_k). For 1 ≤ n2 the statistic is T_i(S) = i Σ_j (1 − j/n2) S(i, j) − (n1 + 1 − i) Σ_j (j/n2) S(i − 1, j), for any real array S. The martingale condition on (w, x, y) is that for every real a, the sum of w_k y_k over the classes with x_k = a equals a times the sum of w_k over those classes. The Wright–Fisher two-time spectrum takes the classes to be the pairs (count at time 0, count at time K) of the haploid Wright–Fisher chain with sizes N_0, ..., N_K > 0 and selection s, with weights given by the initial law μ0 and the K-step transition probabilities, and frequencies count/N_0 and count/N_K. The flip of S is S(n1 − i, n2 − j). Theorem twoTime_linear_tests_complete_all_n2: for n1, n2 ≥ 1 and coefficients a(i, j) with a(0, 0) = 0 and a(n1, n2) = 0, the functional Σ a(i, j) S(i, j) vanishes on every spectrum of the following family if and only if there are reals c_k with Σ a(i, j) S(i, j) = Σ over 2 ≤ k ≤ n1 of c_k T_k(S) for every array S. The family: x in (0, 1), r in (x, 1], one class with time-1 frequency x and time-2 frequency r with weight x/r and one with time-1 frequency x and time-2 frequency 0 with weight 1 − x/r, plus cNew B(n2, j, yNew) added to the row i = 0, for cNew > 0 and yNew in (0, 1). Theorem wf_twoTimeTest_zero_neutral: for every K, all positive sizes, every μ0, n2 ≥ 1, and 2 ≤ i ≤ n1, T_i of the neutral Wright–Fisher two-time spectrum is 0. Theorem wf_twoTimeTest_neg_selected: if moreover K ≥ 1, s > 0, and μ0 gives positive mass to a count strictly between 0 and N_0, then T_i < 0. Theorem wf_twoTimeTest_pos_neg_selected: under the same conditions with s < 0, T_i > 0. Theorem folded_twoTime_no_test_le_three: for 1 ≤ n1 ≤ 3 and n2 ≥ 1, if Σ over 2 ≤ k ≤ n1 of c_k T_k takes the same value on every array and on its flip, it is 0 on every array. Theorem folded_twoTime_explicit_test_n1_four: for n1 = 4 and n2 ≥ 1, F = T_2 − T_3 takes the same value on every array and its flip, is nonzero on some array, equals 12 Σ_k w_k x_k (1 − x_k)(1 − 2x_k)(x_k − y_k) on every two-time spectrum, and vanishes on every two-time spectrum satisfying the martingale condition. Theorem twoTime_mispolarization_robust_interior: for 2 ≤ i ≤ n1 − 1, n2 ≥ 1, every real ε, and every spectrum satisfying the martingale condition to which a new-mutation term Σ_m wNew_m B(n2, j, yNew_m) is added in row i = 0, T_i of (1 − ε) S + ε flip(S) is 0. Theorem twoTime_mispolarization_bias_top: for n1 ≥ 2, n2 ≥ 1, ε > 0, and Σ_m wNew_m yNew_m > 0, T_n1 of the same mixture equals ε n1 Σ_m wNew_m yNew_m and is positive. Theorem twoTimeTest2_inbred_shift_neutral: for n1 = 2 with the time-1 genotype of one diploid individual having probabilities (1 − F) B(2, i, x) plus F times (1 − x at i = 0, x at i = 2), and under the martingale condition, T_2 = 2F Σ_k w_k x_k (1 − x_k). Not covered: hypergeometric (without replacement) sampling; samples whose time-1 and time-2 draws are not conditionally independent given the population frequencies; more than two sampling times; the distribution, variance, or power of any statistic; nonlinear tests; diploid selection with dominance and mutation inside the Wright–Fisher chain; and any optimality property of the T_i beyond spanning the annihilator of the stated neutral family."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "The completeness theorem quantifies over a specific two-parameter family of neutral spectra (a time-2 frequency that is r with probability x/r and 0 otherwise, plus new mutations), not over all neutral processes; vanishing on this family is a weaker hypothesis, so the forward direction is at least as strong as one stated for all martingale spectra; that the T_i vanish on every spectrum satisfying the martingale condition is a direct computation, appearing among the compared statements for the interior statistics (twoTime_mispolarization_robust_interior with ε = 0) and for the Wright–Fisher spectra (wf_twoTimeTest_zero_neutral). The two corner bins (absent in both samples, fixed in both samples) are excluded by the hypotheses a(0, 0) = 0 and a(n1, n2) = 0. The weights w_k in the abstract spectra are arbitrary reals and need not be probabilities. Sampling is binomial (with replacement) at each time, independently given the population frequencies, and the Wright–Fisher chain is haploid with selection applied as the multiplicative factor e^s before sampling. The mispolarization parameter ε is any real number, and new mutations are modelled as an additive term in the row of sites absent from the first sample. The statistics T_i are linear functionals of the expected spectrum; no statement concerns their sampling distribution."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: "Agents worked in a Lean 4 and Mathlib toolchain with Lake, the Lean compiler, and the repository's build and checking scripts. They drafted the definitions, statements, and proofs, ported modules between toolchain versions, and repaired build errors."
+    - method: "agent"
+      framework: "AI research agents"
+      tool_setup: "Agents searched the literature, read the cited sources, and drafted the source notes and the informal account in this file."
+  notes: "This repository is published by Cenozoic Works, an organization; X. Lee and N. Volkov, members of Cenozoic Works, are the responsible authors and maintainers and take responsibility for these results. Cenozoic Works directed the project and chose which results to formalize and submit; X. Lee approved the statements and this metadata. The Lean code and most of the prose were drafted by AI agents. Results are attributed to models from Google, OpenAI, Anthropic, Meta, internal models, and human experts. Every proof is checked by the Lean kernel."
+
+review:
+  status: "agent-reviewed"
+  notes: "AI agents, directed by Cenozoic Works, compared each informal statement in this file with the corresponding Lean statement in the Challenge and checked the stated role of each cited source; X. Lee approved the outcome. Mechanical checks at this commit: the Lean kernel on every proof, and Palomar's reusable verification workflow, which compiled this Challenge, built the Solution, ran Comparator on the pair, and replayed the Solution with its independent kernels. No independent human peer review has been performed."
+
+alignment:
+  namespace: "Rhone.Palomar.TwoTimeWFSelectionCompleteness"
+  statements:
+    - source: "This project"
+      lean: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.twoTime_linear_tests_complete_all_n2"
+      module: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher"
+      status: "proved"
+    - source: "This project; Wright 1931"
+      lean: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.wf_twoTimeTest_zero_neutral"
+      module: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher"
+      status: "proved"
+    - source: "This project; Wright 1931"
+      lean: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.wf_twoTimeTest_neg_selected"
+      module: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher"
+      status: "proved"
+    - source: "This project; Wright 1931"
+      lean: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.wf_twoTimeTest_pos_neg_selected"
+      module: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher"
+      status: "proved"
+    - source: "This project"
+      lean: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.folded_twoTime_no_test_le_three"
+      module: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher"
+      status: "proved"
+    - source: "This project"
+      lean: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.folded_twoTime_explicit_test_n1_four"
+      module: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher"
+      status: "proved"
+    - source: "This project"
+      lean: "Rhone.Statistics.SelectionInference.TwoTimeTests.twoTime_mispolarization_robust_interior"
+      module: "Rhone.Statistics.SelectionInference.TwoTimeTests"
+      status: "proved"
+    - source: "This project"
+      lean: "Rhone.Statistics.SelectionInference.TwoTimeTests.twoTime_mispolarization_bias_top"
+      module: "Rhone.Statistics.SelectionInference.TwoTimeTests"
+      status: "proved"
+    - source: "This project; Wright 1921"
+      lean: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher.twoTimeTest2_inbred_shift_neutral"
+      module: "Rhone.Statistics.SelectionInference.TwoTimeWrightFisher"
+      status: "proved"

@@ -5,7 +5,7 @@ Authors: Cenozoic Works
 -/
 module
 
-public import Rhone.Coalescent.FiniteIntervalGenealogyLawSupport
+public import Rhone.Coalescent.FiniteIntervalGenealogy.LawSupport
 
 /-! # Material, carrier, and joint carrier counts of an interval state -/
 @[expose] public section

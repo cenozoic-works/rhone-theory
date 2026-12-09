@@ -26,5 +26,10 @@ public import Rhone.Analysis.Closure.EvRat
 public import Rhone.Analysis.Closure.CFinite
 public import Rhone.Analysis.Rescale
 public import Rhone.Analysis.GenericCoordinates
+public import Rhone.Analysis.SimplexGap
+public import Rhone.Analysis.RoundingError
+public import Rhone.Analysis.PositiveProductError
+public import Rhone.Analysis.ExponentialChordBounds
+public import Rhone.Analysis.ExponentialRemainder
 
 /-! # Analysis: limits, series, asymptotic expansions, integral transforms -/

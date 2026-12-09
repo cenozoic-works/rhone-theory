@@ -30,9 +30,6 @@ theorem LeadPos.toNonneg (h : LeadPos d f) : LeadNonneg d f := by
   obtain ⟨c, hc, hlc⟩ := h
   exact ⟨c, hc.le, hlc⟩
 
-theorem eventually_pos : ∀ᶠ ε : ℝ in 𝓝[>] (0 : ℝ), 0 < ε :=
-  eventually_mem_nhdsWithin
-
 theorem LeadCoeff.congr' (h : LeadCoeff d f c) (he : ∀ᶠ ε in 𝓝[>] (0 : ℝ), f ε = g ε) :
     LeadCoeff d g c := by
   have ht : Tendsto (fun ε => f ε / ε ^ d) (𝓝[>] 0) (𝓝 c) := h
@@ -185,7 +182,7 @@ theorem LeadCoeff.mono_zero (h : LeadCoeff d f c) (hlt : d' < d) : LeadCoeff d' 
   have hmul := hpow.mul ht
   rw [zero_mul] at hmul
   refine Filter.Tendsto.congr' ?_ hmul
-  filter_upwards [eventually_pos] with ε hε
+  filter_upwards [eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)] with ε hε
   have hne : (ε : ℝ) ≠ 0 := ne_of_gt hε
   rw [hk, pow_add]
   field_simp
@@ -203,7 +200,8 @@ theorem LeadPos.eventually_sign (h : LeadPos d f) :
   have hmul : Tendsto (fun ε => (-1 : ℝ) ^ d * (f ε / ε ^ d)) (𝓝[>] (0 : ℝ))
       (𝓝 ((-1 : ℝ) ^ d * c)) := tendsto_const_nhds.mul hlc
   have hev : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < (-1 : ℝ) ^ d * f ε := by
-    filter_upwards [hmul.eventually (eventually_gt_nhds hc), eventually_pos] with ε h1 h2
+    filter_upwards [hmul.eventually (eventually_gt_nhds hc),
+      eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)] with ε h1 h2
     have hpow : (0 : ℝ) < ε ^ d := pow_pos h2 d
     have hx : (-1 : ℝ) ^ d * (f ε / ε ^ d) = ((-1 : ℝ) ^ d * f ε) / ε ^ d := by ring
     rw [hx] at h1
@@ -253,7 +251,7 @@ theorem lead_G (hβ : ∀ k, 0 < β k) (hK : 2 ≤ K) {m : Fin K → ℕ} (hn : 
     refine ⟨((∑ k, m k : ℕ) : ℝ) - 1, by rw [pow_zero, one_mul]; linarith, ?_⟩
     refine LeadCoeff.congr' (leadCoeff_zero (f := fun _ : ℝ => ((∑ k, m k : ℕ) : ℝ) - 1)
       tendsto_const_nhds) ?_
-    filter_upwards [eventually_pos] with ε hε
+    filter_upwards [eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)] with ε hε
     exact (GcoefA_of_mi_one (α := fun k => ε * β k) h1 (ne_of_gt (mul_pos hε (hβ i)))).symm
   · have h2 : 2 ≤ m i := by omega
     have hmi2 : (2 : ℝ) ≤ ((m i : ℕ) : ℝ) := by exact_mod_cast h2
@@ -272,7 +270,7 @@ theorem lead_G (hβ : ∀ k, 0 < β k) (hK : 2 ≤ K) {m : Fin K → ℕ} (hn : 
         (((((∑ k, m k : ℕ) : ℝ) - 1) * β i - (((m i : ℕ) : ℝ) - 1) * ∑ k, β k)
           / (((m i : ℕ) : ℝ) - 1)) := by
       refine Tendsto.congr' ?_ hlim
-      filter_upwards [eventually_pos] with ε hε
+      filter_upwards [eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)] with ε hε
       have hne : (ε : ℝ) ≠ 0 := ne_of_gt hε
       have hD : ε * β i + ((m i : ℕ) : ℝ) - 1 ≠ 0 := by
         have := mul_pos hε (hβ i)
@@ -376,7 +374,7 @@ theorem tendsto_Phi_zero (hβ : ∀ k, 0 < β k) (m : Fin K → ℕ) :
       = (((∑ k, m k : ℕ) : ℝ) - 1) * ((sing m : ℕ) : ℝ) := by ring
   rw [hval] at halt
   refine (halt.mono_left nhdsWithin_le_nhds).congr' ?_
-  filter_upwards [eventually_pos] with ε hε
+  filter_upwards [eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)] with ε hε
   exact (PhiA_ray_alt hβ m hε).symm
 
 theorem lead_Phi_mono (hβ : ∀ k, 0 < β k) (hK : 2 ≤ K) {m : Fin K → ℕ} (hm : Mono m)
@@ -406,7 +404,7 @@ theorem lead_Phi_mono (hβ : ∀ k, 0 < β k) (hK : 2 ≤ K) {m : Fin K → ℕ}
         / (((∑ k, m k : ℕ) : ℝ) - 1) by ring]
     exact div_pos (mul_pos (mul_pos hnpos hn1) (by linarith)) hn1
   · refine Tendsto.congr' ?_ (hlim.mono_left nhdsWithin_le_nhds)
-    filter_upwards [eventually_pos] with ε hε
+    filter_upwards [eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)] with ε hε
     have hne : (ε : ℝ) ≠ 0 := ne_of_gt hε
     have hDpos : (0 : ℝ) < ε * β i₁ + ((∑ k, m k : ℕ) : ℝ) - 1 := by
       have := mul_pos hε (hβ i₁)
@@ -695,7 +693,7 @@ theorem ord_sign_g (hβA : ∀ k, 0 < βA k) (hKA : 2 ≤ KA) (hβB : ∀ k, 0 <
     have hres := hinv.mul hRHS
     rw [zero_add] at hres
     refine hres.congr' ?_
-    filter_upwards [eventually_pos] with ε hε
+    filter_upwards [eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)] with ε hε
     have hstep := hg.step ε hε a b ha hb
     have hMne := ne_of_gt (hMpos ε hε)
     rw [← hstep, ← mul_assoc, inv_mul_cancel₀ hMne, one_mul]

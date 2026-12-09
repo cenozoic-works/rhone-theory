@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.LinkedPairPanel.Challenge",
+  "challenge_module": "Palomar.LinkedPairPanel.Challenge",
   "solution_module": "Palomar.LinkedPairPanel.Solution",
   "theorem_names": [
     "Rhone.Palomar.LinkedPairPanel.panel_eq_iff",

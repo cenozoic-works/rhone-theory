@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Rhone.Unproved.Palomar.PartitionPair.Challenge",
+  "challenge_module": "Palomar.PartitionPair.Challenge",
   "solution_module": "Palomar.PartitionPair.Solution",
   "theorem_names": [
     "Rhone.Palomar.PartitionPair.esf_pair_decomposition",
