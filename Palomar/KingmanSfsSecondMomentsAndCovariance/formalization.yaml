@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Fu's covariance matrix of the site frequency spectrum under Kingman's coalescent, the variances of linear neutrality-test numerators, and covariances under variable population size"
-  description: "This entry formalizes the second moments of the unfolded site frequency spectrum ξ₁, …, ξ_(n−1) under Kingman's coalescent with infinitely many sites. For 1 ≤ i, j ≤ n − 1 and θ ≥ 0, Cov(ξ_i, ξ_j) = δ_ij θ/i + σ_ij θ², with Fu's closed form of σ_ij in terms of harmonic numbers; consequently, for any real weights w, Var(Σ_i w_i ξ_i) = θ Σ_i w_i²/i + θ² Σ_i Σ_j w_i w_j σ_ij. It gives the resulting variances of Fay and Wu's estimator θ_H and of the numerator π − θ_H of their H test, and of the numerators of Fu and Li's tests, S − a₁ξ₁ (D, with the closed form in a₁, a₂, and n) and π − ξ₁ (F). For a coalescent time-changed by a population-size history, the covariance of two spectrum classes equals the covariance of their mutation exposures plus, on the diagonal, the mean exposure. For n = 3, where the constant-size covariance of ξ₁ and ξ₂ is θ²/4 > 0, an explicit two-epoch history makes that covariance strictly negative for every θ > 0."
+  description: "This entry formalizes the second moments of the unfolded site frequency spectrum ξ₁, …, ξ_(n−1) under Kingman's coalescent with infinitely many sites. For 1 ≤ i, j ≤ n − 1 and θ ≥ 0, Cov(ξ_i, ξ_j) = δ_ij θ/i + σ_ij θ², with Fu's closed form of σ_ij in terms of harmonic numbers; consequently, for any real weights w, Var(Σ_i w_i ξ_i) = θ Σ_i w_i²/i + θ² Σ_i Σ_j w_i w_j σ_ij. It gives the resulting variances of Fay and Wu's estimator θ_H and of the numerator π − θ_H of their H test, and of the numerators of Fu and Li's tests, S − a₁ξ₁ (D, with the closed form in a₁, a₂, and n) and π − ξ₁ (F). For a coalescent time-changed by a population-size history, if the square of the total mutation exposure is integrable, the covariance of two spectrum classes equals the covariance of their mutation exposures plus, on the diagonal, the mean exposure. For n = 3, where the constant-size covariance of ξ₁ and ξ₂ is θ²/4 > 0, an explicit two-epoch history makes that covariance strictly negative for every θ > 0."
   authors:
     - "X. Lee"
     - "N. Volkov"
@@ -47,6 +47,12 @@ sources:
     location: "Genetics 141(1), 1995, pp. 413-429"
     relationship: background
     note: "Cited for its correction of the variance of Fu and Li's F statistic; see the note on Fu and Li (1993). Nothing else is drawn from it."
+  - title: "The coalescent"
+    authors: ["J. F. C. Kingman"]
+    id: "doi:10.1016/0304-4149(82)90011-4"
+    location: "Stochastic Processes and their Applications 13(3), 1982, pp. 235-248, sec. 1"
+    relationship: background
+    note: "Kingman's coalescent, the genealogy of markedKingmanLaw and, after a time change, of variableSizeMarkedLaw. Nothing from the paper is formalized."
   - title: "Sampling theory for neutral alleles in a varying environment"
     authors: ["Robert C. Griffiths", "Simon Tavaré"]
     id: "doi:10.1098/rstb.1994.0079"

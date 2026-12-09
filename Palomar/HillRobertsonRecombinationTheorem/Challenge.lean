@@ -324,7 +324,7 @@ theorem exists_hillRobertsonFixation_contDiff_harmonic (σ : ℝ) :
   sorry
 
 /-- Strict complete-linkage Hill–Robertson interference below Kimura's isolated fixation formula.
-Source: durrett2008, §8.3, Theorem 8.15 and p. 337; hill_robertson1966; kimura1962. -/
+Source: durrett2008, §8.3, Theorem 8.15 and p. 337. Background: hill_robertson1966; kimura1962. -/
 theorem hillRobertsonFixation_lt_isolated {σ p q : ℝ}
     (hσ : 0 < σ) (hp : 0 < p) (hpq : p < q) :
     hillRobertsonFixation σ p q < kimuraFixationFn σ p := by
@@ -356,7 +356,7 @@ theorem IsHillRobertsonDiffusionLaw.first_one_before_zero_probability
 
 /-- Path-measure strict Hill–Robertson interference comparing a complete-linkage diffusion law
 strictly below an isolated Wright–Fisher selection diffusion law.
-Source: durrett2008, §8.3, Theorem 8.15 and p. 337; hill_robertson1966. -/
+Source: durrett2008, §8.3, Theorem 8.15 and p. 337. Background: hill_robertson1966. -/
 theorem IsHillRobertsonDiffusionLaw.first_one_before_zero_lt_isolated
     {σ p q : ℝ} (hσ : 0 < σ) (hp : 0 < p) (hpq : p < q)
     {P : Measure C(ℝ≥0, ℝ × ℝ)} {Q : Measure C(ℝ≥0, ℝ)}
@@ -380,7 +380,7 @@ characterization: for every haploid census `N ≥ 1` and selection `s ≥ 0`, fo
 equal-effect labelled chain factorizes as `C.enterProb {Fin.last N} i.1 * equalEffectRatio i`,
 never exceeds isolated focal fixation, and is strictly smaller if and only if both competing
 beneficial haplotypes and selection are strictly positive (`0 < i.2.val ∧ i.2.val < i.1.val ∧ 0 < s`).
-Source: durrett2008, §8.3, Theorem 8.15, pp. 334–337; hill_robertson1966. -/
+Method: durrett2008, §8.3, Theorem 8.15, pp. 334–337. Background: hill_robertson1966. -/
 theorem haploid_completeLinkage_interference_iff {N : ℕ} (hN : 0 < N) {s : ℝ} (hs : 0 ≤ s) :
     ∃ (C : Rhone.MarkovChain.FinChain (Fin (N + 1)))
       (K : Rhone.MarkovChain.FinChain (Rhone.MarkovChain.EqualEffectCount N)),
@@ -403,7 +403,8 @@ interference characterization: for every diploid census `N ≥ 1` and additive s
 (genotype viabilities `1 + 2s, 1 + s, 1`), focal fixation in the equal-effect labelled chain
 factorizes as `C.enterProb {Fin.last (2 * N)} i.1 * equalEffectRatio i`, never exceeds isolated
 focal fixation, and is strictly smaller if and only if `0 < i.2.val ∧ i.2.val < i.1.val ∧ 0 < s`.
-Source: durrett2008, §8.2, p. 322 and §8.3, Theorem 8.15, pp. 334–337; hill_robertson1966. -/
+Method: durrett2008, §8.3, Theorem 8.15, pp. 334–337.
+Background: hill_robertson1966. -/
 theorem diploid_completeLinkage_interference_iff {N : ℕ} (hN : 0 < N) {s : ℝ} (hs : 0 ≤ s) :
     ∃ (C : Rhone.MarkovChain.FinChain (Fin (2 * N + 1)))
       (K : Rhone.MarkovChain.FinChain (Rhone.MarkovChain.EqualEffectCount (2 * N))),
@@ -428,7 +429,7 @@ theorem diploid_completeLinkage_interference_iff {N : ℕ} (hN : 0 < N) {s : ℝ
 /-- Quantitative `4 σ² / (2N)` error bound between finite additive diploid focal fixation under
 `s = σ / (2N)` (`σ / (2N) ≤ 1/8`) and any complete-linkage Hill–Robertson diffusion law started at
 the same grid frequencies `(i.2 / (2N), i.1 / (2N))`.
-Source: durrett2008, §8.3, Theorems 8.14–8.15, eq. (8.12), pp. 334–336. -/
+Model: durrett2008, §8.3, Theorems 8.14–8.15, eq. (8.12), pp. 334–336. -/
 theorem diploid_diffusion_focal_error {N : ℕ} (hN : 0 < N) {σ : ℝ} (hσ : 0 < σ)
     (hσ8 : σ / (2 * N : ℕ) ≤ 1 / 8) (i : Rhone.MarkovChain.EqualEffectCount (2 * N))
     {P : Measure C(ℝ≥0, ℝ × ℝ)}

@@ -187,7 +187,7 @@ namespace Rhone.Coalescent.ExchangeablePartition
 
 open MeasureTheory
 
-/-- Source: berestycki2009, sec. 1.1, 1.1; berestycki2009, Thm 1.1, p. 10. -/
+/-- Source: berestycki2009, sec. 1.1, Thm 1.1, p. 10, and Cor. 1.1, p. 11. -/
 theorem kingman_ranked_paintbox_existsUnique_of_finite (P : Measure EInf) [IsProbabilityMeasure P]
     (hP : ∀ σ : Equiv.Perm ℕ, {i | σ i ≠ i}.Finite → P.map (permAction σ) = P) :
     ∃! ρ : Measure RankedMass, IsProbabilityMeasure ρ ∧ rankedPaintboxMixture ρ = P := by

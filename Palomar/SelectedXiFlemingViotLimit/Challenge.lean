@@ -922,7 +922,8 @@ section MartingaleClosureAndConvergence
 noncomputable local instance ppXiMeas : MeasurableSpace (HalfLineCadlag ℝ) :=
   @borel _ (averagedHalfLineTopology ℝ)
 
-/-- Source: gonzalez_casanova_spano2018, Proposition 3.4, Eqs. 23–24, pp. 17–18. -/
+/-- Source: gonzalez_casanova_spano2018, Remark 3.5, Eq. 24, p. 18 and Lemma 3.6, p. 19.
+Background: ethier_kurtz1986, ch. 4, sec. 4. -/
 theorem existsUnique_selectedXiFVMartingaleLaw
     (Ξ : Measure RankedMass) [IsFiniteMeasure Ξ]
     (sRate : ℕ → ℝ) (hs0 : sRate 0 = 0) (hs_nn : ∀ k, 0 ≤ sRate k)
@@ -944,7 +945,8 @@ open scoped NNReal ENNReal
 
 attribute [local instance] Rhone.Coalescent.ppXiMeas
 
-/-- Source: gonzalez_casanova_spano2018, Prop. 2.9, Eq. 17, p. 15 and Prop. 3.4, Eqs. 23–24. -/
+/-- Source: gonzalez_casanova_spano2018, Definition 3.7, Eqs. 35–36, pp. 24–25 and
+Proposition 3.8, p. 25. Method: gonzalez_casanova_spano2018, Proposition 2.9, Eq. 17, p. 15. -/
 theorem exists_selectedXiFV_moment_duality
     {Ξ : Measure RankedMass} [IsFiniteMeasure Ξ]
     {s : ℕ → ℝ} (hs0 : s 0 = 0) (hs_nn : ∀ m, 0 ≤ s m)

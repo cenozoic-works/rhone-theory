@@ -778,13 +778,13 @@ namespace Rhone.Coalescent
 open MeasureTheory MvPolynomial Set LinearAlgebra.Recursion
 open scoped NNReal BoundedContinuousFunction
 
-/-- Source: berestycki2009, sec. 1.1, Definition 1.1. -/
+/-- Background: berestycki2009, sec. 1.1, Definition 1.1. -/
 local instance ewensFiniteStateMeasurableSpace (n : ℕ) :
     MeasurableSpace (Finpartition (Finset.univ : Finset (Fin n))) := ⊤
 
 variable {KA KB : ℕ}
 
-/-- Source: ethier_kurtz1986, ch. 4, sec. 3. -/
+/-- Model: ethier_kurtz1986, ch. 4, sec. 3. -/
 structure IsTwoLocusProcessLaw (θA θB ρ : ℝ) (πA : Fin KA → ℝ) (πB : Fin KB → ℝ)
     (i₀ : Fin KA) (σ : ℝ) (ν : Measure (Diffusion.gameteSimplex KA KB))
     (P : Measure C(ℝ≥0, Fin KA × Fin KB → ℝ)) : Prop where
@@ -800,7 +800,7 @@ structure IsTwoLocusProcessLaw (θA θB ρ : ℝ) (πA : Fin KA → ℝ) (πB : 
         h (fun j => w (r j)) ∂P = 0
 
 /-- Stationary continuous-time path process law for the finite-type two-locus diffusion.
-Source: ethier_kurtz1986, ch. 4, sec. 9. -/
+Model: ethier_kurtz1986, ch. 4, sec. 9. -/
 def IsProcessStationary (θA θB ρ : ℝ) (πA : Fin KA → ℝ) (πB : Fin KB → ℝ) (i₀ : Fin KA)
     (σ : ℝ) (ν : Measure (Diffusion.gameteSimplex KA KB))
         (P : Measure C(ℝ≥0, Fin KA × Fin KB → ℝ)) :
@@ -980,7 +980,7 @@ noncomputable def eventTransition {N : ℕ} {S : Type*} [DecidableEq S] (u : ℝ
 /-- At any stationary law of the actual finite Moran roster chain (which exists for every
 `N > 0` and `0 < u < 1`), the unordered sample size-profile probabilities at any fixed physical
 embedding `sample : Fin m ↪ Fin N` obey Ewens' sampling formula with `θ = N u / (1 - u)`.
-Source: ewens1972; trajstman1974; kelly1977; berestycki2009. -/
+Source: trajstman1974. Background: ewens1972; kelly1977; berestycki2009. -/
 theorem stationarySampleProfile_eq_esf {N : ℕ} (hN : 0 < N) {u : ℝ}
     (hu : 0 < u) (hu' : u < 1) :
     ∃ (fresh : Roster N → Fin (N + 1)) (C : Rhone.MarkovChain.FinChain (Roster N)),

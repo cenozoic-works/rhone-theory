@@ -156,7 +156,7 @@ section SteinAndGradient
 
 open scoped RealInnerProductSpace Matrix.Norms.L2Operator
 
-/-- Source: lande_arnold1983, pp. 1212–1213, eq. 5b–9. -/
+/-- Source: stein1981_normal_mean. Background: lande_arnold1983. -/
 theorem multivariateGaussian_stein_direction (n : ℕ) (S : Matrix (Fin n) (Fin n) ℝ)
     (hS : S.PosSemidef) (w : V n → ℝ) (hw : ContDiff ℝ 1 w) (m : V n)
     (C D : ℝ) (hwbound : ∀ x, |w x| ≤ C) (hdbound : ∀ x, ‖fderiv ℝ w x‖ ≤ D) (v : V n) :
@@ -164,7 +164,7 @@ theorem multivariateGaussian_stein_direction (n : ℕ) (S : Matrix (Fin n) (Fin 
       ∫ x, fderiv ℝ w (m + x) (Matrix.toEuclideanCLM (𝕜 := ℝ) S v) ∂multivariateGaussian 0 S := by
   sorry
 
-/-- Source: lande_arnold1983, pp. 1212–1213, eq. 5b–9. -/
+/-- Source: stein1981_normal_mean. Background: lande_arnold1983. -/
 theorem phenotypeGaussian_stein_score (n : ℕ) (G E : Matrix (Fin n) (Fin n) ℝ)
     (hG : G.PosSemidef) (hE : E.PosSemidef) (hP : Matrix.det (G + E) ≠ 0)
     (w : V n → ℝ) (hw : ContDiff ℝ 1 w) (m : V n) (C : ℝ)
@@ -174,7 +174,7 @@ theorem phenotypeGaussian_stein_score (n : ℕ) (G E : Matrix (Fin n) (Fin n) �
       ∫ q, fderiv ℝ w (gaussianPhenotype m q) v ∂gaussianParentLaw n G E := by
   sorry
 
-/-- Source: lande_arnold1983, pp. 1212–1213, eq. 5b–9. -/
+/-- Source: lande_arnold1983. -/
 theorem gaussian_nonlinear_average_fitness_gradient (n : ℕ)
     (G E : Matrix (Fin n) (Fin n) ℝ) (hG : G.PosSemidef) (hE : E.PosSemidef)
     (hP : Matrix.det (G + E) ≠ 0) (w : V n → ℝ) (hw : ContDiff ℝ 1 w)
@@ -186,7 +186,7 @@ theorem gaussian_nonlinear_average_fitness_gradient (n : ℕ)
         (∫ q, fderiv ℝ w (gaussianPhenotype m q) ∂gaussianParentLaw n G E) := by
   sorry
 
-/-- Source: lande_arnold1983, pp. 1212–1213, eq. 5b–9; lande1979, eq. 7, p. 404. -/
+/-- Source: lande_arnold1983; lande1979. -/
 theorem gaussian_nonlinear_log_mean_fitness_derivative (n : ℕ)
     (G E : Matrix (Fin n) (Fin n) ℝ) (hG : G.PosSemidef) (hE : E.PosSemidef)
     (hP : Matrix.det (G + E) ≠ 0) (w : V n → ℝ) (hw : ContDiff ℝ 1 w)
@@ -203,7 +203,7 @@ section BreederResponse
 
 open scoped ENNReal
 
-/-- Source: lande_arnold1983, p. 1212, eq. 5b. -/
+/-- Source: lande_arnold1983. -/
 theorem gaussian_conditional_breeding_mean (n : ℕ)
     (G E : Matrix (Fin n) (Fin n) ℝ) (hG : G.PosSemidef) (hE : E.PosSemidef)
     (hP : Matrix.det (G + E) ≠ 0) (m : V n) :
@@ -213,7 +213,7 @@ theorem gaussian_conditional_breeding_mean (n : ℕ)
         (gaussianPhenotype m q - m) := by
   sorry
 
-/-- Source: lande_arnold1983, p. 1212, eq. 2a–6a. -/
+/-- Source: lande_arnold1983. -/
 theorem selectedParent_linear_mean (n : ℕ)
     (G E C : Matrix (Fin n) (Fin n) ℝ) (hG : G.PosSemidef) (hE : E.PosSemidef)
     (hP : Matrix.det (G + E) ≠ 0) (L : GaussianParent n →L[ℝ] V n)
@@ -234,7 +234,7 @@ abbrev mendelianCoin := (PMF.uniformOfFintype (Fin 2)).toMeasure
 abbrev offspringNoiseLaw {n : ℕ} (E : Matrix (Fin n) (Fin n) ℝ) :=
   (mendelianCoin.prod mendelianCoin).prod (multivariateGaussian 0 E)
 
-/-- Source: lande_arnold1983, p. 1212, eq. 6b. -/
+/-- Source: lande_arnold1983. -/
 theorem gaussian_mendelian_nonlinear_response (n : ℕ)
     (G E : Matrix (Fin n) (Fin n) ℝ) (hG : G.PosSemidef) (hE : E.PosSemidef)
     (hP : Matrix.det (G + E) ≠ 0) (w : V n → ℝ) (hw : Measurable w)
@@ -254,7 +254,7 @@ def scalarHeritability (G E : Matrix (Fin 1) (Fin 1) Real) : Real :=
     variance (fun q : GaussianParent 1 => (gaussianBreedingValue q + q.2) 0)
       (gaussianParentLaw 1 G E)
 
-/-- Source: lande_arnold1983, pp. 1212–1213, eq. 5a–6b; lush1937; falconer_mackay1996, ch. 10. -/
+/-- Source: falconer_mackay1996, ch. 11; lande_arnold1983. -/
 theorem gaussian_mendelian_scalar_response (G E : Matrix (Fin 1) (Fin 1) Real)
     (hG : G.PosSemidef) (hE : E.PosSemidef) (hP : Matrix.det (G + E) ≠ 0)
     (w : V 1 → Real) (hw : Measurable w) (hw0 : ∀ z, 0 ≤ w z) (m : V 1)
@@ -302,7 +302,7 @@ def stabilizingFitness (n : ℕ) (S : ℝ) (z : V n) : ℝ :=
   MarkovChain.GaussianHouseOfCards.gaussianFitness S (∑ i, z i)
 
 /--
-Source: bulmer1971, eq. (17), p. 206; bulmer1974, p. 282; turelli2017_infinitesimal, sec. 4, p. 48.
+Source: bulmer1971. Background: bulmer1974; turelli2017_infinitesimal.
 -/
 theorem selected_difference_covariance (n : ℕ) (G E : Matrix (Fin n) (Fin n) ℝ)
     (hG : G.PosSemidef) (w : V n → ℝ) (hw : Measurable w) (hw0 : ∀ z, 0 ≤ w z)
@@ -312,7 +312,7 @@ theorem selected_difference_covariance (n : ℕ) (G E : Matrix (Fin n) (Fin n) �
   sorry
 
 /--
-Source: bulmer1971, eq. (17), p. 206; bulmer1974, p. 282; turelli2017_infinitesimal, sec. 4, p. 48.
+Source: bulmer1971. Background: bulmer1974; turelli2017_infinitesimal.
 -/
 theorem selected_breeding_difference_covariance_zero (n : ℕ)
     (G E : Matrix (Fin n) (Fin n) ℝ) (hG : G.PosSemidef)
@@ -324,7 +324,7 @@ theorem selected_breeding_difference_covariance_zero (n : ℕ)
   sorry
 
 /--
-Source: bulmer1971, eq. (17), p. 206; bulmer1974, p. 282; turelli2017_infinitesimal, sec. 4, p. 48.
+Source: bulmer1971. Background: bulmer1974; turelli2017_infinitesimal.
 -/
 theorem gaussian_input_gamete_covariance (n : ℕ)
     (G E : Matrix (Fin n) (Fin n) ℝ) (hG : G.PosSemidef)
@@ -337,7 +337,7 @@ theorem gaussian_input_gamete_covariance (n : ℕ)
   sorry
 
 /--
-Source: bulmer1971, eq. (17), p. 206; bulmer1974, p. 282; turelli2017_infinitesimal, sec. 4, p. 48.
+Source: bulmer1971. Background: bulmer1974; turelli2017_infinitesimal.
 -/
 theorem gaussian_input_free_assortment_covariance (n : ℕ)
     (G E : Matrix (Fin n) (Fin n) ℝ) (hG : G.PosSemidef) (hE : E.PosSemidef)
@@ -350,7 +350,7 @@ theorem gaussian_input_free_assortment_covariance (n : ℕ)
   sorry
 
 /--
-Source: bulmer1971, eq. (17), p. 206; bulmer1974, p. 282; turelli2017_infinitesimal, sec. 4, p. 48.
+Source: bulmer1971. Background: bulmer1974; turelli2017_infinitesimal.
 -/
 theorem gaussian_input_free_assortment_variance (n : ℕ)
     (G E : Matrix (Fin n) (Fin n) ℝ) (hG : G.PosSemidef) (hE : E.PosSemidef)
@@ -362,8 +362,7 @@ theorem gaussian_input_free_assortment_variance (n : ℕ)
         gaussianSelectedParentLaw n G E w m]/2 + (∑ i, G i i)/2 := by
   sorry
 
-/-- Source: bulmer1971, eq. (17), (22), pp. 206, 208; bulmer1974, p. 282; turelli2017_infinitesimal,
-sec. 4, p. 48. -/
+/-- Source: bulmer1971. Background: bulmer1974; turelli2017_infinitesimal. -/
 theorem gaussian_stabilizing_free_assortment_variance (n : ℕ)
     (G E : Matrix (Fin n) (Fin n) ℝ) (hG : G.PosSemidef) (hE : E.PosSemidef)
     (S : ℝ) (hS : 0 < S) (m : V n) :
@@ -385,24 +384,24 @@ open scoped Topology NNReal ENNReal ProbabilityTheory
 
 section ClassicalBulmer
 
-/-- Source: bulmer1971, eq. (19), p. 207. -/
+/-- Source: bulmer1971. -/
 def selectionIntensity (x : ℝ) : ℝ :=
   gaussianPDFReal 0 1 x / (gaussianReal 0 1).real (Ioi x)
 
-/-- Source: bulmer1971, eq. (20), p. 207. -/
+/-- Source: bulmer1971. -/
 def truncationK (x : ℝ) : ℝ :=
   selectionIntensity x * (selectionIntensity x - x)
 
-/-- Source: bulmer1971, eq. (20), p. 207. -/
+/-- Source: bulmer1971. -/
 theorem truncation_variance_reduction_factor_mem_Ioo (x : ℝ) :
     truncationK x ∈ Ioo 0 1 := by
   sorry
 
-/-- Source: bulmer1971, eq. (22), p. 208; lande1975, p. 225, eq. 2–4. -/
+/-- Source: bulmer1971. Model: lande1975. -/
 def stabilizingK (VP ωSq : ℝ) : ℝ :=
   VP / (VP + ωSq)
 
-/-- Source: bulmer1971, eq. (1)–(3), (17)–(20), pp. 201–207. -/
+/-- Source: bulmer1971. -/
 theorem breeding_value_truncation_shift {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {A E : Ω → ℝ} {vA vE : ℝ≥0}
     (hP : 0 < vA + vE) (hA : HasLaw A (gaussianReal 0 vA) μ)
@@ -414,7 +413,7 @@ theorem breeding_value_truncation_shift {Ω : Type*} [MeasurableSpace Ω]
       -truncationK x * h2 * (vA : ℝ) := by
   sorry
 
-/-- Source: bulmer1971, eq. (22), p. 208; lande1975, p. 225, eq. 2–4. -/
+/-- Source: bulmer1971. Model: lande1975. -/
 theorem breeding_value_stabilizing_shift {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {A E : Ω → ℝ} {vA vE ωSq : ℝ≥0}
     (hP : 0 < vA + vE) (hω : 0 < ωSq)
@@ -432,19 +431,19 @@ theorem breeding_value_stabilizing_shift {Ω : Type*} [MeasurableSpace Ω]
 
 clear_aux_proof_cache
 
-/-- Source: bulmer1971, eq. (17)–(18), p. 206; bulmer1974, eq. (11), p. 285. -/
+/-- Source: bulmer1971. Background: bulmer1974. -/
 def bulmerStep (Vg VE k r d : ℝ) : ℝ :=
   (1 - r) * d - (k / 2) * (Vg + d) ^ 2 / (Vg + d + VE)
 
-/-- Source: bulmer1971, eq. (21), p. 207; bulmer1974, eq. (12), p. 285. -/
+/-- Source: bulmer1971. Background: bulmer1974. -/
 def bulmerEquilibriumVA (Vg VE k r : ℝ) : ℝ :=
   (r * (Vg - VE) + Real.sqrt (r ^ 2 * (Vg + VE) ^ 2 + 2 * r * k * Vg * VE)) / (2 * r + k)
 
-/-- Source: bulmer1971, eq. (21), p. 207; bulmer1974, eq. (12), p. 285. -/
+/-- Source: bulmer1971. Background: bulmer1974. -/
 def bulmerEquilibriumD (Vg VE k r : ℝ) : ℝ :=
   bulmerEquilibriumVA Vg VE k r - Vg
 
-/-- Source: bulmer1971, eq. (21), p. 207; bulmer1974, eq. (12), p. 285. -/
+/-- Source: bulmer1971. Background: bulmer1974. -/
 theorem bulmer_equilibrium_strict_reduction {Vg VE k r : ℝ}
     (hVg : 0 < Vg) (hVE : 0 ≤ VE) (hk : k ∈ Ioo 0 1) (hr : r ∈ Ioc 0 (1 / 2)) :
     bulmerEquilibriumD Vg VE k r < 0 ∧
@@ -453,7 +452,7 @@ theorem bulmer_equilibrium_strict_reduction {Vg VE k r : ℝ}
       bulmerEquilibriumVA Vg VE k r < Vg := by
   sorry
 
-/-- Source: bulmer1971, eq. (21), p. 207; bulmer1974, eq. (12), p. 285. -/
+/-- Source: bulmer1971. Background: bulmer1974. -/
 theorem bulmer_equilibrium_unique {Vg VE k r : ℝ}
     (hVg : 0 < Vg) (hVE : 0 ≤ VE) (hk : k ∈ Ioo 0 1) (hr : r ∈ Ioc 0 (1 / 2)) :
     ∃! d, -Vg < d ∧ bulmerStep Vg VE k r d = d := by

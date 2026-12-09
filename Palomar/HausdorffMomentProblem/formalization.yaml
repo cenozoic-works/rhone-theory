@@ -20,9 +20,9 @@ sources:
   - title: "Summationsmethoden und Momentfolgen. I"
     authors: ["Felix Hausdorff"]
     id: "doi:10.1007/BF01378337"
-    location: "Mathematische Zeitschrift 9 (1921), pp. 74–109: the characterization of moment sequences on [0, 1] by complete monotonicity"
+    location: "Mathematische Zeitschrift 9 (1921), pp. 74–109: Satz III, §10, pp. 98–102 (the totally monotone case is proved on pp. 99–102)"
     relationship: formalizes
-    note: "The original source of the theorem that a real sequence is the moment sequence of a nonnegative measure on [0, 1] if and only if it is completely monotone, and that the measure is then unique. hausdorff_moment_existsUnique formalizes the direction from complete monotonicity to a unique representing measure, with the measure written as a finite Borel measure on ℝ rather than through a monotone function and a Stieltjes integral; eq_of_moments_eq is the uniqueness statement for arbitrary finite measures on [0, 1]. The converse direction is not formalized. The theorem number within the paper was not rechecked against the printed text and is not given. The Lean proof uses Bernstein polynomials, the Weierstrass approximation theorem, and the Riesz–Markov–Kakutani theorem, and is not a transcription of Hausdorff's proof."
+    note: "The original source of the theorem that a real sequence is the moment sequence of a nonnegative measure on [0, 1] if and only if it is completely monotone, and that the measure is then unique. hausdorff_moment_existsUnique formalizes the direction from complete monotonicity to a unique representing measure, with the measure written as a finite Borel measure on ℝ rather than through a monotone function and a Stieltjes integral; eq_of_moments_eq is the uniqueness statement for arbitrary finite measures on [0, 1]. The converse direction is not formalized. Hausdorff states Satz III for C-sequences, represented by functions of bounded variation; he first proves it for totally monotone sequences, concluding on p. 102 that every totally monotone sequence is the moment sequence of a uniquely determined nondecreasing function, and only that case is formalized. The Lean proof uses Bernstein polynomials, the Weierstrass approximation theorem, and the Riesz–Markov–Kakutani theorem, and is not a transcription of Hausdorff's proof."
   - title: "formal-papers (PaperLib)"
     authors: ["Google DeepMind"]
     type: other
@@ -68,7 +68,7 @@ related_formalizations:
     note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
 
 status:
-  scope: "Objects. Δ is Mathlib's forward difference with step 1, Δm(n) = m(n + 1) − m(n), and Δ^j is its j-th iterate. A finite Borel measure μ on ℝ is concentrated on [0, 1] when μ([0, 1]ᶜ) = 0; its n-th moment is the Bochner integral of x^n. expNeg(t) = e^(−t) for t in [0, ∞], with expNeg(∞) = 0, defined through the extended reals. Theorem hausdorff_moment_existsUnique: for every m : ℕ → ℝ with 0 ≤ (−1)^j Δ^j m(n) for all natural numbers j and n, there is exactly one measure μ on ℝ that is finite, concentrated on [0, 1], and satisfies m(n) = ∫ x^n dμ for every n. Theorem eq_of_moments_eq: two finite Borel measures on ℝ concentrated on [0, 1] whose n-th moments agree for every n are equal. Theorem eq_of_lintegral_expNeg_pow_eq: if μ and ν are Borel measures on [0, ∞] × [0, ∞], μ is finite, and the lower Lebesgue integrals of expNeg(s)^m expNeg(t)^n under μ and ν agree for all natural numbers m and n, then μ = ν; finiteness of ν follows from the case m = n = 0. Not covered: the necessity direction of Hausdorff's theorem (moments of a finite measure on [0, 1] are completely monotone); the representation of sequences of bounded variation by signed measures (Part II of Hausdorff's paper); the Hamburger and Stieltjes moment problems; Hausdorff moment problems on [0, 1]^d; and the Bernstein–Widder theorem for completely monotone functions."
+  scope: "Objects. Δ is Mathlib's forward difference with step 1, Δm(n) = m(n + 1) − m(n), and Δ^j is its j-th iterate. A finite Borel measure μ on ℝ is concentrated on [0, 1] when μ([0, 1]ᶜ) = 0; its n-th moment is the Bochner integral of x^n. expNeg(t) = e^(−t) for t in [0, ∞], with expNeg(∞) = 0, defined through the extended reals. Theorem hausdorff_moment_existsUnique: for every m : ℕ → ℝ with 0 ≤ (−1)^j Δ^j m(n) for all natural numbers j and n, there is exactly one measure μ on ℝ that is finite, concentrated on [0, 1], and satisfies m(n) = ∫ x^n dμ for every n. Theorem eq_of_moments_eq: two finite Borel measures on ℝ concentrated on [0, 1] whose n-th moments agree for every n are equal. Theorem eq_of_lintegral_expNeg_pow_eq: if μ and ν are Borel measures on [0, ∞] × [0, ∞], μ is finite, and the lower Lebesgue integrals of expNeg(s)^m expNeg(t)^n under μ and ν agree for all natural numbers m and n, then μ = ν; finiteness of ν follows from the case m = n = 0. Not covered: the necessity direction of Hausdorff's theorem (moments of a finite measure on [0, 1] are completely monotone); the general case of Hausdorff's Satz III, which represents C-sequences by functions of bounded variation (signed measures); the Hamburger and Stieltjes moment problems; Hausdorff moment problems on [0, 1]^d; and the Bernstein–Widder theorem for completely monotone functions."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -93,11 +93,11 @@ review:
 alignment:
   namespace: "Rhone.Analysis.HausdorffMoment"
   statements:
-    - source: "Hausdorff 1921, Part I (sufficiency and uniqueness)"
+    - source: "Hausdorff 1921, Satz III, pp. 98–102 (totally monotone case: existence and uniqueness)"
       lean: "Rhone.Analysis.HausdorffMoment.hausdorff_moment_existsUnique"
       module: "Rhone.Analysis.HausdorffMoment"
       status: "proved"
-    - source: "Hausdorff 1921, Part I (uniqueness)"
+    - source: "Hausdorff 1921, §10, pp. 100–101 (uniqueness of the representing function)"
       lean: "Rhone.Analysis.HausdorffMoment.eq_of_moments_eq"
       module: "Rhone.Analysis.HausdorffMoment"
       status: "proved"

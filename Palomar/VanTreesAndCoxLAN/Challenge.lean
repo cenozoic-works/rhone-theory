@@ -257,7 +257,7 @@ noncomputable def qmdInformation {Ω E : Type*} [MeasurableSpace Ω]
 clear_aux_proof_cache
 set_main_module Palomar.VanTreesAndCoxLAN.Challenge
 
-/-- Source: gill_levit1995_van_trees, sec. 2 eq. (3). -/
+/-- Source: vantrees1968_part1, ch. 2; gill_levit1995_van_trees. -/
 theorem vanTrees_joint {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (M : BayesianDensity μ) (T : Ω → ℝ)
     (hT : BayesianEstimatorRegular M T) :
@@ -286,7 +286,7 @@ theorem coxReplicateLaw_eq_withDensity (ρ : Measure ℝ≥0) [IsProbabilityMeas
         (fun z => ENNReal.ofReal (Real.exp (∑ k : Fin n, coxLogRatio t (z k)))) := by
   sorry
 
-/-- Source: hoepfner2021_lan_notes, sec. 8. -/
+/-- Background: vandervaart1998, ch. 7; hoepfner2021_lan_notes, sec. 8. -/
 theorem cox_replicates_lan {Ω : Type*} [MeasurableSpace Ω]
     (ρ : Measure ℝ≥0) [IsProbabilityMeasure ρ]
     (hρ : Integrable (fun a : ℝ≥0 => (a : ℝ)) ρ)
@@ -296,7 +296,7 @@ theorem cox_replicates_lan {Ω : Type*} [MeasurableSpace Ω]
     HasScalarLAN P (coxLocalLogRatio Z) (coxCentralSequence Z) (coxInformation ρ) := by
   sorry
 
-/-- Source: hoepfner2021_lan_notes, sec. 8. -/
+/-- Background: vandervaart1998, ch. 7; hoepfner2021_lan_notes, sec. 8. -/
 theorem cox_replicates_lan_sequential {Ω : Type*} [MeasurableSpace Ω]
     (ρ : Measure ℝ≥0) [IsProbabilityMeasure ρ]
     (hρ : Integrable (fun a : ℝ≥0 => (a : ℝ)) ρ)

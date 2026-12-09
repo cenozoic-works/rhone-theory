@@ -208,15 +208,16 @@ open Rhone.MarkovChain
 
 /-- Exact vanishing of every two-time test (`2 ≤ i ≤ n1`) under arbitrary neutral
 variable-population-size Wright–Fisher evolution.
-Source: wright1931; jewett_steinruecken_song2016. -/
+Background: wright1931; jewett_steinruecken_song2016. -/
 theorem wf_twoTimeTest_zero_neutral {K : ℕ} (N : Fin (K + 1) → ℕ) (hN : ∀ t, 0 < N t)
     (μ0 : Law (Fin (N 0 + 1))) {n1 n2 i : ℕ} (hi2 : 2 ≤ i) (hin : i ≤ n1) (hn2 : 1 ≤ n2) :
     twoTimeTest n1 n2 (wfTwoTimeSpectrum N 0 μ0 n1 n2) i = 0 := by
   sorry
 
 /-- Strict negativity of every two-time test (`2 ≤ i ≤ n1`) under positive selection (`s > 0`,
-`K ≥ 1`) for any positive census trajectory `N` and interior-supported initial law `μ0`.
-Source: wright1931; jewett_steinruecken_song2016. -/
+`K ≥ 1`) for any positive census trajectory `N` and initial law `μ0` that charges an interior
+count.
+Background: wright1931; jewett_steinruecken_song2016. -/
 theorem wf_twoTimeTest_neg_selected {K : ℕ} (N : Fin (K + 1) → ℕ) (hN : ∀ t, 0 < N t)
     (hK : 1 ≤ K) {s : ℝ} (hs : 0 < s) (μ0 : Law (Fin (N 0 + 1)))
     (hsupp : ∃ k0 : Fin (N 0 + 1), 0 < μ0.mass k0 ∧ 0 < (k0 : ℕ) ∧ (k0 : ℕ) < N 0)
@@ -225,8 +226,9 @@ theorem wf_twoTimeTest_neg_selected {K : ℕ} (N : Fin (K + 1) → ℕ) (hN : �
   sorry
 
 /-- Strict positivity of every two-time test (`2 ≤ i ≤ n1`) under purifying selection (`s < 0`,
-`K ≥ 1`) for any positive census trajectory `N` and interior-supported initial law `μ0`.
-Source: wright1931; jewett_steinruecken_song2016. -/
+`K ≥ 1`) for any positive census trajectory `N` and initial law `μ0` that charges an interior
+count.
+Background: wright1931; jewett_steinruecken_song2016. -/
 theorem wf_twoTimeTest_pos_neg_selected {K : ℕ} (N : Fin (K + 1) → ℕ) (hN : ∀ t, 0 < N t)
     (hK : 1 ≤ K) {s : ℝ} (hs : s < 0) (μ0 : Law (Fin (N 0 + 1)))
     (hsupp : ∃ k0 : Fin (N 0 + 1), 0 < μ0.mass k0 ∧ 0 < (k0 : ℕ) ∧ (k0 : ℕ) < N 0)
@@ -234,10 +236,11 @@ theorem wf_twoTimeTest_pos_neg_selected {K : ℕ} (N : Fin (K + 1) → ℕ) (hN 
     0 < twoTimeTest n1 n2 (wfTwoTimeSpectrum N s μ0 n1 n2) i := by
   sorry
 
-/-- General completeness of `twoTimeTest` across ALL sample sizes `n1 ≥ 1, n2 ≥ 1`: every linear
-functional on `(n1 + 1) × (n2 + 1)` joint two-time allele counts vanishing on all neutral
-martingale spectra is a linear combination of `twoTimeTest n1 n2 · k` for `2 ≤ k ≤ n1`.
-Source: jewett_steinruecken_song2016; wright1931. -/
+/-- Completeness of `twoTimeTest` for all sample sizes `n1 ≥ 1, n2 ≥ 1`: a linear functional on
+`(n1 + 1) × (n2 + 1)` joint two-time allele counts with zero coefficients on the two corner bins
+vanishes on every neutral spectrum `neutralMartSpec` if and only if it is a linear combination of
+`twoTimeTest n1 n2 · k` for `2 ≤ k ≤ n1`.
+Background: jewett_steinruecken_song2016; wright1931. -/
 theorem twoTime_linear_tests_complete_all_n2 {n1 n2 : ℕ} (hn1 : 1 ≤ n1) (hn2 : 1 ≤ n2)
     (a : Fin (n1 + 1) → Fin (n2 + 1) → ℝ)
     (ha00 : a 0 0 = 0) (hann : a (Fin.last n1) (Fin.last n2) = 0) :
@@ -278,7 +281,7 @@ theorem folded_twoTime_explicit_test_n1_four {n2 : ℕ} (hn2 : 1 ≤ n2) :
 /-- Exact neutral inbreeding confounding shift at `n1 = 2`: departure from Hardy–Weinberg
 proportions by Wright's inbreeding coefficient `F` shifts `twoTimeTest 2 n2 · 2` by
 `2 * F * ∑ k, w k * x k * (1 - x k)` even under exact neutrality.
-Source: wright1921_inbreeding. -/
+Background: wright1921_inbreeding. -/
 theorem twoTimeTest2_inbred_shift_neutral {ι : Type*} [Fintype ι] {n2 : ℕ} (hn2 : 1 ≤ n2)
     (F : ℝ) (w x y : ι → ℝ)
     (hmart : ∀ a : ℝ,

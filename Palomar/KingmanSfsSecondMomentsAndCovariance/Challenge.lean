@@ -800,14 +800,14 @@ namespace Rhone.Statistics
 open MeasureTheory ProbabilityTheory Finset Coalescent
 open scoped NNReal
 
-/-- Source: fu1995, eq. (1)–(3), pp. 174–175. -/
+/-- Source: fu1995. -/
 theorem markedKingmanSfs_covariance {n i j : ℕ} (hi : 1 ≤ i) (hin : i < n) (hj : 1 ≤ j)
     (hjn : j < n) (θ : ℝ≥0) :
     cov[markedKingmanSfs n i, markedKingmanSfs n j; markedKingmanLaw n θ] =
       (if i = j then (θ : ℝ) / i else 0) + fuSigma n i j * (θ : ℝ) ^ 2 := by
   sorry
 
-/-- Source: fu1995, p. 175, eq. (1), p. 174; durrett2008, eq. (2.27)–(2.28). -/
+/-- Source: fu1995. Background: durrett2008, ch. 2. -/
 theorem markedKingman_linear_sfs_variance (n : ℕ) (w : ℕ → ℝ) (θ : ℝ≥0) :
     ProbabilityTheory.variance
         (fun x => ∑ i ∈ Icc 1 (n - 1), w i * markedKingmanSfs n i x) (markedKingmanLaw n θ) =
@@ -815,7 +815,7 @@ theorem markedKingman_linear_sfs_variance (n : ℕ) (w : ℕ → ℝ) (θ : ℝ�
         (θ : ℝ) ^ 2 * ∑ i ∈ Icc 1 (n - 1), ∑ j ∈ Icc 1 (n - 1), w i * w j * fuSigma n i j := by
   sorry
 
-/-- Source: fu1995, p. 175, eq. (1), p. 174; durrett2008, Thm 2.2; durrett2008, eq. (2.22). -/
+/-- Source: fu1995. Background: durrett2008, ch. 2. -/
 theorem markedKingman_fayWu_variance {n : ℕ} (hn : 2 ≤ n) (θ : ℝ≥0) :
     ProbabilityTheory.variance
         (fun x => (2 / ((n : ℝ) * ((n : ℝ) - 1))) *
@@ -825,7 +825,7 @@ theorem markedKingman_fayWu_variance {n : ℕ} (hn : 2 ≤ n) (θ : ℝ≥0) :
           (2 * (j : ℝ) ^ 2 / ((n : ℝ) * ((n : ℝ) - 1))) * fuSigma n i j := by
   sorry
 
-/-- Source: fu1995, pp. 175–176, eq. (1), p. 174; durrett2008, Thm 2.2. -/
+/-- Source: fu1995. Background: durrett2008, ch. 2. -/
 theorem markedKingman_fayWuNumerator_variance {n : ℕ} (hn : 2 ≤ n) (θ : ℝ≥0) :
     ProbabilityTheory.variance
         (fun x => markedKingmanPi n x - (2 / ((n : ℝ) * ((n : ℝ) - 1))) *
@@ -836,7 +836,7 @@ theorem markedKingman_fayWuNumerator_variance {n : ℕ} (hn : 2 ≤ n) (θ : ℝ
             (2 * (j : ℝ) * ((n : ℝ) - 2 * j) / ((n : ℝ) * ((n : ℝ) - 1))) * fuSigma n i j := by
   sorry
 
-/-- Source: fu_li1993, p. 697, eq. (31). -/
+/-- Source: fu_li1993. -/
 theorem markedKingman_fuLiDNumerator_variance {n : ℕ} (hn : 3 ≤ n) (θ : ℝ≥0) :
     ProbabilityTheory.variance (fuLiDNumerator n) (markedKingmanLaw n θ) =
       (tajimaA1 n : ℝ) * ((tajimaA1 n : ℝ) - 1) * (θ : ℝ) +
@@ -845,7 +845,7 @@ theorem markedKingman_fuLiDNumerator_variance {n : ℕ} (hn : 3 ≤ n) (θ : ℝ
             (((n : ℝ) - 1) * ((n : ℝ) - 2)) - ((n : ℝ) + 1) / ((n : ℝ) - 1))) * (θ : ℝ) ^ 2 := by
   sorry
 
-/-- Source: fu1995, eq. (1)–(3), (12), pp. 174–176; durrett2008, Thm 2.2; fu_li1993, p. 701. -/
+/-- Source: fu1995; fu_li1993. Background: durrett2008, ch. 2. -/
 theorem markedKingman_fuLiFNumerator_variance {n : ℕ} (hn : 2 ≤ n) (θ : ℝ≥0) :
     ProbabilityTheory.variance (fuLiFNumerator n) (markedKingmanLaw n θ) =
       (((n : ℝ) + 1) / (3 * ((n : ℝ) - 1)) - 4 / (n : ℝ) + 1) * (θ : ℝ) +
@@ -864,7 +864,7 @@ open Coalescent Finset MeasureTheory ProbabilityTheory Rhone.Probability
 open Identifiability
 open scoped NNReal
 
-/-- Source: fu1995, eq. (1)–(3); griffiths_tavare1994, sec. 2. -/
+/-- Model: griffiths_tavare1994, sec. 2. Method: fu1995. -/
 theorem variableSizeMarkedSfs_covariance {ν : ℝ → ℝ} (hν : IsSizeFunction ν)
     (n i j : ℕ) (θ : ℝ≥0)
     (h₂ : Integrable (fun q => variableSizeMutationExposure n θ q ^ 2) (variableSizeLaw n ν)) :
@@ -873,7 +873,7 @@ theorem variableSizeMarkedSfs_covariance {ν : ℝ → ℝ} (hν : IsSizeFunctio
         if i = j then (∫ q, variableSizeBinExposure n i θ q ∂variableSizeLaw n ν) else 0 := by
   sorry
 
-/-- Source: kingman1982, sec. 1; griffiths_tavare1994, sec. 2. -/
+/-- Model: kingman1982, sec. 1; griffiths_tavare1994, sec. 2. -/
 theorem variableSizeMarkedThreeSfs_negative_covariance (θ : ℝ≥0) (hθ : 0 < θ) :
     cov[markedKingmanSfs 3 1, markedKingmanSfs 3 2;
       variableSizeMarkedLaw 3 (piecewiseSize 1 threeCovarianceSignChanges threeCovarianceSignSizes)

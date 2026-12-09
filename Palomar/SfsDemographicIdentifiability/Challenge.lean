@@ -636,7 +636,7 @@ open MeasureTheory ProbabilityTheory Finset MarkovChain Coalescent Rhone.Combina
 open Probability Filter
 open scoped ENNReal NNReal Topology
 
-/-- Source: myers_fefferman_patterson2008, secs. 3–5, eq. (20)–(24), Appendix Thm 1. -/
+/-- Source: myers_fefferman_patterson2008. -/
 theorem exists_size_ne_one_sfs_eq_constant_all_sizes {ε : ℝ} (hε : 0 < ε) :
     ∃ ν : ℝ → ℝ, IsSizeFunction ν ∧ Continuous ν ∧ (∀ t, |ν t - 1| ≤ ε) ∧
       (∃ s t : ℝ, 0 ≤ s ∧ s < t ∧ ∀ u ∈ Set.Ioo s t, ν u ≠ 1) ∧
@@ -664,7 +664,7 @@ namespace Rhone.Statistics.Identifiability
 open Coalescent Filter Finset Matrix MeasureTheory Set
 open scoped NNReal Topology
 
-/-- Source: bhaskar_song2014. -/
+/-- Source: bhaskar_song2014, Thm. 5 and Cor. 7. -/
 theorem piecewiseSize_eq_of_epoch_clock_samples {K L : ℕ} {c a d b : ℕ → ℝ}
     (h₁ : IsEpochSchedule K c a) (h₂ : IsEpochSchedule L d b)
     (R : Finset ℝ) (hR : K + L + 1 ≤ R.card) (hpos : ∀ r ∈ R, 0 < r)
@@ -672,7 +672,7 @@ theorem piecewiseSize_eq_of_epoch_clock_samples {K L : ℕ} {c a d b : ℕ → �
     piecewiseSize K c a = piecewiseSize L d b := by
   sorry
 
-/-- Source: bhaskar_song2014. -/
+/-- Source: bhaskar_song2014, Lemma 1 and Cor. 7. -/
 theorem piecewiseSize_eq_of_epoch_mean_sfs {K L n : ℕ} {c a d b : ℕ → ℝ}
     (h₁ : IsEpochSchedule K c a) (h₂ : IsEpochSchedule L d b) (hn : K + L + 2 ≤ n)
     (θ : ℝ≥0) (hθ : (θ : ℝ) ≠ 0)
@@ -682,7 +682,7 @@ theorem piecewiseSize_eq_of_epoch_mean_sfs {K L n : ℕ} {c a d b : ℕ → ℝ}
     piecewiseSize K c a = piecewiseSize L d b := by
   sorry
 
-/-- Source: wakeley2009, sec. 3.2; myers_fefferman_patterson2008, secs. 3–5. -/
+/-- Source: rosen_bhaskar_roch_song2018, Prop. 3.3. Background: myers_fefferman_patterson2008. -/
 theorem exists_positive_epochs_kingman_moments_iff {m : ℕ} (A : ℝ) (y : Fin m → ℝ) :
     (∃ (n : ℕ) (c a : ℕ → ℝ), IsEpochSchedule n c a ∧
       clockLaplace (piecewiseSize n c a) 1 = A ∧

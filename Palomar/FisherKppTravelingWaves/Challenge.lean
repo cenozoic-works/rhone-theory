@@ -21,7 +21,7 @@ namespace Rhone.Dynamics.FisherKPPWave
 open Filter
 open scoped Topology
 
-/-- Source: fisher1937_wave, pp. 355–369. -/
+/-- Source: fisher1937_wave, pp. 355–369; kolmogorov_petrovsky_piskunov1937, pp. 1–25. -/
 theorem squared_speed_bound (D s v : ℝ) (hD : 0 < D) (hs : 0 < s)
     (p dp ddp : ℝ → ℝ) (hp : ∀ x, HasDerivAt p (dp x) x)
     (hdp : ∀ x, HasDerivAt dp (ddp x) x)
@@ -65,12 +65,13 @@ def ablowitzZeppetellaProfile (ξ : ℝ) : ℝ :=
 def ablowitzZeppetellaWave (x t : ℝ) : ℝ :=
   ablowitzZeppetellaProfile (x - (5 / Real.sqrt 6) * t)
 
-/-- Source: fisher1937_wave, pp. 355–369; etheridge2011, ch. 6. -/
+/-- Source: fisher1937_wave, pp. 355–369. Background: etheridge2011, ch. 6. -/
 theorem traveling_wave_pde_iff_ode (D r c : ℝ) (U : ℝ → ℝ) :
     IsFisherKppPdeSol D r (fun x t ↦ U (x - c * t)) ↔ IsFisherKppWaveOde D r c U := by
   sorry
 
-/-- Source: fisher1937_wave, pp. 355–369; etheridge2011, ch. 6. -/
+/-- Source: fisher1937_wave, pp. 355–369; kolmogorov_petrovsky_piskunov1937, pp. 1–25.
+Background: etheridge2011, ch. 6. -/
 theorem no_positive_tail_below_critical_speed {D r c : ℝ}
     (hD : 0 < D) (hr : 0 < r) (hc0 : 0 ≤ c) (hc : c < criticalSpeed D r)
     {U : ℝ → ℝ} (hode : IsFisherKppWaveOde D r c U)
@@ -93,7 +94,8 @@ namespace Rhone.Dynamics.FisherKppExistence
 open Filter
 open scoped Topology
 
-/-- Source: fisher1937_wave, pp. 355–369; etheridge2011, ch. 6. -/
+/-- Source: fisher1937_wave, pp. 355–369; kolmogorov_petrovsky_piskunov1937, pp. 1–25.
+Background: etheridge2011, ch. 6. -/
 theorem exists_fisherKpp_travelingWave {D r c : ℝ}
     (hD : 0 < D) (hr : 0 < r) (hc : 2 * Real.sqrt (D * r) ≤ c) :
     ∃ u : ℝ → ℝ,
@@ -104,7 +106,8 @@ theorem exists_fisherKpp_travelingWave {D r c : ℝ}
       Tendsto u atTop (𝓝 0) := by
   sorry
 
-/-- Source: fisher1937_wave, pp. 355–369; etheridge2011, ch. 6. -/
+/-- Source: fisher1937_wave, pp. 355–369; kolmogorov_petrovsky_piskunov1937, pp. 1–25.
+Background: etheridge2011, ch. 6. -/
 theorem exists_fisherKpp_pde_travelingWave {D r c : ℝ}
     (hD : 0 < D) (hr : 0 < r) (hc : 2 * Real.sqrt (D * r) ≤ c) :
     ∃ u : ℝ → ℝ,

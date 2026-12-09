@@ -723,7 +723,8 @@ theorem ewensPartitionLaw_unique {θ : ℝ} (hθ : 0 < θ) (ν κ : Measure EInf
   sorry
 
 /--
-Source: berestycki2009, sec. 1.1, Definition 1.1; berestycki2009, sec. 1.3.1, Thm 1.6, pp. 17–19. -/
+Source: berestycki2009, sec. 1.3.1, Thms 1.5 and 1.6, pp. 17–19. Background: berestycki2009,
+sec. 1.1, Definition 1.1, p. 8. -/
 theorem ewensPartitionLaw_sampling {θ : ℝ} (hθ : 0 < θ) (ν : Measure EInf)
     (hν : ∀ n, ν.map (finitePartitionRestriction n) = (crpPartition hθ n).toMeasure)
     {n : ℕ} (e : Fin n ↪ ℕ) :
@@ -732,7 +733,8 @@ theorem ewensPartitionLaw_sampling {θ : ℝ} (hθ : 0 < θ) (ν : Measure EInf)
   sorry
 
 /--
-Source: berestycki2009, sec. 1.1, Definition 1.1; berestycki2009, sec. 1.3.1, Thm 1.6, pp. 17–19. -/
+Source: berestycki2009, sec. 1.3.1, eq. (8) and the paragraph after it, Thms 1.5 and 1.6,
+pp. 17–19. Background: berestycki2009, sec. 1.1, Definition 1.1, p. 8. -/
 theorem infiniteEwensLaw_existsUnique {θ : ℝ} (hθ : 0 < θ) :
     ∃! ν : Measure EInf, IsProbabilityMeasure ν ∧
       (∀ n, ν.map (finitePartitionRestriction n) = (crpPartition hθ n).toMeasure) ∧

@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "The two-locus Wright–Fisher diffusion generator: a stationary law exists, and is unique without selection"
-  description: "This entry proves existence, and uniqueness in the neutral case, of the stationary law of the generator of the two-locus Wright–Fisher diffusion with K_A and K_B alleles, parent-independent mutation, recombination, and genic selection on one allele at the first locus. The state is the simplex of gamete frequencies x_ij. Stationarity is in generator form: a probability measure ν on the simplex is stationary when the integral of L_σ f against ν is 0 for every real polynomial f in the gamete frequencies. For nonnegative mutation and recombination rates and target vectors that are probability vectors, a stationary law exists for every real selection coefficient σ. Without selection (σ = 0), with both mutation rates positive and target vectors summing to 1, any two stationary laws are equal. Stationarity as invariance under the semigroup of a constructed process is not part of the entry."
+  description: "This entry proves existence, and uniqueness in the neutral case, of the stationary law of the generator of the two-locus Wright–Fisher diffusion with K_A and K_B alleles, parent-independent mutation, recombination, and genic selection on one allele at the first locus. The state is the simplex of gamete frequencies x_ij. Stationarity is in generator form: a probability measure ν on the simplex is stationary when the integral of L_σ f against ν is 0 for every real polynomial f in the gamete frequencies. For nonnegative mutation and recombination rates and target vectors that are probability vectors, a stationary law exists for every real selection coefficient σ. Without selection (σ = 0), with both mutation rates positive, recombination rate ρ ≥ 0, and target vectors summing to 1, any two stationary laws are equal. Stationarity as invariance under the semigroup of a constructed process is not part of the entry."
   authors:
     - "X. Lee"
     - "N. Volkov"
@@ -39,7 +39,7 @@ sources:
     id: "doi:10.1239/jap/1363784437"
     location: "Journal of Applied Probability 50(1):256–271, 2013; abstract only"
     relationship: background
-    note: "Survey of the moments of the two-locus Wright–Fisher diffusion and of their duality with the ancestral recombination graph: the link between stationary moments and the sampling recursion used in the uniqueness proof. No statement is transcribed from it."
+    note: "Studies the moments of the two-locus Wright–Fisher diffusion and their duality with the ancestral recombination graph: the link between stationary moments and the sampling recursion used in the uniqueness proof. No statement is transcribed from it."
     author_endorsement: "not-contacted"
   - title: "Markov Processes: Characterization and Convergence"
     authors: ["Stewart N. Ethier", "Thomas G. Kurtz"]
@@ -59,7 +59,7 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 fidelity:
-  divergences: "Stationarity is the generator form, ∫ L_σ f dν = 0 for every polynomial f, not invariance under a process semigroup; by Echeverría's theorem these agree when the martingale problem is well posed, which this entry does not prove. The generator is written at twice the usual time scale (second-order coefficient x_g([g = h] − x_h) rather than half of it); it is twice the usual generator with rates θ_A/2, θ_B/2, ρ/2, and σ/2, and multiplying a generator by a positive constant does not change its stationary laws. Mutation is parent-independent with target vectors π_A, π_B; selection is genic on one allele of the first locus. stationaryLaw_unique_of_zero does not assume that the entries of the target vectors are nonnegative. Laws are measures on the simplex as a subtype of the gamete-frequency space, with the subspace σ-algebra."
+  divergences: "Stationarity is the generator form, ∫ L_σ f dν = 0 for every polynomial f, not invariance under a process semigroup; by Echeverría's theorem these agree when the martingale problem is well posed, which this entry does not prove. The generator is written at twice the usual time scale: L_σ = 2L', where L' = (1/2) Σ_(g, h) x_g([g = h] − x_h) ∂_g ∂_h + (1/2) Σ_g μ_g ∂_g + (σ/2) Σ_(ij) x_ij([i = i0] − p_(i0)) ∂_(ij) has the usual second-order coefficient, so every drift coefficient of L' is half the corresponding one of L_σ; multiplying a generator by a positive constant does not change its stationary laws. Mutation is parent-independent with target vectors π_A, π_B; selection is genic on one allele of the first locus. stationaryLaw_unique_of_zero does not assume that the entries of the target vectors are nonnegative. Laws are measures on the simplex as a subtype of the gamete-frequency space, with the subspace σ-algebra."
 
 automation:
   methods:

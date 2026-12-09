@@ -170,32 +170,32 @@ namespace Rhone.Statistics.Phylogenetics.Phylodynamics
 
 section StadlerBirthDeathSampling
 
-/-- Source: stadler2010_bds, sec. 2. -/
+/-- Model: stadler2010_bds. -/
 theorem bdsRoots_bounds {lam mu psi : ℝ} (hlam : 0 < lam) (hmu : 0 ≤ mu) (hpsi : 0 < psi) :
     0 ≤ bdsRootMinus lam mu psi ∧
       bdsRootMinus lam mu psi < 1 ∧
       1 < bdsRootPlus lam mu psi := by
   sorry
 
-/-- Source: stadler2010_bds, sec. 2. -/
+/-- Model: stadler2010_bds. -/
 theorem bdsRootMinus_pure_bd {lam mu : ℝ} (hlam : 0 < lam) (_hmu : 0 ≤ mu) :
     bdsRootMinus lam mu 0 = min 1 (mu / lam) := by
   sorry
 
-/-- Source: stadler2010_bds, sec. 2. -/
+/-- Model: stadler2010_bds. -/
 theorem stadlerP0_mem_Icc {lam mu psi rho t : ℝ} (hlam : 0 < lam) (hmu : 0 ≤ mu)
     (hpsi : 0 < psi) (hrho0 : 0 ≤ rho) (hrho1 : rho ≤ 1) (ht : 0 ≤ t) :
     0 ≤ stadlerP0 lam mu psi rho t ∧ stadlerP0 lam mu psi rho t ≤ 1 := by
   sorry
 
-/-- Source: stadler2010_bds, sec. 2, Thm 3.1. -/
+/-- Source: stadler2010_bds. -/
 theorem hasDerivAt_stadlerP0 {lam mu psi rho t : ℝ} (hlam : 0 < lam) (hmu : 0 ≤ mu)
     (hpsi : 0 < psi) (hrho0 : 0 ≤ rho) (hrho1 : rho ≤ 1) (ht : 0 ≤ t) :
     HasDerivAt (stadlerP0 lam mu psi rho)
       (bdsRiccatiRHS lam mu psi (stadlerP0 lam mu psi rho t)) t := by
   sorry
 
-/-- Source: stadler2010_bds, sec. 2, Thm 3.1. -/
+/-- Source: stadler2010_bds. -/
 theorem hasDerivAt_stadlerQ {lam mu psi rho t : ℝ} (hlam : 0 < lam) (hmu : 0 ≤ mu)
     (hpsi : 0 < psi) (hrho0 : 0 ≤ rho) (hrho1 : rho ≤ 1) (ht : 0 ≤ t) :
     HasDerivAt (stadlerQ lam mu psi rho)
@@ -203,13 +203,14 @@ theorem hasDerivAt_stadlerQ {lam mu psi rho t : ℝ} (hlam : 0 < lam) (hmu : 0 �
         stadlerQ lam mu psi rho t) t := by
   sorry
 
-/-- Source: stadler2010_bds, sec. 2. -/
+/-- Model: stadler2010_bds. -/
 theorem stadlerP0_tendsto_rootMinus {lam mu psi rho : ℝ} (hlam : 0 < lam) (hmu : 0 ≤ mu)
     (hpsi : 0 < psi) (hrho0 : 0 ≤ rho) (_hrho1 : rho ≤ 1) :
     Tendsto (stadlerP0 lam mu psi rho) atTop (nhds (bdsRootMinus lam mu psi)) := by
   sorry
 
-/-- Source: stadler2010_bds, sec. 3. -/
+/-- Model: stadler2010_bds. Background: gavryushkina2014_sampled_ancestors, Text S1,
+Thm 2. -/
 theorem stadler_constant_rate_biological_congruence
     {lam mu psi rho c : ℝ} (hlam : 0 < lam) (hmu : 0 ≤ mu) (hpsi : 0 < psi)
     (hrho0 : 0 ≤ rho) (hrho1 : rho ≤ 1) (hc : 1 ≤ c) :
@@ -287,7 +288,7 @@ theorem pulledSpeciation_unique_of_eq_pulledDiversification
     ∀ t, lp1 t = lp0 t := by
   sorry
 
-/-- Source: louca_pennell2020. -/
+/-- Model: louca_pennell2020. -/
 theorem louca_pennell_yule_vs_accelerating_bd_witness {rho : ℝ}
     (hrho0 : 0 < rho) (hrho1 : rho ≤ 1) :
     let lam0 : ℝ → ℝ := fun _ => 1
@@ -327,7 +328,8 @@ section FbdIdentifiabilityBreaking
 
 open Rhone.Statistics.Phylogenetics.Phylodynamics
 
-/-- Source: heath2014_fbd; stadler2010_bds; louca_pennell2020. -/
+/-- Model: heath2014_fbd; stadler2010_bds. Method: louca_pennell2020.
+Background: louca2021_identifiability, Results. -/
 theorem hasDerivAt_fbd_pulledSpeciation {lam lam' mu psi E : ℝ → ℝ} {t : ℝ}
     (hlam_ne : lam t ≠ 0)
     (hlam_d : HasDerivAt lam (lam' t) t)
@@ -338,7 +340,8 @@ theorem hasDerivAt_fbd_pulledSpeciation {lam lam' mu psi E : ℝ → ℝ} {t : �
         (pulledSpeciation lam E t) ^ 2 + psi t * lam t) t := by
   sorry
 
-/-- Source: heath2014_fbd; louca_pennell2020. -/
+/-- Source: louca2021_identifiability, Results and Supplementary S.1.5. Model: heath2014_fbd.
+Method: louca_pennell2020. -/
 theorem fbd_pulledSpeciation_breaks_congruence
     {lam1 lam1' mu1 E1 lam2 lam2' mu2 E2 psi : ℝ → ℝ}
     (hlam1_pos : ∀ t, 0 ≤ t → 0 < lam1 t)
@@ -356,7 +359,8 @@ theorem fbd_pulledSpeciation_breaks_congruence
     ∀ t, 0 ≤ t → lam1 t = lam2 t ∧ mu1 t = mu2 t := by
   sorry
 
-/-- Source: heath2014_fbd; stadler2010_bds. -/
+/-- Model: heath2014_fbd; stadler2010_bds. Background: louca2021_identifiability,
+Results. -/
 theorem fbd_serial_sampling_recovers_rates
     {lam mu psi psi' E rSA' : ℝ → ℝ} {t : ℝ}
     (hpsi_ne : psi t ≠ 0)
@@ -373,7 +377,8 @@ theorem fbd_serial_sampling_recovers_rates
       fbdRecoverMu psi psi' lp rSA rSA' rTip t = mu t := by
   sorry
 
-/-- Source: heath2014_fbd; louca_pennell2020. -/
+/-- Source: louca2021_identifiability, Results. Model: heath2014_fbd.
+Method: louca_pennell2020. -/
 theorem fbd_serial_sampling_breaks_louca_pennell
     {lam1 mu1 E1 lam2 mu2 E2 psi psi' : ℝ → ℝ}
     (hpsi_pos : ∀ t, 0 ≤ t → 0 < psi t)
@@ -390,7 +395,8 @@ theorem fbd_serial_sampling_breaks_louca_pennell
     ∀ t, 0 ≤ t → E1 t = E2 t ∧ lam1 t = lam2 t ∧ mu1 t = mu2 t := by
   sorry
 
-/-- Source: heath2014_fbd; louca_pennell2020. -/
+/-- Model: heath2014_fbd; louca_pennell2020. Background: louca2021_identifiability,
+Results. -/
 theorem louca_pennell_congruent_separated_by_serial_sampling
     {rho : ℝ} {lam0 lam0' mu0 E0 q0 lam1 lam1' psi p0_0 p0_1 : ℝ → ℝ}
     (hrho_pos : 0 < rho)
@@ -428,7 +434,8 @@ theorem louca_pennell_congruent_separated_by_serial_sampling
         fbdSerialTipRate psi E1_fbd t ≠ fbdSerialTipRate psi E0_fbd t) := by
   sorry
 
-/-- Source: heath2014_fbd; louca_pennell2020. -/
+/-- Model: heath2014_fbd; louca_pennell2020. Background: louca2021_identifiability,
+Results. -/
 theorem louca_pennell_yule_vs_accelerating_bd_separated_by_fbd {rho psi : ℝ}
     {p0_0 p0_1 : ℝ → ℝ}
     (hrho0 : 0 < rho) (hrho1 : rho ≤ 1) (hpsi : 0 < psi)

@@ -746,36 +746,36 @@ namespace Rhone.MarkovChain
 open External.RandomTrees.Skorokhod Filter Topology TopologicalSpace MeasureTheory
 open scoped NNReal ENNReal
 
-/-- Source: ethier_kurtz1986, ch. 3, sec. 5, Thm 5.6, p. 121. -/
+/-- Source: ethier_kurtz1986, ch. 3, sec. 5, Thm 5.6. -/
 theorem polishSpace_averagedHalfLineTopology {E : Type*} [MetricSpace E] [CompleteSpace E]
     [SeparableSpace E] :
     @PolishSpace (HalfLineCadlag E) (averagedHalfLineTopology E) := by
   sorry
 
-/-- Source: ethier_kurtz1986, ch. 3, sec. 5, pp. 116–118. -/
+/-- Source: ethier_kurtz1986, ch. 3, sec. 5. -/
 abbrev HalfLineTimeChange := ℝ≥0 ≃o ℝ≥0
 
-/-- Source: ethier_kurtz1986, ch. 3, sec. 5, Prop. 5.3, p. 119. -/
+/-- Source: ethier_kurtz1986, ch. 3, sec. 5, Prop. 5.3. -/
 def HalfLineJ1GlobalClockAlignment {E : Type*} [MetricSpace E]
     (f : ℕ → HalfLineCadlag E) (g : HalfLineCadlag E)
     (σ : ℕ → HalfLineTimeChange) : Prop :=
   ∀ H ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ t : ℝ≥0, (t : ℝ) ≤ H →
     dist (σ n t) t < ε ∧ dist ((f n).val (σ n t)) (g.val t) < ε
 
-/-- Source: ethier_kurtz1986, ch. 3, sec. 5, Prop. 5.3, p. 119. -/
+/-- Source: ethier_kurtz1986, ch. 3, sec. 5, Prop. 5.3. -/
 theorem averagedHalfLine_tendsto_iff_globalClockAlignment
     {E : Type*} [MetricSpace E] {f : ℕ → HalfLineCadlag E} {g : HalfLineCadlag E} :
     Tendsto f atTop (@nhds _ (averagedHalfLineTopology E) g) ↔
       ∃ σ : ℕ → HalfLineTimeChange, HalfLineJ1GlobalClockAlignment f g σ := by
   sorry
 
-/-- Source: ethier_kurtz1986, ch. 3, sec. 6, pp. 122–123. -/
+/-- Source: ethier_kurtz1986, ch. 3, sec. 6. -/
 def TimeMeshControlsOscillation {T : ℝ} {E : Type*} [MetricSpace E] {n : ℕ}
     (a : StrictTimeMesh n T) (p : D T E) (ε : ℝ) : Prop :=
   ∀ (t : Set.Icc (0 : ℝ) T) (j : Fin (n+2)), a.val j ≤ t →
     (∀ i, j < i → t < a.val i) → dist (p t) (p (a.val j)) ≤ ε
 
-/-- Source: ethier_kurtz1986, ch. 3, sec. 6, pp. 122–123. -/
+/-- Source: ethier_kurtz1986, ch. 3, sec. 6. -/
 def separatedMeshOscillationBound {T : ℝ} {E : Type*} [MetricSpace E]
     (p : D T E) (δ ε : ℝ) : Prop :=
   ∃ n : ℕ, ∃ a : StrictTimeMesh n T,
@@ -791,7 +791,7 @@ open scoped NNReal ENNReal
 
 section FlexibleModulus
 
-/-- Source: ethier_kurtz1986, ch. 3, sec. 6, Thm 6.3, pp. 123–125. -/
+/-- Source: ethier_kurtz1986, ch. 3, sec. 6, Thm 6.3. -/
 theorem isCompact_closure_averagedHalfLine_iff_compactContainment_flexibleMeshOscillation
     {E : Type*} [MetricSpace E] [CompleteSpace E] (F : Set (HalfLineCadlag E)) :
     @IsCompact _ (averagedHalfLineTopology E) (@closure _ (averagedHalfLineTopology E) F) ↔
@@ -801,7 +801,7 @@ theorem isCompact_closure_averagedHalfLine_iff_compactContainment_flexibleMeshOs
         ∃ H : ℝ, R < H ∧ H < R + 1 ∧ separatedMeshOscillationBound (p.restrict H) δ ε) := by
   sorry
 
-/-- Source: ethier_kurtz1986, ch. 3, sec. 7, Thm 7.2, pp. 128–129. -/
+/-- Source: ethier_kurtz1986, ch. 3, sec. 7, Thm 7.2. -/
 theorem isTight_averagedHalfLine_iff_compactContainment_flexibleMeshOscillation
     {E : Type*} [MetricSpace E] [CompleteSpace E] [MeasurableSpace (HalfLineCadlag E)]
     (M : Set (Measure (HalfLineCadlag E))) :

@@ -844,8 +844,7 @@ theorem genicPrf_four_epoch_threshold :
             genicPrfBin a 4 3) ↔ a < c) := by
   sorry
 
-/-- Model: sawyer_hartl1992, eq. (11)–(12).
-Background: myers_fefferman_patterson2008, secs. 3–5. -/
+/-- Model: sawyer_hartl1992, eq. (11)–(12). Background: myers_fefferman_patterson2008. -/
 theorem positive_five_genic_epoch_overlap_sup_sharp_bracket :
     (3.9779 : ℝ) ≤ sSup positiveFiveGenicEpochOverlap ∧
       sSup positiveFiveGenicEpochOverlap ≤ 3.97791 := by

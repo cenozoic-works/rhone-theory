@@ -69,7 +69,7 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 fidelity:
-  divergences: "Solutions are classical and pointwise: the equation is required at every point with Mathlib's deriv, together with differentiability of u separately in t and in x and of its x-derivative in x; joint differentiability, continuity of the derivatives, and weak or mild solutions are not used. The speed bound squared_speed_bound is stated for a profile that is only eventually positive and tends to 0 at +∞, with no bound by 1 and no monotonicity, and gives v² ≥ 4Ds for every real v, so for negative v it gives only |v| ≥ 2√(Ds); no_positive_tail_below_critical_speed is its specialization to 0 ≤ c < 2√(rD). The existence theorems give one front for each speed, without uniqueness up to translation. The Ablowitz–Zeppetella front is stated only for D = r = 1 and the constant C = 1 of the source; the source family for other C is its translates. The nonlinearity is the logistic term r u(1 − u) only, whereas Kolmogorov, Petrovsky, and Piskunov treat a general nonlinearity of KPP type."
+  divergences: "Solutions are classical and pointwise: the equation is required at every point with Mathlib's deriv, together with differentiability of u separately in t and in x and of its x-derivative in x; joint differentiability, continuity of the derivatives, and weak or mild solutions are not used. The speed bound squared_speed_bound is stated for a profile that is only eventually positive and tends to 0 at +∞, with no bound by 1 and no monotonicity, and gives v² ≥ 4Ds for every real v, so for negative v it gives only |v| ≥ 2√(Ds); no_positive_tail_below_critical_speed is its specialization to 0 ≤ c < 2√(rD). The existence theorems give one front for each speed, without uniqueness up to translation. The Ablowitz–Zeppetella front is stated only for D = r = 1 and the constant C = 1 of the source; the source fronts for other C > 0 are its translates. The nonlinearity is the logistic term r u(1 − u) only, whereas Kolmogorov, Petrovsky, and Piskunov treat a general nonlinearity of KPP type."
 
 automation:
   methods:
@@ -88,7 +88,7 @@ review:
 alignment:
   namespace: "Rhone.Dynamics"
   statements:
-    - source: "Fisher 1937; Kolmogorov, Petrovsky, and Piskunov 1937"
+    - source: "Fisher 1937; Kolmogorov, Petrovsky, and Piskunov 1937; Aronson and Weinberger 1975"
       lean: "Rhone.Dynamics.FisherKPPWave.squared_speed_bound"
       module: "Rhone.Dynamics.Clines.FisherKPPWave"
       status: "proved"

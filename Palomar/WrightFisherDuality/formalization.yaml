@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "The neutral Wright–Fisher diffusion: well-posedness of the martingale problem and moment duality with the block-counting process"
-  description: "This entry proves that the martingale problem of the neutral Wright–Fisher diffusion is well posed and that the law it determines is moment dual to the block-counting process of Kingman's coalescent. A law of the diffusion started at x is a probability measure on continuous paths from [0, ∞) to ℝ whose paths start at x and stay in [0, 1], under which f(X_t) − f(X_s) − ∫_s^t (X_u(1 − X_u)/2) f''(X_u) du is orthogonal to every bounded continuous function of the path at finitely many times up to s, for every polynomial f. For every x in [0, 1] there is exactly one such law, and its moments are E[X_t^k] = Σ_j P_t(k, j) x^j, where P_t is the transition matrix at time t of the pure-death chain on {0, …, n} that jumps from k to k − 1 at rate k(k − 1)/2, written as a matrix exponential. Two laws with the same starting point are equal. In Markov form, E[X_t^m H] = Σ_j P_(t − s)(m, j) E[X_s^j H] for s ≤ t and every product H of powers of the path at times up to s. The statements are classical; the proofs were written in this project."
+  description: "This entry proves that the martingale problem of the neutral Wright–Fisher diffusion is well posed and that the law it determines is moment dual to the block-counting process of Kingman's coalescent. A law of the diffusion started at x is a probability measure on continuous paths from [0, ∞) to ℝ whose paths start at x and stay in [0, 1], under which f(X_t) − f(X_s) − ∫_s^t (X_u(1 − X_u)/2) f''(X_u) du is orthogonal to every bounded continuous function of the path at finitely many times up to s, for every polynomial f. For every x in [0, 1] there is exactly one such law, and its moments are E[X_t^k] = Σ_j P_t(k, j) x^j for all k ≤ n, where P_t is the transition matrix at time t of the pure-death chain on {0, …, n} that jumps from k to k − 1 at rate k(k − 1)/2, written as a matrix exponential. Two laws with the same starting point are equal. More generally, E[X_t^m H] = Σ_j P_(t − s)(m, j) E[X_s^j H] for s ≤ t, m ≤ n, and every finite product H of powers of the path at times up to s; this is an integrated identity, not the Markov property itself. The statements are classical; the proofs were written in this project."
   authors:
     - "X. Lee"
     - "N. Volkov"
@@ -73,7 +73,7 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 fidelity:
-  divergences: "The diffusion is defined through its martingale problem on continuous real paths, with polynomial test functions and the martingale property tested against bounded continuous functions of the path at finitely many earlier times; no stochastic integral, stochastic differential equation, or filtration is used. Time is scaled so that the variance of the frequency grows at rate x(1 − x), so the dual chain has pair coalescence rate 1. The transition matrix of the block-counting chain is the matrix exponential of t times its rate matrix on {0, …, n}, for each n, rather than the law of a constructed jump process. In the library the semigroup is stated through a structure that also carries the rate-matrix axioms, and the Markov form clamps path values to [0, 1] and takes a real time t ≥ s; the Challenge writes the matrix exponential of blockQ n directly and states the Markov form without clamping, and the Solution proves the equality of the two forms because almost every path stays in [0, 1]."
+  divergences: "The diffusion is defined through its martingale problem on continuous real paths, with polynomial test functions and the martingale property tested against bounded continuous functions of the path at finitely many earlier times; no stochastic integral, stochastic differential equation, or filtration is used. Time is scaled so that the variance of the frequency grows at rate x(1 − x), so the dual chain has pair coalescence rate 1. The transition matrix of the block-counting chain is the matrix exponential of t times its rate matrix on {0, …, n}, for each n, rather than the law of a constructed jump process. In the library the semigroup is stated through a structure that also carries the rate-matrix axioms, and the identity tested against the past clamps path values to [0, 1] and takes a real time t ≥ s; the Challenge writes the matrix exponential of blockQ n directly and states that identity without clamping, and the Solution proves the equality of the two forms because almost every path stays in [0, 1]."
 
 automation:
   methods:
@@ -92,7 +92,7 @@ review:
 alignment:
   namespace: "Rhone.Palomar.WrightFisherDuality"
   statements:
-    - source: "Ethier and Kurtz 1986, ch. 4 sec. 4 and ch. 10 (well-posedness); Möhle 1999 (moment duality)"
+    - source: "Ethier and Kurtz 1986, ch. 4 sec. 4 and ch. 10 (well-posedness); Etheridge 2011, ch. 2–3 (moment duality)"
       lean: "Rhone.Palomar.WrightFisherDuality.existsUnique_wfLaw_moment_duality"
       module: "Palomar.WrightFisherDuality.Solution"
       status: "proved"
@@ -100,7 +100,7 @@ alignment:
       lean: "Rhone.Palomar.WrightFisherDuality.wfLaw_unique"
       module: "Palomar.WrightFisherDuality.Solution"
       status: "proved"
-    - source: "Möhle 1999 (moment duality, Markov form)"
+    - source: "Etheridge 2011, ch. 2–3 (moment duality, integrated against the past)"
       lean: "Rhone.Palomar.WrightFisherDuality.wfLaw_moment_duality_markov"
       module: "Palomar.WrightFisherDuality.Solution"
       status: "proved"

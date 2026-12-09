@@ -131,7 +131,7 @@ namespace Rhone.Diffusion
 open MeasureTheory Polynomial
 open scoped NNReal BoundedContinuousFunction
 
-/-- Source: ethier_kurtz1986, ch. 4, sec. 3. -/
+/-- Background: ethier_kurtz1986, ch. 4. -/
 structure IsMartingaleSolution (A : (ℝ → ℝ) → ℝ → ℝ) (D : Set (ℝ → ℝ)) (K : Set ℝ) (x : ℝ)
     (P : Measure C(ℝ≥0, ℝ)) : Prop where
   isProbabilityMeasure : IsProbabilityMeasure P
@@ -152,13 +152,13 @@ namespace Rhone.Diffusion
 open MeasureTheory
 open scoped NNReal
 
-/-- Source: durrett2008, sec. 7.2, eq. (7.3), p. 254. -/
+/-- Source: durrett2008, sec. 7.2. -/
 noncomputable def wfSelectionMutationGenerator (s theta1 theta2 : ℝ)
     (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   wfGenerator f x +
     (s * x * (1 - x) + (theta1 * (1 - x) - theta2 * x) / 2) * deriv f x
 
-/-- Source: dawson_greven2011_duality, Thm 1, eq. (1.24), p. 7. -/
+/-- Source: durrett2008, sec. 7.2. Background: ethier_kurtz1986, ch. 4. -/
 def IsWrightFisherSelectionMutationDiffusionLaw (s theta1 theta2 x : ℝ)
     (P : Measure C(ℝ≥0, ℝ)) : Prop :=
   IsMartingaleSolution (wfSelectionMutationGenerator s theta1 theta2)
@@ -213,7 +213,7 @@ namespace Rhone.Diffusion
 
 open MeasureTheory Polynomial Set
 
-/-- Source: durrett2008, sec. 7.5, 7.17, eq. (7.27)–(7.28), pp. 270–271. -/
+/-- Source: durrett2008, sec. 7.5, eq. (7.27). -/
 noncomputable def wrightMeasureSel (sigma theta1 theta2 : ℝ) : Measure ℝ :=
   (ProbabilityTheory.betaMeasure theta1 theta2).tilted
     (fun x => 2 * sigma * x)
@@ -272,7 +272,8 @@ open scoped NNReal ENNReal BoundedContinuousFunction
 
 /-! ## Boundary behaviour at 0 -/
 
-/-- Source: durrett2008, Thm 7.18–7.19, pp. 293–296; feller1952, sec. 2. -/
+/-- Source: durrett2008, sec. 7.10, Thms 7.18–7.19 and Example 7.33, pp. 293–296.
+Background: feller1952. -/
 theorem IsWrightFisherSelectionMutationDiffusionLaw.lower_boundary_accessible
     {sigma theta1 theta2 x : ℝ} {P : Measure C(ℝ≥0, ℝ)}
     (hP : IsWrightFisherSelectionMutationDiffusionLaw sigma theta1 theta2 x P)
@@ -281,7 +282,8 @@ theorem IsWrightFisherSelectionMutationDiffusionLaw.lower_boundary_accessible
     ∃ T : ℝ≥0, 0 < P (wfHitsBy 0 T) := by
   sorry
 
-/-- Source: durrett2008, sec. 7.10, pp. 295–296; feller1952, sec. 2. -/
+/-- Source: durrett2008, sec. 7.10, Thms 7.18–7.19 and Example 7.33, pp. 293–296.
+Background: feller1952. -/
 theorem IsWrightFisherSelectionMutationDiffusionLaw.lower_positive_no_return_ae
     {s theta1 theta2 x : ℝ} {P : Measure C(ℝ≥0, ℝ)}
     (hP : IsWrightFisherSelectionMutationDiffusionLaw s theta1 theta2 x P)
@@ -311,7 +313,8 @@ theorem beta_polynomial_poincare_optimal
         ∂ProbabilityTheory.betaMeasure a b) : c ≤ a + b := by
   sorry
 
-/-- Source: saumard2018_weighted_poincare, Thm 6, eq. (22), pp. 9–11; ewens2004, ch. 4–5. -/
+/-- Source: saumard2018_weighted_poincare, Thm 6, eq. (22), pp. 9–11. Background: ewens2004,
+ch. 4–5. -/
 theorem beta_polynomial_generator_spectral_gap
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (p : ℝ[X]) :
     (a + b) / 2 * (∫ x,
@@ -321,7 +324,7 @@ theorem beta_polynomial_generator_spectral_gap
         (fun z => p.eval z) x ∂ProbabilityTheory.betaMeasure a b) := by
   sorry
 
-/-- Source: ethier_kurtz1986, ch. 10, sec. 1; ewens2004, ch. 4–5; wright1937, eq. (11). -/
+/-- Background: ethier_kurtz1986, ch. 10; ewens2004, ch. 4–5; wright1937. -/
 theorem wrightFisherMutation_stationaryReversiblePathLaw_exists
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     ∃ P : Measure C(ℝ≥0, ℝ),
@@ -332,7 +335,7 @@ theorem wrightFisherMutation_stationaryReversiblePathLaw_exists
       ∀ T : ℝ≥0, P.map (wfStoppedPath T) = P.map (wfReversedStoppedPath T) := by
   sorry
 
-/-- Source: ethier_kurtz1986, ch. 10, sec. 1; ewens2004, ch. 4–5. -/
+/-- Background: ethier_kurtz1986, ch. 10; ewens2004, ch. 4–5. -/
 theorem wrightFisherMutation_continuous_cylinder_uniform_mixing
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     (f : ℝ → ℝ) (hf : Continuous f) {eps : ℝ} (heps : 0 < eps) :
@@ -345,7 +348,7 @@ theorem wrightFisherMutation_continuous_cylinder_uniform_mixing
           ∫ w, h (fun j => w (r j)) ∂P| < eps := by
   sorry
 
-/-- Source: ethier_kurtz1986, ch. 10, sec. 1; ewens2004, ch. 4–5. -/
+/-- Background: ethier_kurtz1986, ch. 10; ewens2004, ch. 4–5. -/
 theorem IsWrightFisherSelectionMutationInitialLaw.mutation_stationary_continuous_time_averages
     {theta1 theta2 : ℝ} (h1 : 0 < theta1) (h2 : 0 < theta2)
     {mu0 : Measure ℝ} {P : Measure C(ℝ≥0, ℝ)}
@@ -361,7 +364,8 @@ theorem IsWrightFisherSelectionMutationInitialLaw.mutation_stationary_continuous
 
 /-! ## Conditioning on fixation, absorption time, and strong selection -/
 
-/-- Source: durrett2008, sec. 7.9, p. 287; ewens2004, ch. 4–5. -/
+/-- Model: durrett2008, sec. 7.9. Background: durrett2008, sec. 7.9, Example 7.30,
+pp. 291–292; maruyama1974_age; maruyama_kimura1974; ewens2004, ch. 4–5. -/
 theorem IsWrightFisherSelectionMutationDiffusionLaw.cond_first_one_eq_neg_selection
     {sigma x : ℝ} {P Q : Measure C(ℝ≥0, ℝ)}
     (hP : IsWrightFisherSelectionMutationDiffusionLaw sigma 0 0 x P)
@@ -373,7 +377,8 @@ theorem IsWrightFisherSelectionMutationDiffusionLaw.cond_first_one_eq_neg_select
         {w | ∃ t : ℝ≥0, w t = 1 ∧ ∀ u : ℝ≥0, u ≤ t → w u ≠ 0} := by
   sorry
 
-/-- Source: durrett2008, sec. 7.6, Thm 7.13, pp. 275–276; kimura_ohta1969; ewens2004, ch. 4–5. -/
+/-- Method: durrett2008, sec. 7.6, Thm 7.13, pp. 275–276. Background: kimura_ohta1969;
+ewens2004, ch. 4–5. -/
 theorem IsWrightFisherSelectionMutationDiffusionLaw.variance_firstBoundaryTime_eq_green
     {sigma x : ℝ} {P : Measure C(ℝ≥0, ℝ)}
     (hP : IsWrightFisherSelectionMutationDiffusionLaw sigma 0 0 x P) :
@@ -386,7 +391,7 @@ theorem IsWrightFisherSelectionMutationDiffusionLaw.variance_firstBoundaryTime_e
       (2 * ∫ y in (0 : ℝ)..1, K x y * M1 y) - (M1 x) ^ 2 := by
   sorry
 
-/-- Source: wright1937, eq. (11); durrett2008, sec. 7.5; crow_kimura1970, ch. 9. -/
+/-- Model: wright1937; durrett2008, sec. 7.5, eq. (7.27). -/
 theorem rescaled_wrightMeasureSel_uniform_measurable_gamma_atTop
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {eps : ℝ} (heps : 0 < eps) :
     ∀ᶠ sigma : ℝ in Filter.atTop, ∀ f : ℝ → ℝ,

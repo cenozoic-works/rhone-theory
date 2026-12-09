@@ -462,7 +462,7 @@ namespace Rhone.MarkovChain
 
 open Finset Matrix
 
-/-- Source: kingman1978_selection; buerger_hofbauer1994; burger2000. -/
+/-- Background: kingman1978_selection; buerger_hofbauer1994; burger2000. -/
 theorem exists_optimumEffect_normalized_power_l1_le {A : Type*} [Fintype A] [DecidableEq A]
     [Nonempty A]
     (G : Matrix A A ℝ) {r d : ℝ} {p : A → ℝ} (hp : IsPositiveMatrixEigenlaw G r p)
@@ -484,14 +484,14 @@ namespace Rhone.MarkovChain.HouseOfCards
 open Finset Filter Matrix
 open scoped Topology
 
-/-- Source: barton_turelli1987, p. 161, eq. (3.8b). -/
+/-- Background: barton_turelli1987. -/
 theorem equilibrium_stationary {A : Type*} [Fintype A] [DecidableEq A]
     (ν a : A → ℝ) (S u : ℝ) (hν : ∑ i, ν i = 1)
     (hS : 0 < S) (ha : ∀ i, a i ≠ 0) (hu : u < 1) :
     mutationSelection ν a S u (equilibrium ν a S u) = equilibrium ν a S u := by
   sorry
 
-/-- Source: turelli1984, eq. (3.14), p. 152; barton_turelli1987, p. 161, eq. (3.8b). -/
+/-- Source: turelli1984. Background: barton_turelli1987. -/
 theorem stationary_second_moment_bounds {A : Type*} [Fintype A]
     (ν a : A → ℝ) (S u : ℝ)
     (hν0 : ∀ i, 0 ≤ ν i) (hν : ∑ i, ν i = 1)
@@ -500,7 +500,7 @@ theorem stationary_second_moment_bounds {A : Type*} [Fintype A]
       secondMoment ν a S u ≤ (2 * S + ∑ i, ν i * (a i) ^ 2) * u := by
   sorry
 
-/-- Source: kingman1978_selection, eq. (4.12), p. 7; buerger_hofbauer1994; burger2000. -/
+/-- Source: kingman1978_selection; buerger_hofbauer1994. Background: burger2000. -/
 theorem tendsto_optimumMass_of_scaled_inverseEffectSecondMoment
     {A : ℕ → Type*} [∀ n, Fintype (A n)] (ν a : ∀ n, A n → ℝ)
     (S : ℝ) (hS : 0 < S) (u : ℕ → ℝ)
@@ -512,7 +512,7 @@ theorem tendsto_optimumMass_of_scaled_inverseEffectSecondMoment
     Tendsto (fun n => optimumMass (ν n) (a n) S (u n)) atTop (𝓝 (1 - 2 * S * L)) := by
   sorry
 
-/-- Source: kingman1978_selection, sec. 4–5, pp. 5–9; barton_turelli1987, p. 161, eq. (3.8b). -/
+/-- Source: kingman1978_selection. Background: barton_turelli1987. -/
 theorem exists_stationary_optimum_pos_iff {A : Type*} [Fintype A] [DecidableEq A]
     (ν a : A → ℝ) (S u : ℝ) (hν₀ : ∀ i, 0 ≤ ν i) (hν : ∑ i, ν i = 1)
     (hS : 0 < S) (ha : ∀ i, a i ≠ 0) (hu₀ : 0 ≤ u) (hu₁ : u < 1) :
@@ -520,7 +520,7 @@ theorem exists_stationary_optimum_pos_iff {A : Type*} [Fintype A] [DecidableEq A
       mutationSelection ν a S u p = p) ↔ 0 < optimumMass ν a S u := by
   sorry
 
-/-- Source: kingman1978_selection, sec. 4–5, pp. 5–9; buerger_hofbauer1994. -/
+/-- Source: kingman1978_selection; buerger_hofbauer1994. -/
 theorem tendsto_optimumMass_geometric_subcritical (θ b S : ℝ)
     (hθ₀ : 0 ≤ θ) (hθ₁ : θ < 1) (hb : 0 < b) (h : θ < b ^ 2) (hS : 0 < S)
     (u : ℕ → ℝ) (hu : ∀ n, 0 ≤ u n) (hulim : Tendsto u atTop (𝓝 0)) :
@@ -528,7 +528,7 @@ theorem tendsto_optimumMass_geometric_subcritical (θ b S : ℝ)
       atTop (𝓝 1) := by
   sorry
 
-/-- Source: kingman1978_selection, sec. 4–5, pp. 5–9; buerger_hofbauer1994. -/
+/-- Source: kingman1978_selection; buerger_hofbauer1994. -/
 theorem tendsto_optimumMass_geometric_critical (b S : ℝ)
     (hb₀ : 0 < b) (hb₁ : b < 1) (hS : 0 < S)
     (u : ℕ → ℝ) (hu : ∀ n, 0 ≤ u n) (hulim : Tendsto u atTop (𝓝 0))
@@ -537,7 +537,7 @@ theorem tendsto_optimumMass_geometric_critical (b S : ℝ)
       atTop (𝓝 (1 - 2 * S * (ℓ * (1 - b ^ 2)))) := by
   sorry
 
-/-- Source: kingman1978_selection, sec. 4–5, pp. 5–9; buerger_hofbauer1994. -/
+/-- Source: kingman1978_selection; buerger_hofbauer1994. -/
 theorem tendsto_optimumMass_geometric_supercritical (θ b S : ℝ)
     (hθ₁ : θ < 1) (hb : 0 < b) (h : b ^ 2 < θ) (hS : 0 < S)
     (u : ℕ → ℝ) (hu : ∀ n, 0 ≤ u n) (hulim : Tendsto u atTop (𝓝 0))
@@ -546,7 +546,7 @@ theorem tendsto_optimumMass_geometric_supercritical (θ b S : ℝ)
       atTop (𝓝 (1 - 2 * S * (ℓ * ((1 - θ) / (θ / b ^ 2 - 1))))) := by
   sorry
 
-/-- Source: kingman1978_selection, sec. 4–5, pp. 5–9; buerger_hofbauer1994; burger2000. -/
+/-- Source: kingman1978_selection; buerger_hofbauer1994. Background: burger2000. -/
 theorem effectFace_rate_ge_optimum_iff {A : Type*} [Fintype A] [DecidableEq A]
     (ν a : A → ℝ) (S u : ℝ)
     (hS : 0 < S) (hu : 0 < u) (hu' : u < 1) (hν : ∑ j, ν j = 1)
@@ -565,7 +565,7 @@ local notation "D" => mutationSelection ν a S u
 local notation "M" => optimumEffectMatrix (1 - u) (fun j => u * ν j) (effectFaceMatrix ν a S u)
 
 include hν in
-/-- Source: kingman1978_selection, sec. 4–5, pp. 5–9; buerger_hofbauer1994. -/
+/-- Source: kingman1978_selection; buerger_hofbauer1994. -/
 theorem exists_full_iterate_l1_bound_of_optimum_pos
     (hS : 0 < S) (hu : 0 < u) (hu' : u < 1) (hνpos : ∀ i, 0 < ν i)
     (ha : ∀ i, a i ≠ 0) (hα : 0 < optimumMass ν a S u) (ε : ℝ) (hε : 0 < ε) :
@@ -586,7 +586,7 @@ variable (ν a : A → ℝ) (S u : ℝ)
 local notation "M" => optimumEffectMatrix (1-u) (fun j => u * ν j) (effectFaceMatrix ν a S u)
 
 include hν₀ hν hu₀ hu₁ in
-/-- Source: kingman1978_selection, eq. (1.2)–(1.3), p. 2; burger2000. -/
+/-- Model: kingman1978_selection. Background: burger2000. -/
 theorem mutationSelection_iterate_eq_optimumEffectPower
     (p : Option A → ℝ) (hp₀ : ∀ j, 0 ≤ p j) (hp : ∑ j, p j = 1) (t : ℕ) :
     ((mutationSelection ν a S u)^[t]) p = normalizedPositiveMatrixStep ((M) ^ t) p := by
@@ -611,7 +611,7 @@ def liveCensusKilledMatrix {A : Type*} [Fintype A] [DecidableEq A] {N : ℕ}
     (ν a : A → ℝ) (S u : ℝ) : Matrix (LiveCensus N A) (LiveCensus N A) ℝ :=
   fun x y => censusTransitionMatrix ν a S u x.val y.val
 
-/-- Source: kingman1978_selection; ewens2004; burger2000. -/
+/-- Background: kingman1978_selection; ewens2004; burger2000. -/
 theorem tendsto_census_stationary_frequency {A : Type*} [Fintype A] [DecidableEq A]
     (ν a : A → ℝ) (S u : ℝ)
     (hν₀ : ∀ i, 0 ≤ ν i) (hν : ∑ i, ν i = 1) (hu₀ : 0 ≤ u) (hu₁ : u ≤ 1)
@@ -624,7 +624,7 @@ theorem tendsto_census_stationary_frequency {A : Type*} [Fintype A] [DecidableEq
         finiteArrayL1 (fun i => censusFrequency x (some i)) p.val) atTop (𝓝 0) := by
   sorry
 
-/-- Source: ewens2004; burger2000. -/
+/-- Background: ewens2004; burger2000. -/
 theorem existsUnique_census_quasiStationary {A : Type*} [Fintype A] [DecidableEq A] {N : ℕ}
     (ν a : A → ℝ) (S u : ℝ) (hN : 0 < N)
     (hν₀ : ∀ i, 0 ≤ ν i) (hν : ∑ i, ν i = 1) (hu₀ : 0 ≤ u) (hu₁ : u ≤ 1)
@@ -633,7 +633,7 @@ theorem existsUnique_census_quasiStationary {A : Type*} [Fintype A] [DecidableEq
       IsPositiveMatrixEigenlaw (liveCensusKilledMatrix ν a S u) z.1 z.2 := by
   sorry
 
-/-- Source: kingman1978_selection; ewens2004; burger2000. -/
+/-- Background: kingman1978_selection; ewens2004; burger2000. -/
 theorem tendsto_census_quasiStationary_frequency {A : Type*} [Fintype A] [DecidableEq A]
     (ν a : A → ℝ) (S u : ℝ)
     (hν₀ : ∀ i, 0 ≤ ν i) (hν : ∑ i, ν i = 1) (hu₀ : 0 ≤ u) (hu₁ : u ≤ 1)
@@ -646,7 +646,7 @@ theorem tendsto_census_quasiStationary_frequency {A : Type*} [Fintype A] [Decida
       finiteArrayL1 (censusFrequency x.val) (equilibrium ν a S u)) atTop (𝓝 0) := by
   sorry
 
-/-- Source: kingman1978_selection; ewens2004; burger2000. -/
+/-- Background: kingman1978_selection; ewens2004; burger2000. -/
 theorem tendsto_census_quasiStationary_effect_frequency {A : Type*} [Fintype A] [DecidableEq A]
     (ν a : A → ℝ) (S u : ℝ)
     (hν₀ : ∀ i, 0 ≤ ν i) (hν : ∑ i, ν i = 1) (hu₀ : 0 ≤ u) (hu₁ : u ≤ 1)
@@ -661,7 +661,7 @@ theorem tendsto_census_quasiStationary_effect_frequency {A : Type*} [Fintype A] 
         finiteArrayL1 (censusFrequency x.val) (Option.elim' 0 p)) atTop (𝓝 0) := by
   sorry
 
-/-- Source: ewens2004; burger2000. -/
+/-- Background: ewens2004; burger2000. -/
 theorem census_subcritical_survival_envelope_and_limit {A : Type*} [Fintype A] [DecidableEq A]
     (ν a : A → ℝ) (S u : ℝ)
     (hν₀ : ∀ i, 0 ≤ ν i) (hν : ∑ i, ν i = 1) (hu₀ : 0 ≤ u) (hu₁ : u ≤ 1)
@@ -676,7 +676,7 @@ theorem census_subcritical_survival_envelope_and_limit {A : Type*} [Fintype A] [
       Tendsto ρ atTop (𝓝 ((1 - u) / r)) := by
   sorry
 
-/-- Source: ewens2004; burger2000. -/
+/-- Background: ewens2004; burger2000. -/
 theorem census_subcritical_quasiStationary_poissonQSD_limit {A : Type*} [Fintype A] [DecidableEq A]
     (ν a : A → ℝ) (S u : ℝ)
     (hν₀ : ∀ i, 0 ≤ ν i) (hν : ∑ i, ν i = 1) (hu₀ : 0 ≤ u) (hu₁ : u ≤ 1)
@@ -694,7 +694,7 @@ theorem census_subcritical_quasiStationary_poissonQSD_limit {A : Type*} [Fintype
           atTop (𝓝 (∑' j, ζ j * (j : ℝ) ^ k)) := by
   sorry
 
-/-- Source: ewens2004; burger2000. -/
+/-- Background: ewens2004; burger2000. -/
 theorem exists_critical_census_quasiStationary_envelopes {A : Type*} [Fintype A] [DecidableEq A]
     (ν a : A → ℝ) (S u : ℝ)
     (hν₀ : ∀ i, 0 ≤ ν i) (hν : ∑ i, ν i = 1) (hu₀ : 0 ≤ u) (hu₁ : u ≤ 1)
@@ -709,7 +709,7 @@ theorem exists_critical_census_quasiStationary_envelopes {A : Type*} [Fintype A]
           V * ((n + 1 : ℕ) : ℝ) := by
   sorry
 
-/-- Source: ewens2004; burger2000. -/
+/-- Background: ewens2004; burger2000. -/
 theorem exists_critical_census_quasiStationary_survival_lower_envelope
     {A : Type*} [Fintype A] [DecidableEq A]
     (ν a : A → ℝ) (S u : ℝ)
@@ -730,15 +730,14 @@ open ProbabilityTheory MeasureTheory Filter
 open scoped ENNReal NNReal Topology
 
 /--
-Source: kingman1978_selection, sec. 3, eq. (3.3)–(3.5), (3.8)–(3.9), pp. 4–5; turelli1984, p. 150,
-eq. (3.2a)–(3.2b); barton_turelli1987, pp. 158, 163. -/
+Source: kingman1978_selection; turelli1984. Background: barton_turelli1987. -/
 theorem gaussian_hoc_normalizer_exists_unique
     (u S : ℝ) (T : ℝ≥0) (hu0 : 0 < u) (hu1 : u < 1)
     (hS : 0 < S) (hT : 0 < T) :
     ∃! k : ℝ, 1 - u < k ∧ k < 1 ∧ gaussianHOCMass u k S T = 1 := by
   sorry
 
-/-- Source: turelli1984, eq. (3.1)–(3.2b), pp. 149–150; barton_turelli1987, pp. 158, 163. -/
+/-- Source: turelli1984. Background: barton_turelli1987. -/
 theorem gaussian_hoc_stationary_law
     (u k S : ℝ) (T : ℝ≥0) (hu0 : 0 < u) (hu1 : u < 1)
     (hS : 0 < S) (hT : 0 < T) (hk0 : 1 - u < k) (hk1 : k < 1)
@@ -747,14 +746,14 @@ theorem gaussian_hoc_stationary_law
       gaussianHOCUpdate u S T (gaussianHOCLaw u k S T) = gaussianHOCLaw u k S T := by
   sorry
 
-/-- Source: turelli1984, pp. 150–151; barton_turelli1987, pp. 158, 163. -/
+/-- Source: turelli1984. Background: barton_turelli1987. -/
 theorem gaussian_hoc_mean_zero
     (u k S : ℝ) (T : ℝ≥0) (hu : 0 < u)
     (hk0 : 0 < k) (hk1 : k < 1) (hS : 0 < S) :
     (∫ z, z ∂gaussianHOCLaw u k S T) = 0 := by
   sorry
 
-/-- Source: turelli1984, eq. (3.8), (3.14), pp. 151–152; barton_turelli1987, pp. 158, 163. -/
+/-- Source: turelli1984. Background: barton_turelli1987. -/
 theorem gaussian_hoc_joint_rare_mutation_small_effect_limit
     (S : ℝ) (hS : 0 < S) (u k : ℕ → ℝ) (T : ℕ → ℝ≥0)
     (hu0 : ∀ n, 0 < u n) (hu1 : ∀ n, u n < 1)
@@ -773,7 +772,7 @@ namespace Rhone.MarkovChain.DiploidMarginalSelection
 open MeasureTheory ProbabilityTheory GaussianHouseOfCards
 open scoped ENNReal NNReal
 
-/-- Source: lande1975; turelli1984; barton_turelli1987. -/
+/-- Background: lande1975; turelli1984; barton_turelli1987. -/
 theorem diploidGaussianViability_marginal_error (n : ℕ) (S : ℝ) (hS : 0 < S)
     (μ : Measure (Fin n → ℝ)) [IsProbabilityMeasure μ]
     (hab : Integrable (fun b => |haploidTrait n b|) μ)
@@ -785,7 +784,7 @@ theorem diploidGaussianViability_marginal_error (n : ℕ) (S : ℝ) (hS : 0 < S)
       (∫ b, (haploidTrait n b) ^ 2 ∂μ) / 2) / S := by
   sorry
 
-/-- Source: lande1975; turelli1984; barton_turelli1987. -/
+/-- Background: lande1975; turelli1984; barton_turelli1987. -/
 theorem diploidGaussianViability_relative_cost_error (n : ℕ) (S : ℝ) (hS : 0 < S)
     (μ : Measure (Fin n → ℝ)) [IsProbabilityMeasure μ]
     (hsym : μ.map (fun a => -a) = μ)
@@ -801,7 +800,7 @@ theorem diploidGaussianViability_relative_cost_error (n : ℕ) (S : ℝ) (hS : 0
             0).toReal) := by
   sorry
 
-/-- Source: kimura1965_continuum; lande1975; turelli1984; burger2000. -/
+/-- Background: kimura1965_continuum; lande1975; turelli1984; burger2000. -/
 theorem diploidGaussianLifecycleUpdate_diagonal_covariance (n : ℕ) (S : ℝ) (hS : 0 < S)
     (u : Fin n → ℝ) (T : Fin n → ℝ≥0) (hu : ∀ i, 0 ≤ u i ∧ u i ≤ 1)
     (μ : Measure (Fin n → ℝ)) [IsProbabilityMeasure μ]

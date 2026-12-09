@@ -95,7 +95,7 @@ noncomputable def coalescenceEffective (c : ℝ) : ℝ := 1 / (2 * c)
 noncomputable def inbreedingEffective (F0 F1 : ℝ) : ℝ :=
   coalescenceEffective ((F1 - F0) / (1 - F0))
 
-/-- Source: ewens1982, eq. (5). -/
+/-- Background: ewens1982. -/
 noncomputable def eigenvalueEffective (lam : ℝ) : ℝ := coalescenceEffective (1 - lam)
 
 end Rhone.MarkovChain.EffectiveSize

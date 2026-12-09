@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "The Möhle–Sagitov criterion for the coalescent limits of exchangeable (Cannings) population models"
-  description: "This entry formalizes the criterion of Möhle and Sagitov for the limits of the genealogies of haploid exchangeable (Cannings) population models with constant size N. For each N the model is a finite exchangeable law of offspring numbers, and the time scale is a positive sequence c_N. The scaled one-generation ancestral transition matrices of samples of every size converge if and only if the ordered factorial moments of the offspring numbers, divided by c_N N^(k_1 + ... + k_r - r), converge. With c_N the pair coalescence probability, these factorial-moment conditions are shown to be equivalent to the convergence of the scaled offspring masses and tail probabilities to those of a family of finite measures on finite simplices."
+  description: "This entry formalizes the criterion of Möhle and Sagitov for the limits of the genealogies of haploid exchangeable (Cannings) population models with constant size N. For each N the model is a finite exchangeable law of offspring numbers, and the time scale is a positive sequence c_N. The scaled one-generation ancestral transition matrices of samples of every size converge if and only if the ordered factorial moments E[(ν_1)_(k_1) ... (ν_r)_(k_r)] of the offspring numbers, for k_1 ≥ ... ≥ k_r ≥ 2 and divided by c_N N^(k_1 + ... + k_r - r), converge. With c_N the pair coalescence probability, these factorial-moment conditions are shown to be equivalent to the convergence of the scaled offspring masses and, at continuity points, of the scaled tail probabilities to those of a family of finite measures on finite simplices."
   authors:
     - "X. Lee"
     - "N. Volkov"
@@ -20,7 +20,7 @@ sources:
   - title: "A Classification of Coalescent Processes for Haploid Exchangeable Population Models"
     authors: ["Martin Möhle", "Serik Sagitov"]
     id: "doi:10.1214/aop/1015345761"
-    location: "Annals of Probability 29 (2001), 1547-1562: Theorem 2.1 and the equivalent conditions on the offspring distribution in the same paper"
+    location: "Annals of Probability 29 (2001), 1547-1562: Theorem 2.1 (p. 1551) and the equivalent conditions (21) and (22) on the offspring distribution (p. 1552)"
     relationship: formalizes
     note: "The original source of the classification. orderedCentralMoment_limits_iff_finSampleGeneratorLimits formalizes the equivalence between the convergence of the ordered factorial moments and the convergence of the scaled ancestral generators of all finite samples; offspringMassAndTailLimits_iff_orderedFactorialMomentLimits formalizes the equivalence of the moment conditions with the conditions on the offspring distribution. The identification of the limit as a Ξ-coalescent and the convergence of the whole ancestral process are not part of this entry. The Lean proofs were written in this project and are not transcriptions of the published proofs."
   - title: "Coalescents with Simultaneous Multiple Collisions"
@@ -62,7 +62,7 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 fidelity:
-  divergences: "Möhle and Sagitov take c_N to be the pair coalescence probability; orderedCentralMoment_limits_iff_finSampleGeneratorLimits allows any positive normalizing sequence c_N, which includes that choice, while offspringMassAndTailLimits_iff_orderedFactorialMomentLimits uses the pair coalescence probability. The Cannings model is a finite probability space with exchangeable offspring numbers rather than an arbitrary random vector. The published offspring conditions are stated through limits of finite-dimensional offspring laws; here they are stated through the scaled moments of (ν_i)_2 and the scaled tail probabilities at continuity points of a family of measures on finite simplices."
+  divergences: "Möhle and Sagitov take c_N to be the pair coalescence probability; orderedCentralMoment_limits_iff_finSampleGeneratorLimits allows any positive normalizing sequence c_N, which includes that choice, while offspringMassAndTailLimits_iff_orderedFactorialMomentLimits uses the pair coalescence probability. The Cannings model is a finite probability space with exchangeable offspring numbers rather than an arbitrary random vector. Möhle and Sagitov state the offspring conditions (21) and (22) for each fixed r, with F_r symmetric and the tail limits taken at the continuity points of F_r; here they are stated for all r at once, F_r is any finite measure on the simplex, and the tail limit is required at the points x with positive coordinates at which the boundary of the orthant above x is F_r-null."
 
 automation:
   methods:
@@ -85,7 +85,7 @@ alignment:
       lean: "Rhone.MarkovChain.CanningsModel.orderedCentralMoment_limits_iff_finSampleGeneratorLimits"
       module: "Rhone.Coalescent.MohleSagitov.FinSampleCriterion"
       status: "proved"
-    - source: "Möhle and Sagitov 2001, conditions on the offspring distribution"
+    - source: "Möhle and Sagitov 2001, conditions (21) and (22) on the offspring distribution"
       lean: "Rhone.Coalescent.MohleSagitov.IntegralRates.offspringMassAndTailLimits_iff_orderedFactorialMomentLimits"
       module: "Rhone.Coalescent.MohleSagitov.TailClassification"
       status: "adapted"

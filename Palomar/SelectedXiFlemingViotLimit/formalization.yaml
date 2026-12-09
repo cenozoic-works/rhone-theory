@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "The two-type Ξ-Fleming–Viot process with frequency-dependent selection: well-posedness and moment duality"
-  description: "This entry formalizes the two-type Ξ-Fleming–Viot (Ξ-Wright–Fisher) process with frequency-dependent selection of González Casanova and Spanò. Ξ is a finite measure on the ranked infinite simplex, and s_1, s_2, ... ≥ 0 are selection rates with Σ m s_m finite. The process is given by a martingale problem for polynomial test functions on càdlàg paths in [0, 1]. For every initial frequency x in [0, 1] this martingale problem has exactly one solution. Its moments satisfy E_x[X_t^n] = E_n[x^(D_t)], where D is the branching-coalescing block-counting process (the Ξ-ancestral selection graph), constructed as the limit of capped chains and shown not to explode. Scaling limits of discrete population models are not part of this entry."
+  description: "This entry formalizes the two-type Ξ-Fleming–Viot (Ξ-Wright–Fisher) process with frequency-dependent selection of González Casanova and Spanò. Ξ is a finite measure on the ranked infinite simplex, and s_1, s_2, ... ≥ 0 are selection rates with Σ m s_m finite. The process is given by a martingale problem for polynomial test functions on càdlàg paths in [0, 1]. For every initial frequency x in [0, 1] this martingale problem has exactly one solution. Its moments satisfy E_x[X_t^n] = Σ_m p_t(n, m) x^m = E_n[x^(D_t)], where p_t(n, m) are the transition probabilities of the branching-coalescing block-counting process D (the Ξ-ancestral selection graph), obtained as limits of those of chains capped at K and summing to 1 over m (no explosion). Scaling limits of discrete population models are not part of this entry."
   authors:
     - "X. Lee"
     - "N. Volkov"

@@ -244,7 +244,8 @@ section FVMartingaleProblem
 
 variable {E : Type*} [MetricSpace E] [CompactSpace E] [MeasurableSpace E] [BorelSpace E]
 
-/-- Source: ethier_kurtz1986, ch. 10, sec. 4; ruggiero_walker2009_fertility, sec. 1, p. 708. -/
+/-- Source: ethier_kurtz1993. Model: ruggiero_walker2009_fertility, sec. 1, pp. 707–708,
+eqs. (1.1)–(1.2). -/
 theorem IsFVPathLaw.unique {θ : ℝ} (hθ : 0 ≤ θ) {ν₀ : ProbabilityMeasure E} {σ : C(E × E, ℝ)}
     {Λ₀ : Measure (ProbabilityMeasure E)} {P Q : Measure C(ℝ≥0, ProbabilityMeasure E)}
     (hP : IsFVPathLaw θ ν₀ σ Λ₀ P) (hQ : IsFVPathLaw θ ν₀ σ Λ₀ Q) :
@@ -257,7 +258,8 @@ section FVMoranExistence
 
 variable {E : Type*} [MetricSpace E] [CompactSpace E] [MeasurableSpace E] [BorelSpace E]
 
-/-- Source: ethier_kurtz1986, ch. 10, sec. 4; ruggiero_walker2009_fertility, sec. 1, p. 708. -/
+/-- Source: ethier_kurtz1993. Model: ruggiero_walker2009_fertility, sec. 1, pp. 707–708,
+eqs. (1.1)–(1.2). -/
 theorem fvPathLaw_exists_uniform {θ : ℝ} (hθ : 0 ≤ θ) (ν₀ : ProbabilityMeasure E)
     {σ : C(E × E, ℝ)} (hσ : ∀ p, 0 ≤ σ p) :
     ∃ M_tight : Set (ProbabilityMeasure C(ℝ≥0, ProbabilityMeasure E)),
@@ -274,7 +276,7 @@ section FVStationaryDistributions
 variable {E : Type*} [MetricSpace E] [CompactSpace E] [MeasurableSpace E] [BorelSpace E]
 
 /-- Source: ruggiero_walker2009_fertility, sec. 1, p. 708, eq. (1.1);
-ethier_kurtz1986, ch. 10, sec. 4. -/
+ethier_kurtz1986, ch. 10. -/
 theorem neutralFV_dirichletProcess_stationaryPathLaw {θ : ℝ} (hθ : 0 < θ)
     (ν₀ : ProbabilityMeasure E) :
     ∃ P : Measure C(ℝ≥0, ProbabilityMeasure E),
@@ -282,7 +284,7 @@ theorem neutralFV_dirichletProcess_stationaryPathLaw {θ : ℝ} (hθ : 0 < θ)
       ∀ a : ℝ≥0, P.map (fvShiftPath a) = P := by
   sorry
 
-/-- Source: ruggiero_walker2009_fertility, sec. 1, p. 708, eqs. (1.2)–(1.3). -/
+/-- Source: ruggiero_walker2009_fertility, sec. 1, p. 708, eqs. (1.2)–(1.3); ethier_kurtz1994. -/
 theorem selectedFV_fertilityTilted_stationaryPathLaw {θ : ℝ} (hθ : 0 < θ)
     (ν₀ : ProbabilityMeasure E) {σ : C(E × E, ℝ)} (hσ : ∀ p, 0 ≤ σ p)
     (hσsym : ∀ x y, σ (x, y) = σ (y, x)) :

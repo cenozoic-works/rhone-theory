@@ -20,14 +20,14 @@ sources:
   - title: "Random partitions in population genetics"
     authors: ["J. F. C. Kingman"]
     id: "doi:10.1098/rspa.1978.0089"
-    relationship: formalizes
-    note: "Introduces partition structures (families of laws on partitions of n, consistent under deletion of a uniformly chosen individual), with the Ewens laws as the leading example, as the sampling laws of an infinite population. infiniteEwensLaw_existsUnique formalizes, for the Ewens family, the passage from this consistent family of finite laws to a single exchangeable law on partitions of the natural numbers whose restrictions are the finite Ewens laws. The deletion consistency of the finite Ewens laws is registered as part of PALOMAR-2026-10-29-000012 (EwensUrn) and is not restated here. The article was not opened during this review, so no locator is given."
+    relationship: background
+    note: "Introduces partition structures (families of laws on partitions of n, consistent under deletion of a uniformly chosen individual), with the Ewens laws as the leading example, as the sampling laws of an infinite population. The Lean statements are about exchangeable laws on partitions of the natural numbers, in the form given by Berestycki (2009), and no statement is transcribed from this article. The deletion consistency of the finite Ewens laws is registered as part of PALOMAR-2026-10-29-000012 (EwensUrn) and is not restated here. The article was not opened during this review, so no locator is given."
   - title: "Recent progress in coalescent theory"
     authors: ["Nathanaël Berestycki"]
     id: "arXiv:0909.3985"
-    location: "Definition 1.1, p. 8; the Chinese restaurant process, eq. (8) and the paragraph after it, p. 17; Theorem 1.6, p. 19"
+    location: "Definition 1.1, p. 8; the Chinese restaurant process, eq. (8) and the paragraph after it, p. 17; Theorem 1.5, p. 17; Theorem 1.6, p. 19"
     relationship: formalizes
-    note: "Definition 1.1 defines an exchangeable random partition by invariance under permutations of the natural numbers with finite support; infiniteEwensLaw_existsUnique proves invariance under every permutation. The paragraph after eq. (8) builds a random partition of the natural numbers from the consistent Chinese restaurant partitions of the initial segments, and Theorem 1.6 gives the probability of each partition of {1, …, n}; the Lean finite law crpPartition has exactly these probabilities. The identification with Poisson–Dirichlet(0, θ) in Theorem 1.5 is not part of this entry. Locators were checked in the arXiv v1 PDF."
+    note: "Definition 1.1 defines an exchangeable random partition by invariance under permutations of the natural numbers with finite support; infiniteEwensLaw_existsUnique proves invariance under every permutation. The paragraph after eq. (8) builds a random partition of the natural numbers from the consistent Chinese restaurant partitions of the initial segments, and Theorem 1.6 gives the probability of each partition of {1, …, n}; the Lean finite law crpPartition has exactly these probabilities. Theorem 1.5 states that this partition of the natural numbers is exchangeable, which infiniteEwensLaw_existsUnique proves in the stronger form of invariance under every permutation; the identification with Poisson–Dirichlet(0, θ) in the same theorem is not part of this entry. Locators were checked in the arXiv v1 PDF."
   - title: "Exchangeability and related topics"
     authors: ["David J. Aldous"]
     id: "doi:10.1007/BFb0099421"
@@ -112,7 +112,7 @@ review:
 alignment:
   namespace: "Rhone.Coalescent"
   statements:
-    - source: "Kingman 1978 (Proc. R. Soc. A); Berestycki 2009, Definition 1.1, eq. (8), Theorem 1.6"
+    - source: "Berestycki 2009, Definition 1.1, eq. (8), Theorems 1.5 and 1.6"
       lean: "Rhone.Coalescent.infiniteEwensLaw_existsUnique"
       module: "Rhone.Coalescent.ExchangeablePartition.EwensPartitionLaw"
       status: "proved"
@@ -120,7 +120,7 @@ alignment:
       lean: "Rhone.Coalescent.ewensPartitionLaw_unique"
       module: "Rhone.Coalescent.ExchangeablePartition.EwensPartitionLaw"
       status: "proved"
-    - source: "Berestycki 2009, Definition 1.1; Theorem 1.6"
+    - source: "Berestycki 2009, Definition 1.1; Theorems 1.5 and 1.6"
       lean: "Rhone.Coalescent.ewensPartitionLaw_sampling"
       module: "Rhone.Coalescent.ExchangeablePartition.EwensPartitionLaw"
       status: "proved"

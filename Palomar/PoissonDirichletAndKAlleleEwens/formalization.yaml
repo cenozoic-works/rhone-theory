@@ -40,7 +40,7 @@ sources:
   - title: "Recent progress in coalescent theory"
     authors: ["Nathanaël Berestycki"]
     id: "arXiv:0909.3985"
-    location: "Theorem 1.1, p. 10; Corollary 1.1, p. 11; Theorems 1.5 and 1.6, pp. 17–19; Theorem 2.9, p. 55"
+    location: "Definition 1.1, p. 8; Theorem 1.1, p. 10; Corollary 1.1, p. 11; Theorems 1.5 and 1.6, pp. 17–19; Theorem 2.9, p. 55"
     relationship: formalizes
     note: "Theorem 1.1 and Corollary 1.1 (Kingman's correspondence) together with Theorems 1.5 and 1.6 (the Chinese restaurant partition is the Poisson–Dirichlet(0, θ) partition, with the stated probabilities) give the content of existsUnique_poissonDirichlet_ewens. Theorem 2.9 (the allelic partition of the Kingman coalescent with mutation rate θ/2 per lineage is the Poisson–Dirichlet partition) is the last clause of wfDiffusion_kAllele_ewens_limit. Locators were checked in the arXiv v1 PDF."
   - title: "Markov Processes: Characterization and Convergence"
@@ -107,7 +107,7 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 fidelity:
-  divergences: "The Poisson–Dirichlet(θ) law is not constructed explicitly: it is characterized as the unique dust-free measure on ranked masses whose paintbox sampling laws are the Ewens laws, and uniqueness is asserted among dust-free measures. Ranked masses are encoded as probability mass functions on the natural numbers with the dust at index 0. The K-allele diffusion is the one-locus slice of the library's two-locus generator (second locus with one allele, recombination 0, selection 0); its generator has no factor 1/2, which is a choice of time scale and leaves the stationary law, Dirichlet(θ/K, …, θ/K), unchanged. A stationary law is defined by annihilation of the generator on polynomials, and the path process by the martingale problem, not by a stochastic differential equation. The K → ∞ limit is proved for sample partition probabilities of a fixed sample size, not for the frequency process; for K = 0 the sequence is given the value 0. The Moran model is a discrete-time chain with ordered parent and death draws, self-replacement allowed, on rosters of allele names in Fin (N + 1), with a fresh name chosen by a fixed function; the sampling formula is proved for every invariant real vector of total mass 1, which includes every stationary probability law. Probabilities are real numbers or values of measures in the extended nonnegative reals, as stated. Only θ > 0 and 0 < u < 1 are treated."
+  divergences: "The Poisson–Dirichlet(θ) law is not constructed explicitly: it is characterized as the unique dust-free measure on ranked masses whose paintbox sampling laws are the Ewens laws, and uniqueness is asserted among dust-free measures. Ranked masses are encoded as probability mass functions on the natural numbers with the dust at index 0. The K-allele diffusion is the one-locus slice of the library's two-locus generator (second locus with one allele, recombination 0, selection 0); its generator is twice the usual generator (1/2) Σ x_g(δ_gh − x_h)∂_g∂_h + (θ/2) Σ (1/K − x_g)∂_g, so time t here is time 2t in the usual scaling; this leaves the stationary law, Dirichlet(θ/K, …, θ/K), unchanged. A stationary law is defined by annihilation of the generator on polynomials, and the path process by the martingale problem, not by a stochastic differential equation. The K → ∞ limit is proved for sample partition probabilities of a fixed sample size, not for the frequency process; for K = 0 the sequence is given the value 0. The Moran model is a discrete-time chain with ordered parent and death draws, self-replacement allowed, on rosters of allele names in Fin (N + 1), with a fresh name chosen by a fixed function; the sampling formula is proved for every invariant real vector of total mass 1, which includes every stationary probability law. Probabilities are real numbers or values of measures in the extended nonnegative reals, as stated. Only θ > 0 and 0 < u < 1 are treated."
 
 automation:
   methods:
@@ -130,7 +130,7 @@ alignment:
       lean: "Rhone.Probability.FlemingViotEwens.existsUnique_poissonDirichlet_ewens"
       module: "Rhone.Statistics.SamplingFormulas.FlemingViotEwens"
       status: "proved"
-    - source: "Ethier and Kurtz 1986, ch. 4, secs. 3 and 9"
+    - source: "Ethier and Kurtz 1986, ch. 4, secs. 3 and 9 (formulation of the martingale problem and of stationarity)"
       lean: "Rhone.Diffusion.existsUnique_kAlleleStationaryLaw"
       module: "Rhone.Statistics.SamplingFormulas.WrightFisherKAlleleEwens"
       status: "proved"

@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "The measure-valued Fleming-Viot process with mutation and fertility selection: well-posedness and stationary laws"
+  name: "The measure-valued Fleming-Viot process with mutation and fertility selection: uniqueness, existence, and stationary laws"
   description: "This entry formalizes the Fleming-Viot process on a compact metric type space E, with parent-independent mutation at rate θ/2 towards a probability measure ν₀ and diploid fertility selection given by a continuous function σ on E × E, as a martingale problem for continuous paths in the space of probability measures on E. The test functions are the moment functions μ ↦ ∫ φ dμ^m for continuous φ on E^m. For θ ≥ 0 and every σ, two solutions with the same initial law are equal. For θ ≥ 0 and σ ≥ 0, a solution exists from every deterministic initial state, and all these solutions lie in one compact set of path laws. For θ > 0, the Dirichlet process with parameter θν₀, constructed by stick-breaking, is the initial law of a stationary solution of the neutral martingale problem, and, for symmetric σ ≥ 0, the law with density proportional to exp(∫∫ σ dμ dμ) with respect to that Dirichlet process is the initial law of a stationary solution of the martingale problem with selection. By uniqueness, these stationary solutions are the solutions from these initial laws."
   authors:
     - "X. Lee"
@@ -34,7 +34,7 @@ sources:
     id: "doi:10.1137/0331019"
     location: "SIAM Journal on Control and Optimization 31(2), 345-386 (1993); the general generator quoted by Ruggiero and Walker (2009), p. 707"
     relationship: formalizes
-    note: "The standard account of the Fleming-Viot martingale problem, including its well-posedness for bounded selection, which IsFVPathLaw.unique and fvPathLaw_exists_uniform formalize for compact E, parent-independent mutation, and continuous σ. The Lean uniqueness proof uses a moment duality and the existence proof a Moran-type particle approximation; both were written in this project and are not transcriptions."
+    note: "The standard account of the Fleming-Viot martingale problem, including its well-posedness for bounded selection, of which IsFVPathLaw.unique (uniqueness for every initial law) and fvPathLaw_exists_uniform (existence from every deterministic initial state, for σ ≥ 0) formalize the parts stated in this entry for compact E, parent-independent mutation, and continuous σ. The Lean uniqueness proof uses a moment duality and the existence proof a Moran-type particle approximation; both were written in this project and are not transcriptions."
   - title: "Markov Processes: Characterization and Convergence"
     authors: ["Stewart N. Ethier", "Thomas G. Kurtz"]
     id: "doi:10.1002/9780470316658"
