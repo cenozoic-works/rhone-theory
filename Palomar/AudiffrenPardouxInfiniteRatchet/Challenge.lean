@@ -112,7 +112,7 @@ namespace Rhone.Diffusion
 open MeasureTheory Filter Topology Set Finset MvPolynomial
 open scoped NNReal ENNReal BoundedContinuousFunction Polynomial
 
-/-- Source: audiffren_pardoux2013, eq. (1.1), Theorem 1. -/
+/-- Source: audiffren_pardoux2013, eq. (1.1), Theorem 3 (existence part), Proposition 2.2 (existence part). -/
 theorem apInfiniteSimplexLaw_exists {α lam : ℝ} (hα : 0 ≤ α) (hlam : 0 ≤ lam)
     {x0 : ℕ → ℝ} (hx0 : x0 ∈ infiniteSimplex) (h2 : FiniteSecondLoad x0) :
     ∃ P : Measure C(ℝ≥0, ℕ → ℝ), IsAPInfiniteSimplexLaw α lam x0 P := by

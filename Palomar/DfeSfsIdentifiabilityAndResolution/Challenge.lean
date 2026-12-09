@@ -755,7 +755,7 @@ open MeasureTheory
 open Rhone.Statistics.DependenceBudget
 open Rhone.Statistics.Identifiability
 
-/-- Source: sawyer_hartl1992, eq. (11)–(12); tsybakov2009, ch. 2. -/
+/-- Model: sawyer_hartl1992, eq. (11)–(12). Method: tsybakov2009, ch. 2. -/
 theorem dfe_moment_match_chisq_le {S : Type*} [Fintype S]
     (ρ₁ ρ₂ : Law S) (γ : S → ℝ) {A θ : ℝ} {n k : ℕ}
     (hA : 0 < A) (hθ : 0 < θ) (hn : 2 ≤ n) (hγ : ∀ s, |γ s| ≤ A)
@@ -766,7 +766,7 @@ theorem dfe_moment_match_chisq_le {S : Type*} [Fintype S]
       θ / (dfeResolutionConst A * (((k + 1).factorial : ℝ) / A ^ (k + 1)) ^ 2) := by
   sorry
 
-/-- Source: sawyer_hartl1992, eq. (11)–(12); tsybakov2009, ch. 2. -/
+/-- Model: sawyer_hartl1992, eq. (11)–(12). Method: tsybakov2009, ch. 2. -/
 theorem unconditional_dfe_resolution_floor {S : Type*} [Fintype S]
     (ρ₁ ρ₂ : Law S) (γ : S → ℝ) {A θ : ℝ} {n k : ℕ}
     (hA : 0 < A) (hθ : 0 < θ) (hn : 2 ≤ n) (hγ : ∀ s, |γ s| ≤ A)
@@ -831,7 +831,7 @@ namespace Rhone.Statistics.Identifiability
 open Coalescent Finset MeasureTheory
 open scoped Interval NNReal
 
-/-- Source: sawyer_hartl1992, eq. (11)–(12). -/
+/-- Model: sawyer_hartl1992, eq. (11)–(12). -/
 theorem genicPrf_four_epoch_threshold :
     ∃ c : ℝ, (743381 / 100000 : ℝ) < c ∧ c < 371691 / 50000 ∧
       ∀ a : ℝ,
@@ -844,7 +844,8 @@ theorem genicPrf_four_epoch_threshold :
             genicPrfBin a 4 3) ↔ a < c) := by
   sorry
 
-/-- Source: sawyer_hartl1992, eq. (11)–(12); myers_fefferman_patterson2008, secs. 3–5. -/
+/-- Model: sawyer_hartl1992, eq. (11)–(12).
+Background: myers_fefferman_patterson2008, secs. 3–5. -/
 theorem positive_five_genic_epoch_overlap_sup_sharp_bracket :
     (3.9779 : ℝ) ≤ sSup positiveFiveGenicEpochOverlap ∧
       sSup positiveFiveGenicEpochOverlap ≤ 3.97791 := by
