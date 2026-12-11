@@ -44,7 +44,7 @@ public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Stadler birth–death–sampling ODE, Louca–Pennell congruence, FBD identifiability breaking, and D-optimal ancient DNA allocation
+# Stadler birth–death–sampling ODE, Louca–Pennell congruence, and FBD identifiability breaking
 -/
 
 set_option maxSynthPendingDepth 3
