@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Init
 
-/-! # Verified binary PBWT prefix updates, divergence refinement, and state checker -/
+/-! # Verified binary PBWT prefix updates, divergence refinement, and state validity -/
 
 set_option maxSynthPendingDepth 3
 
