@@ -491,7 +491,7 @@ theorem equilibrium_stationary {A : Type*} [Fintype A] [DecidableEq A]
     mutationSelection ν a S u (equilibrium ν a S u) = equilibrium ν a S u := by
   sorry
 
-/-- Source: turelli1984. Background: barton_turelli1987. -/
+/-- Model: turelli1984. Background: barton_turelli1987. -/
 theorem stationary_second_moment_bounds {A : Type*} [Fintype A]
     (ν a : A → ℝ) (S u : ℝ)
     (hν0 : ∀ i, 0 ≤ ν i) (hν : ∑ i, ν i = 1)
