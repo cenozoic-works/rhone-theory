@@ -8,7 +8,7 @@ module
 public import Mathlib
 
 /-!
-# Van Trees inequality, Cox local asymptotic normality, and exact finite Fisher information loss
+# Van Trees inequality and Cox local asymptotic normality for observed-exposure Poisson counts
 -/
 
 set_option maxSynthPendingDepth 3
