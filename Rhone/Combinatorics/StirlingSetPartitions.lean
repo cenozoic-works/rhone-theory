@@ -135,56 +135,34 @@ theorem isSetPartition_addElem (hζ : IsSetPartition s ζ) (ha : a ∉ s) {o : O
     (ho : o ∈ insertNone ζ) : IsSetPartition (insert a s) (addElem a ζ o) := by
   obtain ⟨h0, hsub, hdis, hcov⟩ := hζ
   have hnot : ∀ B ∈ ζ, a ∉ B := fun B hB h => ha (hsub B hB h)
+  have hsub' : ∀ B ∈ ζ, B ⊆ insert a s := fun B hB => (hsub B hB).trans (subset_insert _ _)
   cases o with
   | none =>
-    refine ⟨?_, ?_, ?_, ?_⟩
-    · simp only [addElem, mem_insert, not_or]
-      exact ⟨fun h => by simpa using congrArg (a ∈ ·) h, h0⟩
-    · intro B hB
-      simp only [addElem, mem_insert] at hB
-      rcases hB with rfl | hB
-      · simp
-      · exact (hsub B hB).trans (subset_insert _ _)
-    · intro B hB C hC hne
-      simp only [addElem, mem_insert] at hB hC
-      rcases hB with rfl | hB <;> rcases hC with rfl | hC
-      · exact absurd rfl hne
-      · exact disjoint_singleton_left.2 (hnot C hC)
-      · exact disjoint_singleton_right.2 (hnot B hB)
-      · exact hdis B hB C hC hne
+    refine ⟨by simp [addElem, h0, eq_comm (a := ∅)], by simpa [addElem] using hsub', ?_, ?_⟩
+    · simp only [addElem, forall_mem_insert, disjoint_singleton_left, disjoint_singleton_right]
+      exact ⟨⟨fun h => (h rfl).elim, fun C hC _ => hnot C hC⟩,
+        fun B hB => ⟨fun _ => hnot B hB, hdis B hB⟩⟩
     · intro x hx
       by_cases hxa : x = a
-      · exact ⟨{a}, by simp [addElem], by simp [hxa]⟩
-      · have hxs : x ∈ s := by simpa [hxa] using hx
-        obtain ⟨B, hB, hxB⟩ := hcov x hxs
-        exact ⟨B, by simp [addElem, hB], hxB⟩
+      · exact ⟨{a}, mem_insert_self _ _, by simp [hxa]⟩
+      · obtain ⟨B, hB, hxB⟩ := hcov x ((mem_insert.1 hx).resolve_left hxa)
+        exact ⟨B, mem_insert_of_mem hB, hxB⟩
   | some B =>
     have hB : B ∈ ζ := by simpa using ho
-    refine ⟨?_, ?_, ?_, ?_⟩
-    · simp only [addElem, mem_insert, not_or]
-      refine ⟨fun h => by simpa using congrArg (a ∈ ·) h, fun h => h0 (mem_of_mem_erase h)⟩
-    · intro C hC
-      simp only [addElem, mem_insert] at hC
-      rcases hC with rfl | hC
-      · exact insert_subset_insert a (hsub B hB)
-      · exact (hsub C (mem_of_mem_erase hC)).trans (subset_insert _ _)
-    · intro C hC D hD hne
-      simp only [addElem, mem_insert] at hC hD
-      rcases hC with rfl | hC <;> rcases hD with rfl | hD
-      · exact absurd rfl hne
-      · exact disjoint_insert_left.2 ⟨hnot D (mem_of_mem_erase hD),
-          hdis B hB D (mem_of_mem_erase hD) (Ne.symm (ne_of_mem_erase hD))⟩
-      · exact (disjoint_insert_left.2 ⟨hnot C (mem_of_mem_erase hC),
-          hdis B hB C (mem_of_mem_erase hC) (Ne.symm (ne_of_mem_erase hC))⟩).symm
-      · exact hdis C (mem_of_mem_erase hC) D (mem_of_mem_erase hD) hne
+    refine ⟨by simp [addElem, h0, eq_comm (a := ∅)], ?_, ?_, ?_⟩
+    · simpa [addElem] using ⟨insert_subset_insert a (hsub B hB), fun C _ hC => hsub' C hC⟩
+    · have hd : ∀ C ∈ ζ.erase B, Disjoint (insert a B) C := fun C hC =>
+        disjoint_insert_left.2 ⟨hnot C (mem_of_mem_erase hC),
+          hdis B hB C (mem_of_mem_erase hC) (Ne.symm (ne_of_mem_erase hC))⟩
+      simp only [addElem, forall_mem_insert]
+      exact ⟨⟨fun h => (h rfl).elim, fun C hC _ => hd C hC⟩,
+        fun C hC => ⟨fun _ => (hd C hC).symm,
+          fun D hD => hdis C (mem_of_mem_erase hC) D (mem_of_mem_erase hD)⟩⟩
     · intro x hx
-      by_cases hxa : x = a
-      · exact ⟨insert a B, by simp [addElem], by simp [hxa]⟩
-      · have hxs : x ∈ s := by simpa [hxa] using hx
-        obtain ⟨C, hC, hxC⟩ := hcov x hxs
-        by_cases hCB : C = B
-        · exact ⟨insert a B, by simp [addElem], by simp [← hCB, hxC]⟩
-        · exact ⟨C, by simp [addElem, hC, hCB], hxC⟩
+      by_cases hxB : x = a ∨ x ∈ B
+      · exact ⟨insert a B, mem_insert_self _ _, mem_insert.2 hxB⟩
+      · obtain ⟨C, hC, hxC⟩ := hcov x ((mem_insert.1 hx).resolve_left (not_or.1 hxB).1)
+        exact ⟨C, mem_insert_of_mem (mem_erase.2 ⟨fun h => (not_or.1 hxB).2 (h ▸ hxC), hC⟩), hxC⟩
 
 theorem card_addElem (hζ : IsSetPartition s ζ) (ha : a ∉ s) {o : Option (Finset α)}
     (ho : o ∈ insertNone ζ) :

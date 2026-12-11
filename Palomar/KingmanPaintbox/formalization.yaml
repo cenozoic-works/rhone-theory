@@ -54,10 +54,10 @@ sources:
     authors: ["SauersML"]
     type: other
     id: "https://github.com/SauersML/Descent/tree/28bbf4915b40b80e84ec9354e0bf450b0e4c7120"
-    location: "Descent/Coalescent/Paintbox.lean: paintboxRel, permAction, paintboxRel_perm; Descent/Coalescent/PaintboxFrequency.lean: tendsto_colourFrequency (files first committed 2026-08-05)"
+    location: "Descent/Coalescent/Infinite.lean: EInf; Descent/Coalescent/Encoding.lean: encode, encode_injective; Descent/Coalescent/Paintbox.lean: paintboxRel, permAction, paintboxRel_perm; Descent/Coalescent/PaintboxFrequency.lean: tendsto_colourFrequency (files first committed 2026-08-05)"
     license: "Apache-2.0"
     relationship: other
-    note: "The paintbox relation, the permutation action on equivalence relations, and the measurable encoding used in this entry's statement are ported from this repository, with provenance recorded in the library's source headers. tendsto_colourFrequency proves that the colour frequencies of a paintbox exist and equal its parameters (the strong-law half). The repository states that the representation theorem itself is not formalized there. An independent formalization."
+    note: "The type EInf of equivalence relations on the natural numbers, the paintbox relation, the permutation action on equivalence relations, and the measurable encoding used in this entry's statement are ported from this repository, with provenance recorded in the library's source headers. tendsto_colourFrequency proves that the colour frequencies of a paintbox exist and equal its parameters (the strong-law half). The repository states that the representation theorem itself is not formalized there; it is proved in this project."
   - title: "atlas-lean"
     authors: ["facebookresearch"]
     type: other
@@ -69,14 +69,14 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/cameronfreer/exchangeability"
-    relationship: "independent"
-    note: "Lean 4 formalization of de Finetti's theorem (Apache-2.0), used through a ported copy in the proof; described under sources."
+    relationship: "builds-on"
+    note: "Lean 4 formalization of de Finetti's theorem (Apache-2.0). The Solution's proof uses its de Finetti theorem through a copy ported with statements unchanged; the representation theorem itself is proved in this project. Described under sources."
   - id: "https://github.com/linglib-community/linglib"
     relationship: "independent"
     note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
   - id: "https://github.com/SauersML/Descent"
-    relationship: "independent"
-    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+    relationship: "builds-on"
+    note: "Lean 4, Apache-2.0. The type of equivalence relations on the natural numbers, its measurable structure, the paintbox relation, and the permutation action used in the Challenge are ported from it with statements unchanged; the representation theorem itself is proved in this project. Described under sources."
   - id: "https://github.com/facebookresearch/atlas-lean"
     relationship: "independent"
     note: "Independent formalization (Lean 4); the overlap is described under sources."

@@ -77,10 +77,10 @@ sources:
 related_formalizations:
   - id: "https://github.com/abenenson/fisher-information"
     relationship: "builds-on"
-    note: "Ported modules KLFinite and KLIntegral (Lean 4, Apache-2.0) are used in the proof of vanTrees_joint; see sources."
+    note: "Lean 4, Apache-2.0. The definition fisherScoreIntegral, ported from its module KLIntegral with statements unchanged, is used in the proof of vanTrees_joint; the theorems of this entry are proved in this project. See sources."
   - id: "https://github.com/stat-lib/statlib"
     relationship: "builds-on"
-    note: "A ported lemma on densities of finite product measures (Lean 4, Apache-2.0) is used in the proof of coxReplicateLaw_eq_withDensity; see sources."
+    note: "Lean 4, Apache-2.0. The lemma pi_withDensity on densities of finite product measures, ported with statements unchanged together with the product-integral lemmas its proof uses, is used in the proof of coxReplicateLaw_eq_withDensity; the theorems of this entry are proved in this project. See sources."
   - id: "https://github.com/facebookresearch/atlas-lean"
     relationship: "independent"
     note: "Independent formalization (Lean 4) of the frequentist Cramér–Rao bound and of consequences of LAN; the relation is described under sources."

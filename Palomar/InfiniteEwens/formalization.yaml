@@ -46,7 +46,7 @@ sources:
     location: "Descent/Coalescent/Infinite.lean: EInf, restrictInf, ofCompatible, eq_ofCompatible; Descent/Coalescent/Uniqueness.lean: eq_of_restrictInf_eq; Descent/Coalescent/Encoding.lean; Descent/Coalescent/Ewens.lean: sum_ewensWeight (files first committed 2026-08-05)"
     license: "Apache-2.0"
     relationship: other
-    note: "The representation of partitions of the natural numbers as equivalence relations, their restrictions to initial segments, the binary-coordinate measurable structure, and the permutation action used in this entry's statements are ported from this repository, with provenance recorded in the library's source headers. eq_of_restrictInf_eq proves that measures on these equivalence relations agreeing on all restrictions are equal, which is the uniqueness mechanism behind ewensPartitionLaw_unique; sum_ewensWeight is the finite normalization. The existence of the infinite law (the projective-limit step) is listed as open in that repository and is proved here. An independent formalization."
+    note: "The representation of partitions of the natural numbers as equivalence relations, their restrictions to initial segments, the binary-coordinate measurable structure, and the permutation action used in this entry's statements are ported from this repository, with provenance recorded in the library's source headers. eq_of_restrictInf_eq proves that measures on these equivalence relations agreeing on all restrictions are equal, which is the uniqueness mechanism behind ewensPartitionLaw_unique; sum_ewensWeight is the finite normalization. The existence of the infinite law (the projective-limit step) is listed as open in that repository and is proved here."
   - title: "formalpedia"
     authors: ["prove2me"]
     type: other
@@ -74,8 +74,8 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/SauersML/Descent"
-    relationship: "independent"
-    note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."
+    relationship: "builds-on"
+    note: "Lean 4, Apache-2.0. The encoding of partitions of the natural numbers as equivalence relations, their restrictions to initial segments, the measurable structure, and the permutation action used in the Challenge are ported from it with statements unchanged; the three theorems of this entry are proved in this project. Described under sources."
   - id: "https://github.com/prove2me/formalpedia"
     relationship: "independent"
     note: "Independent formalization (Lean 4, Apache-2.0); the overlap is described under sources."

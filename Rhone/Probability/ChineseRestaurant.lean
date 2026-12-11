@@ -45,30 +45,11 @@ theorem notMem_initSeg {N m : ℕ} (h : m < N) : (⟨m, h⟩ : Fin N) ∉ initSe
   simp [mem_initSeg]
 
 theorem card_initSeg {N m : ℕ} (h : m ≤ N) : (initSeg N m).card = m := by
-  have : (initSeg N m).map Fin.valEmbedding = range m := by
-    ext x
-    simp only [mem_map, mem_initSeg, Fin.valEmbedding_apply, mem_range]
-    constructor
-    · rintro ⟨i, hi, rfl⟩
-      exact hi
-    · intro hx
-      exact ⟨⟨x, lt_of_lt_of_le hx h⟩, hx, rfl⟩
-  rw [← card_map Fin.valEmbedding, this, card_range]
+  simp [initSeg, Fin.card_filter_val_lt, h]
 
 theorem sum_card_of_isSetPartition {α : Type*} [DecidableEq α] {s : Finset α}
-    {ζ : Finset (Finset α)} (hζ : Combinatorics.IsSetPartition s ζ) : ∑ B ∈ ζ, B.card = s.card := by
-  have hbi : ζ.biUnion id = s := by
-    apply Subset.antisymm
-    · intro x hx
-      obtain ⟨B, hB, hxB⟩ := mem_biUnion.1 hx
-      exact hζ.2.1 B hB hxB
-    · intro x hx
-      obtain ⟨B, hB, hxB⟩ := hζ.2.2.2 x hx
-      exact mem_biUnion.2 ⟨B, hB, hxB⟩
-  rw [← hbi, card_biUnion]
-  · rfl
-  · intro B hB C hC hne
-    exact hζ.2.2.1 B hB C hC hne
+    {ζ : Finset (Finset α)} (hζ : Combinatorics.IsSetPartition s ζ) : ∑ B ∈ ζ, B.card = s.card :=
+  (Combinatorics.finpartitionOfSetPartition hζ).sum_card_parts
 
 noncomputable def ewensSetWeight {α : Type*} (θ : ℝ) (m : ℕ) (ζ : Finset (Finset α)) : ℝ :=
   θ ^ ζ.card * (∏ B ∈ ζ, (((B.card - 1).factorial : ℕ) : ℝ)) / (ascPochhammer ℝ m).eval θ
@@ -141,18 +122,13 @@ noncomputable def crpWeight {α : Type*} (θ : ℝ) (m : ℕ) (ζ : Finset (Fins
 theorem sum_crpWeight {α : Type*} [DecidableEq α] {θ : ℝ} (hθ : 0 < θ) {m : ℕ}
     (ζ : Finset (Finset α)) (hζ : ∑ B ∈ ζ, B.card = m) :
     ∑ o ∈ insertNone ζ, crpWeight θ m ζ o = 1 := by
-  have hm : 0 < θ + m := by
-    have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
-    positivity
+  have hm : 0 < θ + m := by positivity
   have hs : ∀ B ∈ ζ, crpWeight θ m ζ (some B) = ENNReal.ofReal ((B.card : ℝ) / (θ + m)) :=
     fun B hB => by simp [crpWeight, hB]
-  rw [sum_insertNone, sum_congr rfl hs]
-  change ENNReal.ofReal (θ / (θ + m)) + _ = 1
-  rw [← ENNReal.ofReal_sum_of_nonneg (fun B _ => by positivity),
-    ← ENNReal.ofReal_add (by positivity) (sum_nonneg (fun B _ => by positivity)),
-    ← sum_div]
-  have : ((∑ B ∈ ζ, (B.card : ℝ))) = m := by exact_mod_cast hζ
-  rw [this, ← add_div, div_self hm.ne', ENNReal.ofReal_one]
+  rw [sum_insertNone, sum_congr rfl hs, crpWeight,
+    ← ENNReal.ofReal_sum_of_nonneg fun B _ => by positivity,
+    ← ENNReal.ofReal_add (by positivity) (sum_nonneg fun B _ => by positivity), ← sum_div,
+    ← add_div, ← Nat.cast_sum, hζ, div_self hm.ne', ENNReal.ofReal_one]
 
 noncomputable def crpStep (θ : ℝ) (N m : ℕ) (ζ : Finset (Finset (Fin N))) :
     PMF (Finset (Finset (Fin N))) :=
@@ -270,35 +246,37 @@ theorem crp_apply {θ : ℝ} (hθ : 0 < θ) (N : ℕ) :
       exact hη (h ▸ Combinatorics.isSetPartition_addElem (Combinatorics.mem_allSetPartitions.1 hζ)
           ha ho)
 
+theorem isSetPartition_of_mem_support_crp {θ : ℝ} (hθ : 0 < θ) {N m : ℕ} (hm : m ≤ N)
+    {ζ : Finset (Finset (Fin N))} (h : ζ ∈ (crp θ N m).support) :
+    Combinatorics.IsSetPartition (initSeg N m) ζ := by
+  induction m generalizing ζ with
+  | zero =>
+    rw [crp, PMF.mem_support_pure_iff] at h
+    subst h
+    rw [initSeg_zero]
+    exact ⟨by simp, by simp, by simp, by simp⟩
+  | succ m ih =>
+    rw [crp, PMF.mem_support_bind_iff] at h
+    obtain ⟨η, hη, h⟩ := h
+    have hp := ih (by omega) hη
+    rw [crpStep, dite_eq_left ⟨hθ, hm, by
+      rw [sum_card_of_isSetPartition hp, card_initSeg (by omega)]⟩, PMF.mem_support_map_iff] at h
+    obtain ⟨o, ho, rfl⟩ := h
+    rw [← insert_initSeg hm]
+    exact Combinatorics.isSetPartition_addElem hp (notMem_initSeg hm)
+      ((PMF.mem_support_ofFinset_iff _ _ _).1 ho).1
+
 noncomputable def crpPartition {θ : ℝ} (hθ : 0 < θ) (N : ℕ) :
     PMF (Finpartition (Finset.univ : Finset (Fin N))) :=
   PMF.ofFintype (fun P => crp θ N N P.parts) (by
-    have hsupp : ∀ ζ ∉ Combinatorics.allSetPartitions (Finset.univ : Finset (Fin N)), crp θ N N ζ =
-        0 := by
-      intro ζ hζ
-      rw [crp_apply hθ N le_rfl, initSeg_self,
-        ite_eq_right (fun h => hζ (Combinatorics.mem_allSetPartitions.2 h))]
-    have h1 : ∑ ζ ∈ Combinatorics.allSetPartitions (Finset.univ : Finset (Fin N)), crp θ N N ζ =
-        1 := by
-      have := (crp θ N N).tsum_coe
-      rwa [tsum_eq_sum (s := Combinatorics.allSetPartitions (Finset.univ : Finset (Fin N))) hsupp]
-          at this
-    rw [← h1]
-    refine sum_nbij' (fun P => P.parts)
-      (fun ζ => if h : Combinatorics.IsSetPartition (Finset.univ : Finset (Fin N)) ζ then
-        Combinatorics.finpartitionOfSetPartition h else ⊥) ?_ ?_ ?_ ?_ ?_
-    · intro P _
-      exact Combinatorics.mem_allSetPartitions.2 (Combinatorics.isSetPartition_parts P)
-    · intro ζ hζ
-      exact mem_univ _
-    · intro P _
-      rw [dite_eq_left (Combinatorics.isSetPartition_parts P)]
-      exact Finpartition.ext rfl
-    · intro ζ hζ
-      rw [dite_eq_left (Combinatorics.mem_allSetPartitions.1 hζ)]
-      rfl
-    · intro P _
-      rfl)
+    rw [← (crp θ N N).tsum_coe, tsum_fintype]
+    refine Fintype.sum_of_injective _ (fun P Q h => Finpartition.ext h) _ _ (fun ζ hζ => ?_)
+      fun _ => rfl
+    rw [PMF.apply_eq_zero_iff]
+    intro h
+    have hζ' := isSetPartition_of_mem_support_crp hθ le_rfl h
+    rw [initSeg_self] at hζ'
+    exact hζ ⟨Combinatorics.finpartitionOfSetPartition hζ', rfl⟩)
 
 theorem crpPartition_apply {θ : ℝ} (hθ : 0 < θ) (N : ℕ)
     (P : Finpartition (Finset.univ : Finset (Fin N))) :

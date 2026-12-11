@@ -60,8 +60,8 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/SauersML/Descent"
-    relationship: "independent"
-    note: "Independent formalization (Lean 4, Apache-2.0); two declarations were ported from it with attribution, as described under sources."
+    relationship: "builds-on"
+    note: "Lean 4, Apache-2.0. The definition decreaseRate (γ_b), which appears in the Challenge, and the lemma sum_inv_diff_ge used in the sufficiency proof are ported from it with statements unchanged; the three theorems of this entry are proved in this project. Described under sources."
   - id: "https://github.com/facebookresearch/atlas-lean"
     relationship: "independent"
     note: "Independent formalization (Lean 4, Apache-2.0 with an added notice); the overlap is described under sources."
