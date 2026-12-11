@@ -864,7 +864,8 @@ open Coalescent Finset MeasureTheory ProbabilityTheory Rhone.Probability
 open Identifiability
 open scoped NNReal
 
-/-- Model: griffiths_tavare1994, sec. 2. Method: fu1995. -/
+/-- Model: griffiths_tavare1994, sec. 2. Method: fu1995.
+Background: zivkovic_wiehe2008, eqs. 11 and 12. -/
 theorem variableSizeMarkedSfs_covariance {ν : ℝ → ℝ} (hν : IsSizeFunction ν)
     (n i j : ℕ) (θ : ℝ≥0)
     (h₂ : Integrable (fun q => variableSizeMutationExposure n θ q ^ 2) (variableSizeLaw n ν)) :

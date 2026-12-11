@@ -59,6 +59,12 @@ sources:
     location: "Phil. Trans. R. Soc. B 344(1310), 1994, pp. 403-410, sec. 2"
     relationship: background
     note: "The coalescent of a population of variable size as a time change of Kingman's coalescent, the model of variableSizeMarkedSfs_covariance and variableSizeMarkedThreeSfs_negative_covariance. These two statements are not in the paper."
+  - title: "Second-order moments of segregating sites under variable population size"
+    authors: ["Daniel Živković", "Thomas Wiehe"]
+    id: "doi:10.1534/genetics.108.091231"
+    location: "Genetics 180(1), 2008, pp. 341-357: the model (subsection The model: Λ and the joint density of T_n, …, T_2), the second moments of waiting times (eqs. 2-5), the mean, variance, and covariances of ξ_i (eqs. 10-12), and the conditional Poisson moments (appendix B)"
+    relationship: other
+    note: "Živković and Wiehe use the coalescent of n genes under variable population size: λ(t) = N(t)/N is piecewise continuous, Λ(t) = ∫_0^t λ(u)⁻¹ du with Λ(∞) = ∞, time is in units of 2N generations, and mutations fall as Poisson processes of rate θ/2 along the branches given the tree. This is the model of variableSizeMarkedLaw with ν = λ. Their eqs. 11 and 12 give V(ξ_i) = (θ/2)σ_i + (θ²/4)σ_ii and Cov(ξ_i, ξ_j) = (θ²/4)σ_ij for i ≠ j, where σ_i = Σ_k k p_(n,k)(i) E(T_k) (eq. 10) is the mean total length of the branches of size i, and σ_ii and σ_ij are written out through Fu's topology probabilities and the waiting-time moments E(T_k²) and E(T_k T_k′) of eqs. 2 and 3. They obtain these by conditioning on the tree and using Poisson moments of the mutation counts (appendix B). variableSizeMarkedSfs_covariance proves the decomposition that precedes that evaluation, Cov(ξ_i, ξ_j) = Cov(L_i, L_j) + [i = j] E[L_i] with L_i equal to θ/2 times the total length of the segments subtending i samples; eqs. 11 and 12 are this identity with E[L_i] = (θ/2)σ_i and Cov(L_i, L_j) = (θ²/4)σ_ij evaluated in closed form. The Lean statement leaves Cov(L_i, L_j) unevaluated and formalizes neither σ_ij, the topology probabilities, nor the waiting-time moments. It allows any size history that is positive, has a locally integrable reciprocal, and has Λ(t) → ∞, and it assumes explicitly that the squared total exposure is integrable, where the paper takes the second moments of the waiting times to be finite without stating a condition. The identity is therefore not new in substance; the Lean proof is this project's. The paper applies its formulas to bottleneck and expansion histories through the variance of the total tree length and a generalized Tajima's D, and it does not discuss the sign of Cov(ξ_i, ξ_j). variableSizeMarkedThreeSfs_negative_covariance is not in the paper. For n = 3, Cov(ξ₁, ξ₂) is (θ²/4) Cov(3T₃ + T₂, T₂) = (θ²/4)(Var(T₂) + 3 Cov(T₃, T₂)), which is θ²/4 > 0 at constant size; for λ equal to 1 on [0, 10⁻⁴] and to 10⁻¹⁰ afterwards, a sudden expansion forward in time, the dependence between T₃ and T₂ makes it strictly negative for every θ > 0. The example shows that under variable size the sign of a spectrum covariance is not fixed by its constant-size value."
   - title: "Probability Models for DNA Sequence Evolution"
     authors: ["Richard Durrett"]
     id: "doi:10.1007/978-0-387-78168-6"
@@ -129,7 +135,7 @@ alignment:
       lean: "Rhone.Statistics.markedKingman_fuLiFNumerator_variance"
       module: "Rhone.Statistics.FuLiNumerators"
       status: "proved"
-    - source: "No published source found in this form (covariance under variable size); model of Griffiths and Tavaré 1994"
+    - source: "Živković and Wiehe 2008, eqs. 11 and 12, with the exposure covariance left unevaluated (covariance under variable size); model of Griffiths and Tavaré 1994"
       lean: "Rhone.Statistics.variableSizeMarkedSfs_covariance"
       module: "Rhone.Statistics.Identifiability.PoissonRandomField.VariableSizeSfsCovariance"
       status: "proved"
