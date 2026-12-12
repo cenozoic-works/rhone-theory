@@ -8,10 +8,7 @@
     "Rhone.Computation.FairPrefix.fair_bits_bernoulli_terminates",
     "Rhone.Computation.FairPrefix.expected_bitCost_le_two",
     "Rhone.Computation.FairPrefix.fair_bits_expected_cost",
-    "Rhone.Computation.FairPrefix.output_hasLaw",
-    "Rhone.Computation.AliasSampler.columnLaw_eq_mass",
-    "Rhone.Computation.AliasSampler.check_output_law",
-    "Rhone.Computation.AliasSampler.check_column_law"
+    "Rhone.Computation.FairPrefix.output_hasLaw"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -10,14 +10,10 @@ public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Finset.Union
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Fintype.Prod
-public import Mathlib.Data.List.Pairwise
-public import Mathlib.Data.List.Sort
-public import Mathlib.Data.Rat.Cast.Order
-public import Mathlib.Logic.Relation
 public import Mathlib.Tactic
 public import Mathlib.Tactic.FinCases
 
-/-! # Verified tree-sequence topology, Wright path sums, and partition combinatorics -/
+/-! # Wright path sums: the path-coefficient formula equals the recursive kinship coefficient -/
 
 set_option maxSynthPendingDepth 3
 
@@ -32,74 +28,6 @@ elab "clear_aux_proof_cache" : command => do
 
 elab "set_main_module " m:ident : command =>
   Lean.modifyEnv fun env => env.setMainModule m.getId
-
-set_main_module Rhone.Computation.TreeSeq.Basic
-clear_aux_proof_cache
-
-namespace Rhone.Computation.TreeSeq
-
-structure Edge where
-  left : Rat
-  right : Rat
-  parent : Nat
-  child : Nat
-  deriving DecidableEq, Repr
-
-structure Tables where
-  sequenceLength : Rat
-  nodeTimes : Array Rat
-  edges : List Edge
-  deriving Repr
-
-def timeAt (table : Tables) (node : Nat) : Rat := table.nodeTimes[node]?.getD 0
-
-def LocalValid (table : Tables) (edge : Edge) : Prop :=
-  0 ≤ edge.left ∧ edge.left < edge.right ∧ edge.right ≤ table.sequenceLength ∧
-  edge.parent < table.nodeTimes.size ∧ edge.child < table.nodeTimes.size ∧
-  timeAt table edge.child < timeAt table edge.parent
-
-instance (table : Tables) (edge : Edge) : Decidable (LocalValid table edge) :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _))
-
-def Before (a b : Edge) : Prop :=
-  a.child < b.child ∨ (a.child = b.child ∧ a.left < a.right ∧
-    a.right ≤ b.left ∧ b.left < b.right)
-
-instance (a b : Edge) : Decidable (Before a b) :=
-  inferInstanceAs (Decidable (_ ∨ (_ ∧ _ ∧ _ ∧ _)))
-
-def edgeLe (a b : Edge) : Bool :=
-  decide (a.child < b.child ∨ (a.child = b.child ∧ a.left ≤ b.left))
-
-def separated : List Edge → Bool
-  | [] => true
-  | [_] => true
-  | a::b::rest => decide (Before a b) && separated (b::rest)
-
-def check (table : Tables) : Bool :=
-  decide (0 < table.sequenceLength) &&
-  table.edges.all (fun edge => decide (LocalValid table edge)) &&
-  separated (table.edges.mergeSort edgeLe)
-
-def Apart (a b : Edge) : Prop :=
-  a.child ≠ b.child ∨ a.right ≤ b.left ∨ b.right ≤ a.left
-
-def Valid (table : Tables) : Prop :=
-  0 < table.sequenceLength ∧
-  (∀ edge ∈ table.edges, LocalValid table edge) ∧ table.edges.Pairwise Apart
-
-end Rhone.Computation.TreeSeq
-
-set_main_module Rhone.Computation.TreeSeq.Proof
-clear_aux_proof_cache
-
-namespace Rhone.Computation.TreeSeq
-
-def ActiveParent (table : Tables) (position : Real) (child parent : Nat) : Prop :=
-  ∃ edge ∈ table.edges, edge.child = child ∧ edge.parent = parent ∧
-    (edge.left : Real) ≤ position ∧ position < (edge.right : Real)
-
-end Rhone.Computation.TreeSeq
 
 set_main_module Rhone.Computation.Kinship
 clear_aux_proof_cache
@@ -221,45 +149,6 @@ end Rhone.Computation.Kinship
 
 set_main_module Palomar.VerifiedTreeSequenceAndWrightPath.Challenge
 clear_aux_proof_cache
-
-section TreeSeq
-
-namespace Rhone.Computation.TreeSeq
-
-theorem check_sound {table : Tables} (h : check table = true) : Valid table := by
-  sorry
-
-theorem check_complete {table : Tables} (h : Valid table) : check table = true := by
-  sorry
-
-theorem check_iff (table : Tables) : check table = true ↔ Valid table := by
-  sorry
-
-theorem active_parent_indices_time {table : Tables} {position : Real} {child parent : Nat}
-    (hcheck : check table = true) (hparent : ActiveParent table position child parent) :
-    child < table.nodeTimes.size ∧ parent < table.nodeTimes.size ∧
-      timeAt table child < timeAt table parent := by
-  sorry
-
-theorem active_parent_unique {table : Tables} {position : Real} {child p q : Nat}
-    (hcheck : check table = true) (hp : ActiveParent table position child p)
-    (hq : ActiveParent table position child q) : p = q := by
-  sorry
-
-theorem active_path_time {table : Tables} {position : Real} {child ancestor : Nat}
-    (hcheck : check table = true)
-    (hpath : Relation.TransGen (ActiveParent table position) child ancestor) :
-    timeAt table child < timeAt table ancestor := by
-  sorry
-
-theorem active_acyclic {table : Tables} (hcheck : check table = true)
-    (position : Real) (node : Nat) :
-    ¬Relation.TransGen (ActiveParent table position) node node := by
-  sorry
-
-end Rhone.Computation.TreeSeq
-
-end TreeSeq
 
 section PedigreeCombinatorics
 

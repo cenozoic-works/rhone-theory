@@ -5,7 +5,6 @@ Authors: Cenozoic Works
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Order.Field.Rat
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Analysis.SpecificLimits.Normed
@@ -15,7 +14,7 @@ public import Mathlib.MeasureTheory.Measure.Continuity
 public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Tactic
 
-/-! # Verified exact samplers: fair-bit Bernoulli, rejection, dyadic limits, and alias tables -/
+/-! # Verified exact samplers: fair-bit Bernoulli sampling, termination, and expected bit cost -/
 
 set_option maxSynthPendingDepth 3
 
@@ -197,55 +196,5 @@ theorem output_hasLaw {μ : Measure (ℕ → Bool)} [IsProbabilityMeasure μ]
 end Rhone.Computation.FairPrefix
 
 end FairBitOutput
-
-clear_aux_proof_cache
-set_main_module Rhone.Computation.Samplers.AliasSamplerProof
-
-section AliasSampler
-
-open Finset
-namespace Rhone.Computation.AliasSampler
-
-def outputMass {n : ℕ} (total : ℕ) (threshold : Fin n → ℕ)
-    (alternative : Fin n → Fin n) (j : Fin n) : ℕ :=
-  ∑ i, ((if i = j then threshold i else 0) +
-    (if alternative i = j then total - threshold i else 0))
-
-def check {n : ℕ} (total : ℕ) (weights threshold : Fin n → ℕ)
-    (alternative : Fin n → Fin n) : Bool :=
-  decide (0 < n ∧ 0 < total ∧ (∀ i, threshold i ≤ total) ∧
-    (∑ i, weights i) = total ∧ ∀ j, outputMass total threshold alternative j = n * weights j)
-
-def columnLaw {n : ℕ} (total : ℕ) (threshold : Fin n → ℕ)
-    (alternative : Fin n → Fin n) (j : Fin n) : ℚ :=
-  (∑ i, ((if i = j then (threshold i : ℚ) / total else 0) +
-    (if alternative i = j then 1 - (threshold i : ℚ) / total else 0))) / n
-
-/-- Two-stage rational alias column law equals normalized integer `outputMass`. -/
-theorem columnLaw_eq_mass {n : ℕ} (total : ℕ) (threshold : Fin n → ℕ)
-    (alternative : Fin n → Fin n) (htotal : 0 < total)
-    (hbound : ∀ i, threshold i ≤ total) (j : Fin n) :
-    columnLaw total threshold alternative j =
-      (outputMass total threshold alternative j : ℚ) / ((n : ℚ) * total) := by
-  sorry
-
-/-- Soundness of the executable integer alias table checker for normalized output mass. -/
-theorem check_output_law {n : ℕ} (total : ℕ) (weights threshold : Fin n → ℕ)
-    (alternative : Fin n → Fin n) (h : check total weights threshold alternative = true)
-    (j : Fin n) :
-    (outputMass total threshold alternative j : ℚ) / ((n : ℚ) * total) =
-      (weights j : ℚ) / total := by
-  sorry
-
-/-- Soundness of the executable integer alias table checker for the rational column law. -/
-theorem check_column_law {n : ℕ} (total : ℕ) (weights threshold : Fin n → ℕ)
-    (alternative : Fin n → Fin n) (h : check total weights threshold alternative = true)
-    (j : Fin n) :
-    columnLaw total threshold alternative j = (weights j : ℚ) / total := by
-  sorry
-
-end Rhone.Computation.AliasSampler
-
-end AliasSampler
 
 set_main_module Palomar.VerifiedExactSamplers.Challenge

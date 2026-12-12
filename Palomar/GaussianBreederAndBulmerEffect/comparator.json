@@ -18,9 +18,7 @@
     "Rhone.Statistics.GaussianBulmer.gaussian_stabilizing_free_assortment_variance",
     "Rhone.Statistics.BulmerEffect.truncation_variance_reduction_factor_mem_Ioo",
     "Rhone.Statistics.BulmerEffect.breeding_value_truncation_shift",
-    "Rhone.Statistics.BulmerEffect.breeding_value_stabilizing_shift",
-    "Rhone.Statistics.BulmerEffect.bulmer_equilibrium_strict_reduction",
-    "Rhone.Statistics.BulmerEffect.bulmer_equilibrium_unique"
+    "Rhone.Statistics.BulmerEffect.breeding_value_stabilizing_shift"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "Tree-sequence table validity and Wright's path formula for kinship on a pedigree"
-  description: "This entry formalizes two checkers for genealogical data. First, a boolean checker for finite node and edge tables of a tree sequence, as in tskit, using exact rational coordinates: it accepts a table exactly when the sequence length is positive, every edge has a valid interval, valid node indices, and a parent strictly older than its child, and the edges of any one child have pairwise disjoint intervals. Under the checker, at every position each node has at most one parent, node times strictly increase along ancestry, and there are no cycles. Second, for a finite pedigree in which every parent has a smaller index than its child, ancestor chains are acyclic, and Wright's path-counting sum, over common ancestors a and pairs of chains that meet only at a, of (1/2)^(sum of the two chain lengths + 1) times (1 + the inbreeding coefficient of a), equals the kinship coefficient defined by the Malécot recursion."
+  name: "Wright's path formula for kinship on a pedigree"
+  description: "This entry formalizes Wright's path formula for the kinship coefficient on a finite pedigree in which every parent has a smaller index than its child. Ancestor chains in such a pedigree are acyclic. Wright's path-counting sum runs over common ancestors a and pairs of chains that meet only at a, and adds (1/2)^(sum of the two chain lengths + 1) times (1 + the inbreeding coefficient of a). The entry proves that this sum, computed by an executable chain enumeration, equals the kinship coefficient defined by the Malécot recursion."
   authors:
     - "X. Lee"
     - "N. Volkov"
@@ -14,21 +14,9 @@ project:
 
 classification:
   arxiv: ["q-bio.PE", "cs.LO"]
-  msc2020: ["92D10", "05C05", "68V15"]
+  msc2020: ["92D10", "05C38", "68V15"]
 
 sources:
-  - title: "Data model: valid tree sequence requirements"
-    authors: ["tskit developers"]
-    type: other
-    id: "https://tskit.dev/tskit/docs/stable/data-model.html#valid-tree-sequence-requirements"
-    location: "Sections on node and edge requirements (documentation page read December 2026)"
-    relationship: adapts
-    note: "The requirements for edges are 0 <= left < right <= L, valid node identifiers, parent time greater than child time, no duplicate edges, and disjoint intervals for each child, plus sorting rules. The Lean Tables structure and Valid predicate encode the interval, index, time, and disjointness requirements, with a positive sequence length. The sorting rules and the requirement of distinct edges are not separate conditions in Lean: duplicate edges are excluded by disjointness of the intervals of a child. Individuals, populations, sites, mutations, and migrations are not modelled."
-  - title: "Efficient Coalescent Simulation and Genealogical Analysis for Large Sample Sizes"
-    authors: ["Jerome Kelleher", "Alison M. Etheridge", "Gilean McVean"]
-    id: "doi:10.1371/journal.pcbi.1004842"
-    relationship: background
-    note: "Introduces the succinct tree-sequence representation of genealogies for a sample along a genome using node and edge records, the object whose validity conditions the tskit page states. No theorem of the paper is formalized."
   - title: "Coefficients of Inbreeding and Relationship"
     authors: ["Sewall Wright"]
     id: "doi:10.1086/279872"
@@ -46,13 +34,13 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Objects. A tree-sequence table has a rational sequence length, an array of rational node times, and a list of edges, each with rational left and right coordinates and natural-number parent and child indices. The predicate Valid asks that the length be positive, that each edge satisfy 0 <= left < right <= length with both indices below the number of nodes and child time < parent time, and that any two edges in the list be apart: they have different children, or their intervals do not overlap (the right end of one is at most the left end of the other). The Boolean function check sorts the edges by child and left coordinate and tests the conditions. An edge is an active parent link at a real position x when left <= x < right. A pedigree on n individuals gives each individual no parents or an ordered pair of parents with strictly smaller index. follow(i, l) walks from i along a list l of choices of parent 0 or 1, and visited(i, l) is the set of individuals on that walk. Kinship is the Malécot recursion over lists of optional parent pairs, evaluated with enough fuel in exact rational arithmetic; founders have kinship 1/2 with themselves and 0 with every individual of smaller index. The executable path sum ranges over all individuals a below n, all chains from i to a and from j to a, and counts a pair when the visited sets meet only in a. Theorems: check_sound, check_complete, and check_iff say check table = true if and only if Valid table. active_parent_indices_time says that under check, an active parent link has both indices in range and the child strictly younger than the parent. active_parent_unique says that at every real position a child has at most one active parent. active_path_time says that along any chain of active parent links the time of the starting node is strictly below the time of the ancestor. active_acyclic says no node is its own ancestor through active parent links at any position. parent_lt says that a parent has a strictly smaller index than its child; follow_le and visited_le say that nodes reached by following chains and visited nodes have indices at most that of the start; and follow_eq_self_iff says following a chain returns to the start if and only if the chain is empty. parentAt_eq, mem_branch, chainsF_nodup, mem_visited, and visited_test_iff show that the list-based executable lookup, branching, chain enumeration without duplicates, visited sets, and the intersection test agree with their pedigree and Finset specifications. pathSum_eq_kinship says that for every pedigree on n individuals and every i and j, the path sum equals the recursive kinship coefficient. Not covered: sorting requirements and unreferenced-entity rules of tskit, the correspondence between a tree sequence and the trees at each position beyond the stated invariants, the coalescent or any probability model, general (non-diploid) pedigrees, and inbreeding coefficients computed by path formulas for a single individual as a separate statement."
+  scope: "Objects. A pedigree on n individuals gives each individual no parents or an ordered pair of parents with strictly smaller index. follow(i, l) walks from i along a list l of choices of parent 0 or 1, and visited(i, l) is the set of individuals on that walk. Kinship is the Malécot recursion over lists of optional parent pairs, evaluated with enough fuel in exact rational arithmetic; founders have kinship 1/2 with themselves and 0 with every individual of smaller index. The executable path sum ranges over all individuals a below n, all chains from i to a and from j to a, and counts a pair when the visited sets meet only in a. Theorems: parent_lt says that a parent has a strictly smaller index than its child; follow_le and visited_le say that nodes reached by following chains and visited nodes have indices at most that of the start; and follow_eq_self_iff says following a chain returns to the start if and only if the chain is empty. parentAt_eq, mem_branch, chainsF_nodup, mem_visited, and visited_test_iff show that the list-based executable lookup, branching, chain enumeration without duplicates, visited sets, and the intersection test agree with their pedigree and Finset specifications. pathSum_eq_kinship says that for every pedigree on n individuals and every i and j, the path sum equals the recursive kinship coefficient. Not covered: tree sequences (the library also contains a validator for tree-sequence tables, which is not part of this entry), the coalescent or any probability model, general (non-diploid) pedigrees, and inbreeding coefficients computed by path formulas for a single individual as a separate statement."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 fidelity:
-  divergences: "Coordinates are exact rationals, where tskit uses floating-point numbers, and no ordering of the edge table is required, where tskit also requires that edges be sorted by parent time, parent, child, and left coordinate. Hence the Lean predicate characterizes the content conditions of a valid table, not tskit's full table-sorting requirement. Node times are rationals and may be negative. Positions in the marginal statements are real numbers while edge ends are rational. The pedigree is a topologically ordered list of individuals with two ordered parents (every parent has a smaller index than the child), with unrelated, noninbred founders, and kinship is computed by structural recursion with explicit fuel i + j + 1 rather than by well-founded recursion. A chain is a list of gamete choices (0 or 1), so two chains that follow different parent slots to the same ancestor are counted separately, as Wright counts paths. The path sum ranges over ancestors with index below n, and for i = j the term for a = i is the term (1 + F_i)/2."
+  divergences: "The pedigree is a topologically ordered list of individuals with two ordered parents (every parent has a smaller index than the child), with unrelated, noninbred founders, and kinship is computed by structural recursion with explicit fuel i + j + 1 rather than by well-founded recursion. A chain is a list of gamete choices (0 or 1), so two chains that follow different parent slots to the same ancestor are counted separately, as Wright counts paths. The path sum ranges over ancestors with index below n, and for i = j the term for a = i is the term (1 + F_i)/2."
 
 automation:
   methods:
@@ -71,34 +59,6 @@ review:
 alignment:
   namespace: "Rhone.Computation"
   statements:
-    - source: "tskit data model, valid tree sequence requirements"
-      lean: "Rhone.Computation.TreeSeq.check_sound"
-      module: "Rhone.Computation.TreeSeq.Proof"
-      status: "adapted"
-    - source: "tskit data model, valid tree sequence requirements"
-      lean: "Rhone.Computation.TreeSeq.check_complete"
-      module: "Rhone.Computation.TreeSeq.Proof"
-      status: "adapted"
-    - source: "tskit data model, valid tree sequence requirements"
-      lean: "Rhone.Computation.TreeSeq.check_iff"
-      module: "Rhone.Computation.TreeSeq.Proof"
-      status: "adapted"
-    - source: "tskit data model, valid tree sequence requirements"
-      lean: "Rhone.Computation.TreeSeq.active_parent_indices_time"
-      module: "Rhone.Computation.TreeSeq.Proof"
-      status: "adapted"
-    - source: "tskit data model, disjoint child intervals"
-      lean: "Rhone.Computation.TreeSeq.active_parent_unique"
-      module: "Rhone.Computation.TreeSeq.Proof"
-      status: "adapted"
-    - source: "tskit data model, parent time greater than child time"
-      lean: "Rhone.Computation.TreeSeq.active_path_time"
-      module: "Rhone.Computation.TreeSeq.Proof"
-      status: "adapted"
-    - source: "tskit data model, parent time greater than child time"
-      lean: "Rhone.Computation.TreeSeq.active_acyclic"
-      module: "Rhone.Computation.TreeSeq.Proof"
-      status: "adapted"
     - source: "Wright 1922; Malécot 1969, finite pedigree"
       lean: "Rhone.Combinatorics.Pedigree.parent_lt"
       module: "Rhone.Combinatorics.Pedigree"

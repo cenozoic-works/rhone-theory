@@ -35,7 +35,7 @@ public import Mathlib.Probability.ConditionalProbability
 public import Mathlib.Probability.Independence.CharacteristicFunction
 public import Mathlib.Probability.Moments.Variance
 
-/-! # Multivariate Gaussian Stein identities, nonlinear Breeder's equation, and the Bulmer effect -/
+/-! # Multivariate Gaussian Stein identities, nonlinear Breeder's equation, and one-generation Bulmer variance reduction -/
 
 set_option maxSynthPendingDepth 3
 
@@ -427,35 +427,6 @@ theorem breeding_value_stabilizing_shift {Ω : Type*} [MeasurableSpace Ω]
         μ.withDensity (fun ω => Dynamics.TraitBalance.stabilizingFitness ωSq (P ω))
     Var[A; μStab] - (vA : ℝ) =
       -stabilizingK VP (ωSq : ℝ) * h2 * (vA : ℝ) := by
-  sorry
-
-clear_aux_proof_cache
-
-/-- Source: bulmer1971. Background: bulmer1974. -/
-def bulmerStep (Vg VE k r d : ℝ) : ℝ :=
-  (1 - r) * d - (k / 2) * (Vg + d) ^ 2 / (Vg + d + VE)
-
-/-- Source: bulmer1971. Background: bulmer1974. -/
-def bulmerEquilibriumVA (Vg VE k r : ℝ) : ℝ :=
-  (r * (Vg - VE) + Real.sqrt (r ^ 2 * (Vg + VE) ^ 2 + 2 * r * k * Vg * VE)) / (2 * r + k)
-
-/-- Source: bulmer1971. Background: bulmer1974. -/
-def bulmerEquilibriumD (Vg VE k r : ℝ) : ℝ :=
-  bulmerEquilibriumVA Vg VE k r - Vg
-
-/-- Source: bulmer1971. Background: bulmer1974. -/
-theorem bulmer_equilibrium_strict_reduction {Vg VE k r : ℝ}
-    (hVg : 0 < Vg) (hVE : 0 ≤ VE) (hk : k ∈ Ioo 0 1) (hr : r ∈ Ioc 0 (1 / 2)) :
-    bulmerEquilibriumD Vg VE k r < 0 ∧
-      Vg + bulmerEquilibriumD Vg VE k r = bulmerEquilibriumVA Vg VE k r ∧
-      0 < bulmerEquilibriumVA Vg VE k r ∧
-      bulmerEquilibriumVA Vg VE k r < Vg := by
-  sorry
-
-/-- Source: bulmer1971. Background: bulmer1974. -/
-theorem bulmer_equilibrium_unique {Vg VE k r : ℝ}
-    (hVg : 0 < Vg) (hVE : 0 ≤ VE) (hk : k ∈ Ioo 0 1) (hr : r ∈ Ioc 0 (1 / 2)) :
-    ∃! d, -Vg < d ∧ bulmerStep Vg VE k r d = d := by
   sorry
 
 end ClassicalBulmer
